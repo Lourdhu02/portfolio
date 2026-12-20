@@ -1,104 +1,164 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
-import { TRUTH, METRICS, factor, show } from '@/content/truth'
-import { Section } from '@/components/Section'
-import { Experience } from '@/components/Experience'
-import { Receipt, SourceLink } from '@/components/ui/Receipt'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { TRUTH, METRICS, factor, fmt, show } from '@/content/truth'
+import { Block, PageHead } from '@/components/Page'
+import { Source, SourceLink } from '@/components/Source'
+import { CopyEmail } from '@/components/CopyEmail'
 import { withBase } from '@/lib/path'
 import { siteAddress } from '@/lib/site'
+
 export const metadata: Metadata = {
   title: 'About',
   description:
     'Machine learning engineer at Sujanix, founder of spacedrift, and independent researcher in Bengaluru.',
   alternates: { canonical: siteAddress('/about/') },
 }
+
 export default function About() {
   const m = METRICS.meterOcr
+  const { identity, studio, career, publications, education, certifications } = TRUTH
+  const portrait = existsSync(join(process.cwd(), 'public/me.jpg'))
   return (
     <main id="content" tabIndex={-1}>
-      <header className="page-header">
-        <a className="mono muted" href={withBase('/')}>
-          ← Home
-        </a>
-        <h1>About {TRUTH.identity.name}</h1>
-        <p>{TRUTH.identity.mission}</p>
-      </header>
-      <Section label="01 — The work">
-        <div className="article">
+      <PageHead
+        meta={`${identity.role}, ${identity.location}`}
+        title={<h1 className="page-title display">About</h1>}
+        lead="I work where models meet production: computer vision, TensorRT and GPU serving."
+      />
+
+      <Block title="The work">
+        {portrait ? (
+          <Image
+            className="portrait"
+            src={withBase('/me.jpg')}
+            alt="Lourdhu Raju"
+            width={480}
+            height={600}
+          />
+        ) : null}
+        <div className="stack measure">
           <p>
-            I work where models meet production: computer vision, TensorRT, and GPU serving. At
-            Sujanix I own the meter-reading OCR platform for two state electricity utilities, from
-            training data to {m.engines.value} TensorRT FP16 engines behind Triton.
+            At {identity.company} I own the meter-reading OCR platform for two state electricity
+            utilities, from training data to {m.engines.value} TensorRT FP16 engines behind Triton.
           </p>
-          <Receipt metric={m.engines} />
           <p>
-            The service handled {m.busiestDay.value.toLocaleString('en-US')} requests on its busiest
-            day. The GPU path answers {Math.round(factor(m.p50))}× faster than the serverless path:{' '}
+            The service handled {fmt(m.busiestDay.value)} requests on its busiest day. The GPU path
+            answers {Math.round(factor(m.p50))}× faster than the serverless path:{' '}
             {show(m.p50, 'before')} to {show(m.p50)} p50 on the same photos.
           </p>
-          <Receipt metric={m.busiestDay} />
-          <Receipt metric={m.p50} />
           <p>
-            My rule is simple: measure before you claim, ship behind a canary, and make deployments
-            boring to run. When the faster path read {show(m.canaryGap)} against serverless&apos;s{' '}
-            {show(m.canaryGap, 'before')}, that gap set the rollout pace.
+            I measure before I claim, and I ship behind a canary. When the faster path read{' '}
+            {show(m.canaryGap)} against serverless&apos;s {show(m.canaryGap, 'before')}, that gap
+            set the rollout pace.
           </p>
-          <Receipt metric={m.canaryGap} />
         </div>
-      </Section>
-      <Section label="02 — spacedrift">
-        <div className="article">
-          <p>
-            I founded and run a {TRUTH.studio.team}-person ML studio alongside my full-time role. We
-            work on document AI and reproducible research operations. We have worked with{' '}
-            {TRUTH.studio.clients} clients, including {TRUTH.studio.repeatClients} repeat clients,
-            and generated INR {TRUTH.studio.revenueLakh} lakh in revenue from fixed-scope work.
-          </p>
-          <div className="receipt">
-            <SourceLink source={TRUTH.studio.source} />
-          </div>
-          <a href={TRUTH.identity.links.studio} target="_blank" rel="noreferrer">
-            Visit spacedrift ↗
-          </a>
-        </div>
-      </Section>
-      <Section label="03 — Publications & open source">
-        <div className="article">
-          {TRUTH.publications.map((p) => (
-            <div key={p.title}>
-              <h3>
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  {p.title} ↗
-                </a>
-              </h3>
-              <p className="mono muted">
-                {p.venue} · {p.year}
-              </p>
-              <p>{p.description}</p>
-              <div className="receipt">
-                <a href={p.url} target="_blank" rel="noreferrer">
-                  source ↗
-                </a>
-              </div>
-            </div>
+        <div className="sources">
+          {[m.engines, m.busiestDay, m.p50, m.canaryGap].map((metric) => (
+            <Source key={metric.label} metric={metric}>
+              {metric.label}. {metric.context}
+            </Source>
           ))}
         </div>
-      </Section>
-      <Section label="04 — Experience & credentials">
-        <Experience />
-      </Section>
-      <Section label="05 — Get in touch">
-        <a href={`mailto:${TRUTH.identity.email}`}>{TRUTH.identity.email}</a>
-        <div className="intro-actions">
-          <a
-            className="button"
-            href={withBase(TRUTH.identity.links.resume)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Résumé (PDF) ↗
-          </a>
+      </Block>
+
+      <Block title={studio.name}>
+        <div className="stack measure">
+          <p>
+            I founded and run a {studio.team}-person ML studio alongside my full-time role. We work
+            on document AI and reproducible research operations. We have worked with{' '}
+            {studio.clients} clients, including {studio.repeatClients} repeat clients, and generated
+            INR {studio.revenueLakh} lakh in revenue from fixed-scope work.
+          </p>
         </div>
-      </Section>
+        <div className="sources">
+          <div className="caption source">
+            <span>Studio figures are from my résumé.</span> <SourceLink source={studio.source} />
+          </div>
+        </div>
+        <p className="block-note">
+          <a className="line-link" href={identity.links.studio} rel="noreferrer">
+            Visit spacedrift.in
+          </a>
+        </p>
+      </Block>
+
+      <Block title="Timeline">
+        <ol className="timeline">
+          {career.map((job) => (
+            <li key={job.company}>
+              <p className="caption">{job.period}</p>
+              <div>
+                <h3>
+                  {job.role}, {job.company}
+                </h3>
+                <p className="caption">{job.location}</p>
+                <p className="timeline-text">{job.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Block>
+
+      <Block title="Publications and open source">
+        <ul className="timeline">
+          {publications.map((item) => (
+            <li key={item.title}>
+              <p className="caption">{item.year}</p>
+              <div>
+                <h3>
+                  <a href={item.url} rel="noreferrer">
+                    {item.title}
+                  </a>
+                </h3>
+                <p className="caption">{item.venue}</p>
+                <p className="timeline-text">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title="Education">
+        <ul className="timeline">
+          <li>
+            <p className="caption">{education.graduation}</p>
+            <div>
+              <h3>{education.degree}</h3>
+              <p className="caption">
+                {education.institution}, {education.location}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </Block>
+
+      <Block title="Credentials">
+        <ul className="timeline">
+          {certifications.map((item) => (
+            <li key={item.title}>
+              <p className="caption">{item.issuer}</p>
+              <div>
+                <h3>{item.title}</h3>
+                <p className="caption">{item.date}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title="Contact">
+        <p className="lead">
+          <a href={`mailto:${identity.email}`}>{identity.email}</a>
+        </p>
+        <p className="contact-actions">
+          <CopyEmail email={identity.email} />
+          <a className="line-link" href={withBase(identity.links.resume)}>
+            Résumé (PDF)
+          </a>
+        </p>
+      </Block>
     </main>
   )
 }

@@ -1,17 +1,19 @@
 import type { MetadataRoute } from 'next'
 import { posts } from '#velite'
+import { PROJECTS } from '@/content/projects'
 import { siteAddress } from '@/lib/site'
+
 export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/',
-    '/about/',
-    '/now/',
+    '/work/',
+    ...PROJECTS.map((p) => `/work/${p.slug}/`),
     '/writing/',
-    '/work/meter-ocr/',
-    '/work/svtrv2-ard/',
-    '/work/echome/',
-    '/work/finsentinel/',
     ...posts.filter((p) => !p.draft).map((p) => `/writing/${p.slug}/`),
+    '/about/',
+    '/elsewhere/',
+    '/now/',
   ].map((path) => ({ url: siteAddress(path) }))
 }
