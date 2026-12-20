@@ -314,3 +314,11 @@
     margin-top: calc(var(--line) / 2);
   }
 }
+
+@layer base {
+  em,
+  cite {
+    font-family: var(--font-archivo-italic), var(--font-archivo), Arial, sans-serif;
+    font-style: italic;
+  }
+}

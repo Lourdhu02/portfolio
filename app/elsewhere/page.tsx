@@ -3,13 +3,14 @@ import { TRUTH, PREPRINT_PAGES, SOCIAL_SOURCES, type Source } from '@/content/tr
 import { getStats } from '@/lib/stats'
 import { PageHead } from '@/components/Page'
 import { SourceLink } from '@/components/Source'
-import { siteAddress } from '@/lib/site'
+import { pageMeta } from '@/lib/meta'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Elsewhere',
-  description: 'Where to find Lourdhu Raju: code, models, notebooks, notes and the studio.',
-  alternates: { canonical: siteAddress('/elsewhere/') },
-}
+  description:
+    'Where to find Lourdhu Raju: code, models, notebooks, notes and the studio.',
+  path: '/elsewhere/',
+})
 
 type Profile = {
   name: string
@@ -94,9 +95,12 @@ export default async function Elsewhere() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta="Eight places"
-        title={<h1 className="page-title display">
-            Elsewhere<span className="red">.</span>
-          </h1>}
+        title={
+          <h1 className="page-title display">
+            Elsewhere
+            <span className="red">.</span>
+          </h1>
+        }
         lead="Code, models, notebooks, short notes and the studio."
       />
       <ul className="notes">

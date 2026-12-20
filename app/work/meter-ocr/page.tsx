@@ -7,21 +7,17 @@ import { Block } from '@/components/Page'
 import { Facts, ProjectHead } from '@/components/ProjectHead'
 import { Numbers } from '@/components/Numbers'
 import { Source } from '@/components/Source'
-import { siteAddress } from '@/lib/site'
+import { pageMeta } from '@/lib/meta'
 
 const project = find('meter-ocr')!
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: project.title,
   description:
     'Production meter-reading OCR for two state electricity utilities, served on Triton and TensorRT.',
-  alternates: { canonical: siteAddress('/work/meter-ocr/') },
-  openGraph: {
-    title: project.title,
-    description: project.line,
-    url: siteAddress('/work/meter-ocr/'),
-  },
-}
+  path: '/work/meter-ocr/',
+  image: 'work-meter-ocr',
+})
 
 /** The measurements behind a paragraph, each with its source. */
 function Sources({ metrics }: { metrics: Metric[] }) {

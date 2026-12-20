@@ -6,7 +6,7 @@ import { ProjectFigure } from '@/components/figures'
 import { Numbers } from '@/components/Numbers'
 import { Block } from '@/components/Page'
 import { Facts, ProjectHead } from '@/components/ProjectHead'
-import { siteAddress } from '@/lib/site'
+import { pageMeta } from '@/lib/meta'
 
 type Props = { params: Promise<{ slug: string }> }
 /** Meter OCR has its own page with the full case study. */
@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = find(slug)
   if (!project) return {}
-  return {
+  return pageMeta({
     title: project.title,
     description: project.line,
-    alternates: { canonical: siteAddress(`/work/${slug}/`) },
-    openGraph: { title: project.title, description: project.line, url: siteAddress(`/work/${slug}/`) },
-  }
+    path: `/work/${slug}/`,
+    image: `work-${slug}`,
+  })
 }
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params

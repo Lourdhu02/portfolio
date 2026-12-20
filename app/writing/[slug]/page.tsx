@@ -6,7 +6,8 @@ import { METRICS, PREPRINT_PAGES, type Metric } from '@/content/truth'
 import { PROJECTS } from '@/content/projects'
 import { Block, PageHead } from '@/components/Page'
 import { Source } from '@/components/Source'
-import { siteAddress, displayDate, readingTime } from '@/lib/site'
+import { pageMeta } from '@/lib/meta'
+import { displayDate, readingTime } from '@/lib/site'
 
 /** The measurements each note relies on. */
 const sources: Record<string, Metric[]> = {
@@ -32,20 +33,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = posts.find((p) => p.slug === slug && !p.draft)
-  return post
-    ? {
-        title: post.title,
-        description: post.summary,
-        alternates: { canonical: siteAddress(`/writing/${slug}/`) },
-        openGraph: {
-          type: 'article',
-          title: post.title,
-          description: post.summary,
-          url: siteAddress(`/writing/${slug}/`),
-          publishedTime: post.date,
-        },
-      }
-    : {}
+  if (!post) return {}
+  return pageMeta({
+    title: post.title,
+    description: post.summary,
+    path: `/writing/${slug}/`,
+    image: `writing-${slug}`,
+    published: post.date,
+  })
 }
 export default async function Article({ params }: Props) {
   const { slug } = await params

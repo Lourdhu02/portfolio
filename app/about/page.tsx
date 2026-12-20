@@ -7,14 +7,14 @@ import { Block, PageHead } from '@/components/Page'
 import { Source, SourceLink } from '@/components/Source'
 import { CopyEmail } from '@/components/CopyEmail'
 import { withBase } from '@/lib/path'
-import { siteAddress } from '@/lib/site'
+import { pageMeta } from '@/lib/meta'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'About',
   description:
     'Machine learning engineer at Sujanix, founder of spacedrift, and independent researcher in Bengaluru.',
-  alternates: { canonical: siteAddress('/about/') },
-}
+  path: '/about/',
+})
 
 export default function About() {
   const m = METRICS.meterOcr
@@ -24,9 +24,12 @@ export default function About() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta={`${identity.role}, ${identity.location}`}
-        title={<h1 className="page-title display">
-            About<span className="red">.</span>
-          </h1>}
+        title={
+          <h1 className="page-title display">
+            About
+            <span className="red">.</span>
+          </h1>
+        }
         lead="I work where models meet production: computer vision, TensorRT and GPU serving."
       />
 

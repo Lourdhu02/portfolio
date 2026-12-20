@@ -1,14 +1,16 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import { posts } from '#velite'
 import { PageHead } from '@/components/Page'
-import { displayDate, readingTime, siteAddress } from '@/lib/site'
+import { displayDate, readingTime } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Writing',
-  description: 'Post-mortems, inference notes and research by Lourdhu Raju.',
-  alternates: { canonical: siteAddress('/writing/') },
-}
+  description:
+    'Post-mortems, inference notes and research by Lourdhu Raju.',
+  path: '/writing/',
+})
 
 export default function Writing() {
   const published = [...posts].filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date))
@@ -16,9 +18,12 @@ export default function Writing() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta={`${published.length} field notes`}
-        title={<h1 className="page-title display">
-            Writing<span className="red">.</span>
-          </h1>}
+        title={
+          <h1 className="page-title display">
+            Writing
+            <span className="red">.</span>
+          </h1>
+        }
         lead="Post-mortems, inference notes and research. What worked, what broke, and how I measured it."
       />
       <ol className="notes">
