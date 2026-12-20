@@ -6,10 +6,10 @@ import { OG_SIZE } from './og-size'
 
 export { OG_SIZE }
 
-const WHITE = '#FFFFFF'
+const WHITE = '#F2F0EA'
 const INK = '#111111'
-const GREY = '#6B6B6B'
-const RULE = '#E6E6E3'
+const GREY = '#5C5C57'
+const RULE = '#D6D3C9'
 const RED = '#E30613'
 const MARGIN = 64
 
@@ -55,7 +55,7 @@ export async function card(spec: Card) {
         }}
       >
         {spec.kind === 'site' ? (
-          <div style={{ display: 'flex', ...display(inner / 4.897), marginLeft: -0.063 * (inner / 4.897) }}>
+          <div style={{ display: 'flex', ...display(inner / 4.442), marginLeft: -0.063 * (inner / 4.442) }}>
             {TRUTH.identity.name}
             <Dot />
           </div>
