@@ -233,20 +233,33 @@
 
   /* Scroll-linked motion runs on scroll and view timelines, off the main thread. */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .site-header::after {
-        animation: appear linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 48px;
+    /*
+     * On the homepage the header has no wordmark while the name is on screen.
+     * The swap is a switch, not a movement, so it also runs with reduced motion.
+     */
+    body:has(main[data-home]) .wordmark {
+      animation: wordmark-swap linear both;
+      animation-timeline: --name;
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes wordmark-swap {
+      0%,
+      99.9% {
+        opacity: 0;
+        visibility: hidden;
+        view-transition-name: none;
       }
 
-      @keyframes appear {
-        to {
-          opacity: 1;
-        }
+      100% {
+        opacity: 1;
+        visibility: visible;
+        view-transition-name: wordmark;
       }
+    }
 
-      /* On the homepage the header has no wordmark until the name has left. */
+    /* Below 768 px the name is two lines and does not dock. The wordmark rolls up as it leaves. */
+    @media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
       body:has(main[data-home]) .wordmark {
         animation: wordmark-roll var(--ease-set) both;
         animation-timeline: --name;
@@ -264,6 +277,20 @@
           transform: none;
           visibility: visible;
           view-transition-name: wordmark;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after {
+        animation: appear linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 48px;
+      }
+
+      @keyframes appear {
+        to {
+          opacity: 1;
         }
       }
 
@@ -323,26 +350,6 @@
         }
       }
 
-      body:has(main[data-home]) .wordmark {
-        animation: wordmark-swap linear both;
-        animation-timeline: --name;
-        animation-range: exit 0% exit 100%;
-      }
-
-      @keyframes wordmark-swap {
-        0%,
-        99.9% {
-          opacity: 0;
-          visibility: hidden;
-          view-transition-name: none;
-        }
-
-        100% {
-          opacity: 1;
-          visibility: visible;
-          view-transition-name: wordmark;
-        }
-      }
     }
   }
 
