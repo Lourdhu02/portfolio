@@ -227,29 +227,159 @@
       }
     }
 
-    /* The menu opens from the top edge and its links roll up. */
+    /*
+     * The menu. The bar drops in, then the four fields fall into place one
+     * after another and each word rises inside its field. Closing, they carry
+     * on in the same direction and leave.
+     */
     .menu {
-      clip-path: inset(0 0 100% 0);
+      --in: inset(0 100% 0 0);
+      --out: inset(0 0 0 100%);
+      --rise: 0 60%;
       transition:
-        clip-path var(--t-2) var(--ease-lift),
-        display var(--t-2) allow-discrete,
-        overlay var(--t-2) allow-discrete;
+        display 520ms allow-discrete,
+        overlay 520ms allow-discrete;
     }
 
-    .menu[open] {
+    .menu-bar,
+    .menu-strip {
+      transform: translateY(-100%);
+      transition: transform var(--t-2) var(--ease-lift);
+    }
+
+    .menu-strip {
+      transform: translateY(100%);
+    }
+
+    .menu-panel {
+      clip-path: var(--out);
+      transition:
+        clip-path 260ms var(--ease-lift) calc((3 - var(--i)) * 40ms),
+        flex-grow var(--t-3) var(--ease-set);
+    }
+
+    .menu-label > span {
+      translate: var(--rise);
+      opacity: 0;
+      transition:
+        translate var(--t-2) linear,
+        opacity var(--t-1) linear;
+    }
+
+    .menu[open] .menu-bar,
+    .menu[open] .menu-strip {
+      transform: none;
+      transition: transform var(--t-3) var(--ease-set);
+    }
+
+    .menu[open] .menu-panel {
       clip-path: inset(0);
-      transition-timing-function: var(--ease-set);
+      transition:
+        clip-path 440ms var(--ease-set) calc(var(--i) * 55ms),
+        flex-grow var(--t-3) var(--ease-set);
+    }
+
+    .menu[open] .menu-label > span {
+      translate: none;
+      opacity: 1;
+      transition:
+        translate 640ms var(--ease-set) calc(140ms + var(--i) * 55ms),
+        opacity var(--t-2) linear calc(140ms + var(--i) * 55ms);
     }
 
     @starting-style {
-      .menu[open] {
-        clip-path: inset(0 0 100% 0);
+      .menu[open] .menu-bar {
+        transform: translateY(-100%);
+      }
+
+      .menu[open] .menu-strip {
+        transform: translateY(100%);
+      }
+
+      .menu[open] .menu-panel {
+        clip-path: var(--in);
+      }
+
+      .menu[open] .menu-label > span {
+        translate: var(--rise);
+        opacity: 0;
+      }
+
+      .menu[open] .burger i {
+        transform: none;
       }
     }
 
-    .menu[open] .menu-links a {
-      animation: roll-up var(--t-3) var(--ease-set) both;
-      animation-delay: calc(60ms + var(--i) * 60ms);
+    @media (min-width: 768px) {
+      .menu {
+        --in: inset(0 0 100% 0);
+        --out: inset(100% 0 0 0);
+        /* The words are turned, so this is a rise up the column. */
+        --rise: 0 -30%;
+      }
+    }
+
+    /* First load only: the name and the tiles set themselves. */
+    html:not([data-nav]) .name .char {
+      animation: char-rise 900ms var(--ease-set) both;
+      animation-delay: calc(80ms + var(--i) * 38ms);
+    }
+
+    html:not([data-nav]) .hero .tile {
+      animation: wipe-in 800ms var(--ease-set) 420ms both;
+    }
+
+    html:not([data-nav]) .hero .reading.tile {
+      animation-delay: 540ms;
+    }
+
+    html:not([data-nav]) .hero-line {
+      animation: settle 700ms var(--ease-set) 480ms both;
+    }
+
+    html:not([data-nav]) .page-title,
+    html:not([data-nav]) .article-title {
+      animation: title-rise 900ms var(--ease-set) 60ms both;
+    }
+
+    html:not([data-nav]) .page-meta,
+    html:not([data-nav]) .page-lead {
+      animation: settle 700ms var(--ease-set) 320ms both;
+    }
+
+    @keyframes char-rise {
+      from {
+        transform: translateY(112%);
+      }
+    }
+
+    @keyframes wipe-in {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+    }
+
+    @keyframes title-rise {
+      from {
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(45%);
+      }
+
+      to {
+        clip-path: inset(-10% -10% -30% -10%);
+        transform: none;
+      }
     }
   }
 
@@ -313,6 +443,71 @@
       @keyframes appear {
         to {
           opacity: 1;
+        }
+      }
+
+      /* The band: its two rows slide against each other with the page. */
+      .band-row {
+        animation: band linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% exit 100%;
+      }
+
+      .band-reverse {
+        animation-name: band-back;
+      }
+
+      @keyframes band {
+        to {
+          transform: translateX(-45vw);
+        }
+      }
+
+      @keyframes band-back {
+        from {
+          transform: translateX(-45vw);
+        }
+      }
+
+      /* Section rules are drawn in from the left as they arrive. */
+      .block::before,
+      .index-row::before {
+        transform-origin: 0 50%;
+        animation: rule-in linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 30%;
+      }
+
+      @keyframes rule-in {
+        from {
+          transform: scaleX(0);
+        }
+      }
+
+      /* A project's number grows into its field. */
+      .headline-number {
+        transform-origin: 0 100%;
+        animation: number-in var(--ease-set) both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 45%;
+      }
+
+      @keyframes number-in {
+        from {
+          transform: translateY(18%) scale(0.72);
+        }
+      }
+
+      /* The footer's name rises out of the bottom edge. */
+      .footer-name {
+        animation: name-up linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 100%;
+      }
+
+      @keyframes name-up {
+        from {
+          transform: translateY(70%);
         }
       }
 
@@ -403,11 +598,120 @@
     animation: none;
   }
 
+  /*
+   * A field of colour sweeps up the screen between pages. The old page is
+   * swapped for the new one while it is covered. The header stays put, and a
+   * shared title travels over the top of the field.
+   */
+  .sweep {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    view-transition-name: sweep;
+  }
+
+  ::view-transition-group(sweep) {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    z-index: 30;
+    background: var(--c-blue);
+    animation: sweep 900ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  html[data-sweep='red']::view-transition-group(sweep) {
+    background: var(--c-red);
+  }
+
+  ::view-transition-image-pair(sweep) {
+    display: none;
+  }
+
+  @keyframes sweep {
+    0% {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    42%,
+    56% {
+      clip-path: inset(0);
+    }
+
+    100% {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  html[data-sweep='menu']::view-transition-group(sweep) {
+    display: none;
+  }
+
+  ::view-transition-group(site-header) {
+    z-index: 50;
+  }
+
+  /* The footer is held where it was until the field covers it. */
+  .site-footer {
+    view-transition-name: site-footer;
+  }
+
+  ::view-transition-group(site-footer) {
+    animation-duration: 400ms;
+    animation-timing-function: step-end;
+  }
+
+  ::view-transition-old(site-footer) {
+    animation: none;
+  }
+
+  ::view-transition-new(site-footer) {
+    display: none;
+  }
+
+  /*
+   * From the menu, the menu is the curtain. It stays open while the page
+   * changes behind it, then lifts away.
+   */
+  .menu {
+    view-transition-name: menu;
+  }
+
+  .menu[data-instant],
+  .menu[data-instant] * {
+    transition: none !important;
+  }
+
+  ::view-transition-group(menu) {
+    z-index: 70;
+  }
+
+  ::view-transition-old(menu) {
+    animation: curtain 800ms cubic-bezier(0.76, 0, 0.24, 1) 60ms both;
+  }
+
+  @keyframes curtain {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  html[data-sweep='menu']::view-transition-old(.page-out) {
+    display: none;
+  }
+
+  html[data-sweep='menu']::view-transition-new(.page-in) {
+    animation: rise-in 900ms var(--ease-set) 260ms both;
+  }
+
   ::view-transition-group(wordmark),
   ::view-transition-group(.title) {
-    animation-duration: var(--t-3);
-    animation-timing-function: var(--ease-set);
-    z-index: 20;
+    animation-duration: 900ms;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 60;
   }
 
   ::view-transition-old(wordmark),
@@ -415,28 +719,33 @@
   ::view-transition-old(.title),
   ::view-transition-new(.title) {
     height: 100%;
-    animation-duration: var(--t-2);
+    animation-duration: var(--t-3);
+    animation-delay: 200ms;
   }
 
+  /* Held until the field covers it, then gone. */
   ::view-transition-old(.page-out) {
-    animation: lift-out var(--t-2) var(--ease-lift) both;
+    animation: hold 400ms steps(1, end) both;
   }
 
   ::view-transition-new(.page-in) {
-    animation: rise-in var(--t-3) var(--ease-set) var(--t-1) both;
+    animation: rise-in 700ms var(--ease-set) 400ms both;
   }
 
-  @keyframes lift-out {
+  @keyframes hold {
     to {
-      transform: translateY(-28px);
       opacity: 0;
     }
   }
 
   @keyframes rise-in {
-    from {
-      transform: translateY(56px);
+    0% {
+      transform: translateY(64px);
       opacity: 0;
+    }
+
+    1% {
+      opacity: 1;
     }
   }
 
@@ -461,8 +770,15 @@
       }
     }
 
-    .nav-link::after,
-    .line-link::after {
+    ::view-transition-group(sweep) {
+      display: none;
+    }
+
+    .line-link::after,
+    .burger i,
+    .menu-panel,
+    .index-row,
+    .index-row::after {
       transition-duration: 0s;
     }
 

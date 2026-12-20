@@ -4,6 +4,7 @@ import { TRUTH } from '@/content/truth'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { GridOverlay } from '@/components/GridOverlay'
+import { Sweep } from '@/components/Sweep'
 import { pageMeta } from '@/lib/meta'
 import { siteAddress } from '@/lib/site'
 import './globals.css'
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#ffffff',
+  themeColor: '#f2f0ea',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <GridOverlay />
+        <Sweep />
       </body>
     </html>
   )
