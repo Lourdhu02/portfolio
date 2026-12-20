@@ -1,0 +1,239 @@
+@layer figures {
+  /* The reading. Sizes are in cqi so the geometry holds at any width. */
+  .reading {
+    --frame: calc(86cqi / 13);
+    container-type: inline-size;
+  }
+
+  .reading-stage {
+    background: var(--paper);
+    padding: 8cqi 7cqi 6cqi;
+  }
+
+  .reading-frames {
+    display: flex;
+    height: 9cqi;
+    font-size: 7cqi;
+    line-height: 9cqi;
+  }
+
+  .frame {
+    position: relative;
+    flex: 0 0 var(--frame);
+    text-align: center;
+  }
+
+  .frame-dropped {
+    color: var(--grey-quiet);
+  }
+
+  .frame-ink {
+    position: absolute;
+    inset: 0;
+    color: var(--ink);
+    opacity: 0;
+  }
+
+  .blank {
+    display: inline-block;
+    width: 0.42em;
+    height: max(1px, 0.07em);
+    background: currentColor;
+  }
+
+  .reading-crop {
+    position: relative;
+    margin-top: 7cqi;
+  }
+
+  .crop-box {
+    position: absolute;
+    inset: -3.5cqi -3.5cqi 2cqi;
+  }
+
+  .corner {
+    position: absolute;
+    width: 4cqi;
+    height: 4cqi;
+    border: 0 solid var(--ink);
+  }
+
+  .corner-tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .corner-tr {
+    top: 0;
+    right: 0;
+    border-width: 1px 1px 0 0;
+  }
+
+  .corner-bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1px 1px;
+  }
+
+  .corner-br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .reading-value {
+    font-size: 28cqi;
+    line-height: 0.86;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .value-char {
+    display: inline-block;
+    width: 0.5em;
+    text-align: center;
+  }
+
+  .value-point {
+    width: 0.24em;
+  }
+
+  .reading-rule {
+    display: block;
+    height: 1px;
+    margin-top: 9cqi;
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .reading-stages {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3cqi;
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+    color: var(--grey);
+  }
+
+  .reading-stages li {
+    position: relative;
+  }
+
+  .stage-ink {
+    position: absolute;
+    inset: 0;
+    color: var(--ink);
+    background: var(--paper);
+    opacity: 0;
+  }
+
+  .reading-stages li:last-child .stage-ink {
+    opacity: 1;
+  }
+
+  .reading figcaption {
+    margin-top: 12px;
+  }
+
+  .read-again {
+    margin-left: 4px;
+    color: var(--ink);
+  }
+
+  /* Project figures: type and hairlines on paper. */
+  .fig {
+    background: var(--paper);
+    padding: 24px;
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+  }
+
+  .fig-head {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .fig-sub {
+    margin-top: 8px;
+    max-width: 18em;
+  }
+
+  .fig-label {
+    color: var(--grey);
+  }
+
+  .fig-label:not(:first-child) {
+    margin-top: 16px;
+  }
+
+  .fig-columns {
+    margin-top: 16px;
+    columns: 2;
+    column-gap: 16px;
+  }
+
+  .fig-columns li {
+    break-inside: avoid;
+  }
+
+  .chain {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .chain li {
+    display: flex;
+    align-items: center;
+  }
+
+  .chain li + li::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    margin-inline: 8px;
+    background: var(--ink);
+  }
+
+  .chain-new {
+    font-weight: 600;
+  }
+
+  .fig-ard .fig-head {
+    margin-top: 4px;
+  }
+
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    max-width: 320px;
+  }
+
+  .mark {
+    aspect-ratio: 1;
+    border: 1px solid var(--ink);
+  }
+
+  .mark-on {
+    background: var(--ink);
+  }
+
+  .corpus-field {
+    width: 100%;
+    height: auto;
+  }
+
+  .fig-corpus .fig-label {
+    margin-top: 16px;
+  }
+
+  .fig-inline {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+}

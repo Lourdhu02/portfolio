@@ -1,0 +1,270 @@
+@layer components {
+  /* Hero */
+  .hero {
+    --hero-top: 12px;
+    padding-top: var(--hero-top);
+    padding-bottom: calc(var(--line) * 3);
+  }
+
+  .hero-name {
+    margin-inline: var(--margin);
+    container-type: inline-size;
+    view-timeline: --name block;
+    view-timeline-inset: calc(var(--wordmark-top) + 0.86 * var(--wordmark)) 0px;
+  }
+
+  /*
+   * The name runs from margin to margin. --name-em is the inked width of the
+   * line in em at width 80, weight 600, tracking -0.03em, taken from the font's
+   * advance widths and side bearings: "Lourdhu" alone on phones, the full
+   * name from 768 px. --name-inset is the left side bearing of the L, pulled
+   * back so its stem sits on the margin.
+   */
+  .name {
+    --name-em: 2.915;
+    --name-inset: 0.063em;
+    font-size: calc(100cqi / var(--name-em));
+    line-height: 0.86;
+    margin-left: calc(-1 * var(--name-inset));
+    transform-origin: 0 0;
+  }
+
+  .name > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-row {
+    margin-top: calc(var(--line) * 1.5);
+    row-gap: calc(var(--line) * 1.5);
+    align-items: start;
+  }
+
+  .hero-line,
+  .hero-proof,
+  .hero-row .reading {
+    grid-column: 1 / -1;
+  }
+
+  .hero-number {
+    font-size: var(--f-page);
+    line-height: 0.88;
+  }
+
+  .hero-proof .source {
+    margin-top: 12px;
+    max-width: 22em;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      --hero-top: 8px;
+    }
+
+    .name {
+      --name-em: 4.897;
+      white-space: nowrap;
+    }
+
+    .name > span {
+      display: inline;
+    }
+
+    .hero-line {
+      grid-column: 3 / -1;
+      grid-row: 1;
+      max-width: 22em;
+    }
+
+    .hero-proof {
+      grid-column: 1 / span 2;
+      grid-row: 1;
+    }
+
+    .hero-row .reading {
+      grid-column: 3 / span 3;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-line {
+      grid-column: 5 / span 4;
+    }
+
+    .hero-proof {
+      grid-column: 1 / span 4;
+    }
+
+    .hero-row .reading {
+      grid-column: 9 / -1;
+      grid-row: 1;
+    }
+  }
+
+  /* Work index */
+  .work-head {
+    padding-bottom: 0;
+  }
+
+  .index {
+    margin-top: var(--line);
+  }
+
+  .index-row {
+    position: relative;
+    row-gap: var(--line);
+    padding-block: calc(var(--line) * 1.5);
+  }
+
+  .index-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--margin) auto;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .index-title {
+    font-size: var(--f-index);
+    line-height: 0.92;
+  }
+
+  .index-title a {
+    text-decoration: none;
+  }
+
+  .index-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.1em;
+  }
+
+  .index-line {
+    margin-top: 16px;
+    max-width: 24em;
+  }
+
+  .index-number {
+    font-size: var(--f-index);
+    line-height: 0.92;
+  }
+
+  .index-proof .source {
+    margin-top: 8px;
+    max-width: 22em;
+  }
+
+  .index-figure {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .index-main,
+    .index-proof {
+      grid-row: 1;
+    }
+
+    .index-figure {
+      grid-column: 3 / span 3;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .index-main {
+      grid-column: 5 / span 5;
+    }
+
+    .index-figure {
+      grid-column: 10 / -1;
+      grid-row: 1;
+    }
+  }
+
+  .work-more {
+    padding-block: var(--line) calc(var(--line) * 3);
+    position: relative;
+  }
+
+  .work-more::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--margin) auto;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* Contact */
+  .contact-line {
+    max-width: 26em;
+  }
+
+  .email {
+    margin-top: calc(var(--line) * 1.5);
+    font-size: clamp(1.5rem, 6.9vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .email a {
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.14em;
+  }
+
+  .contact-actions {
+    margin-top: var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  /* Sources */
+  .source a {
+    color: var(--ink);
+    display: inline-block;
+    padding-block: 2px;
+  }
+
+  .source-note {
+    display: inline;
+  }
+
+  .source-note summary {
+    display: inline;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+    list-style: none;
+    padding-block: 2px;
+  }
+
+  .source-note summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .source-note summary:hover {
+    text-decoration-color: var(--red);
+  }
+
+  .source-note[open] > span {
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Register numbers */
+  .roll-row {
+    display: inline-flex;
+  }
+
+  .roll-slot {
+    display: inline-block;
+    overflow: clip;
+    padding-block: 0.1em;
+    margin-block: -0.1em;
+  }
+
+  .roll-digit {
+    display: inline-block;
+  }
+}

@@ -242,18 +242,20 @@ export const METRICS = {
 export const TRUTH = {
   identity: {
     name: 'Lourdhu Raju',
-    siteUrl: 'https://lourdhu02.github.io',
+    siteUrl: 'https://lourdu.netlify.app',
     role: 'Machine Learning Engineer',
     focus: 'Production Computer Vision · GPU Inference · Applied GenAI',
     company: 'Sujanix',
     location: 'Bengaluru, India',
     email: 'b.lourdhuraju1234@gmail.com',
-    mission: 'I make vision models fast, honest and boring to run.',
-    /** Hero line under the name. Design places it; Content owns the words. */
-    headline: 'Vision models that answer in milliseconds and say “I don’t know” when they should.',
-    /** One-breath pitch for the hero and meta description. */
+    /** Meta description. */
     pitch:
       'Machine learning engineer in Bengaluru. I build and serve production OCR for two state electricity utilities on TensorRT and Triton, and every number on this site links to where it was measured.',
+    /** The one line under the name on the homepage. */
+    line: 'I build and run the OCR that reads electricity meters for two state utilities at Sujanix. I also run spacedrift, a small ML studio in Bengaluru.',
+    /** Contact section. */
+    availability:
+      'I’m open to collaborations on OCR, inference and agents, studio projects through spacedrift, and talks or guest posts.',
     links: {
       github: 'https://github.com/Lourdhu02',
       linkedin: 'https://linkedin.com/in/lourdhu',
