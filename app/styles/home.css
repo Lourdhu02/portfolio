@@ -202,11 +202,15 @@
 
   .email {
     margin-top: calc(var(--line) * 1.5);
-    font-size: clamp(1.5rem, 6.9vw, 3.5rem);
-    line-height: 1.1;
+    container-type: inline-size;
   }
 
+  /* The address is 11.3 em wide in the display voice. It fills its column and never wraps. */
   .email a {
+    display: inline-block;
+    font-size: min(3.5rem, calc(100cqi / 11.6));
+    line-height: 1.2;
+    white-space: nowrap;
     text-decoration-thickness: 0.04em;
     text-underline-offset: 0.14em;
   }
