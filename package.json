@@ -8,6 +8,8 @@
     "build": "velite && next build && node scripts/fix-export-paths.mjs",
     "start": "node scripts/serve-export.mjs",
     "lint": "eslint",
+    "verify": "node scripts/verify.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "check:claims": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-claims.mjs"
   },
   "dependencies": {
