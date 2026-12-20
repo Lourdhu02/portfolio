@@ -25,9 +25,17 @@ function Glyph({ token }: { token: string }) {
   return token === BLANK ? <i className="blank" /> : <>{token}</>
 }
 
-export function Reading({ still = false, id }: { still?: boolean; id?: string }) {
+export function Reading({
+  still = false,
+  id,
+  className = '',
+}: {
+  still?: boolean
+  id?: string
+  className?: string
+}) {
   return (
-    <figure className="reading" data-still={still ? '' : undefined} id={id}>
+    <figure className={`reading ${className}`.trim()} data-still={still ? '' : undefined} id={id}>
       <div className="reading-stage" aria-hidden="true">
         <div className="reading-frames display">
           {FRAMES.map((token, j) => {

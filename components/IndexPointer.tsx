@@ -93,7 +93,7 @@ export function IndexPointer({ children }: { children: ReactNode }) {
     }
   }, [])
   return (
-    <div ref={panel} className="pointer-figure" aria-hidden="true">
+    <div ref={panel} className="pointer-figure tone-ground" aria-hidden="true">
       <div className="pointer-window">
         <div className="pointer-strip">{children}</div>
       </div>

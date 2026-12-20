@@ -37,7 +37,7 @@ export function WorkIndex({
               </p>
               <Source metric={project.index.metric}>{sentence(project.index.label)}</Source>
             </div>
-            <div className="index-figure">
+            <div className="index-figure tone-ground">
               <ProjectFigure kind={project.figure} />
             </div>
           </li>

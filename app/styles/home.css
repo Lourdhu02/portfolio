@@ -14,14 +14,12 @@
   }
 
   /*
-   * The name runs from margin to margin. --name-em is the inked width of the
-   * line in em at width 80, weight 600, tracking -0.03em, taken from the font's
-   * advance widths and side bearings: "Lourdhu" alone on phones, the full
-   * name from 768 px. --name-inset is the left side bearing of the L, pulled
-   * back so its stem sits on the margin.
+   * The name runs from margin to margin: its first word alone on phones, the
+   * whole line from 768 px. --name-inset is the left side bearing of the L,
+   * pulled back so its stem sits on the margin.
    */
   .name {
-    --name-em: 2.915;
+    --name-em: var(--name-em-word);
     --name-inset: 0.063em;
     font-size: calc(100cqi / var(--name-em));
     line-height: 0.86;
@@ -30,15 +28,43 @@
     transform-origin: var(--name-inset) 0;
   }
 
-  .name > span {
+  /* Each word is a window. Its letters rise into it one after another. */
+  .name .word {
     display: block;
     white-space: nowrap;
+    overflow: clip;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+  }
+
+  .name .char {
+    display: inline-block;
   }
 
   .hero-row {
     margin-top: calc(var(--line) * 1.5);
-    row-gap: calc(var(--line) * 1.5);
-    align-items: start;
+    row-gap: var(--gutter);
+    align-items: stretch;
+  }
+
+  /* A tile: one field of colour on the grid. */
+  .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-proof {
+    gap: calc(var(--line) * 2);
+    padding: 20px 20px 24px;
+  }
+
+  .hero-line {
+    padding-bottom: var(--line);
+  }
+
+  .hero-row .reading figcaption {
+    padding: 0 7cqi 6cqi;
   }
 
   .hero-line,
@@ -53,8 +79,45 @@
   }
 
   .hero-proof .source {
-    margin-top: 12px;
     max-width: 22em;
+  }
+
+  /* The band: two rows of type that slide against each other as the page scrolls. */
+  .band {
+    overflow: clip;
+    padding-block: clamp(20px, 3vw, 44px);
+  }
+
+  .band-row {
+    display: flex;
+    width: max-content;
+    font-size: clamp(3rem, 9vw, 9.5rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .band-row span {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .band-stop {
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-inline: 0.22em 0.3em;
+    background: var(--c-red);
+  }
+
+  .band + .work .block:first-child::before {
+    display: none;
+  }
+
+  /* The second row is drawn in outline. */
+  .band-reverse {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    margin-left: -18vw;
   }
 
   @media (min-width: 768px) {
@@ -63,12 +126,12 @@
     }
 
     .name {
-      --name-em: 4.897;
+      --name-em: var(--name-em-line);
       white-space: nowrap;
     }
 
-    .name > span {
-      display: inline;
+    .name .word {
+      display: inline-block;
     }
 
     .hero-line {
@@ -125,6 +188,59 @@
     background: var(--rule);
   }
 
+  /* With a mouse, a row floods with its colour, read in from the left. */
+  .index-row {
+    --flood: var(--c-red);
+    isolation: isolate;
+    transition: color var(--t-2) linear;
+  }
+
+  .index-row:nth-child(3n + 2) {
+    --flood: var(--c-blue);
+  }
+
+  .index-row:nth-child(3n) {
+    --flood: var(--c-ink);
+  }
+
+  .index-row::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--flood);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--t-3) var(--ease-set);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .index-row:hover,
+    .index-row:has(.index-title a:focus-visible) {
+      --ink: #ffffff;
+      --grey: #ffffff;
+      --accent: #ffffff;
+      color: var(--ink);
+    }
+
+    .index-row:hover::after,
+    .index-row:has(.index-title a:focus-visible)::after {
+      clip-path: inset(0);
+    }
+  }
+
+  /* The whole row is the link. */
+  .index-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .index-proof .source a,
+  .index-proof .source summary {
+    position: relative;
+    z-index: 1;
+  }
+
   .index-title {
     font-size: var(--f-index);
     line-height: 0.92;
@@ -136,7 +252,7 @@
 
   .index-title a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 0.04em;
     text-underline-offset: 0.1em;
   }
@@ -196,27 +312,43 @@
   }
 
   /* Contact */
+  .contact {
+    padding-block: calc(var(--line) * 3) calc(var(--line) * 4);
+  }
+
+  .contact.block::before {
+    display: none;
+  }
+
   .contact-line {
     max-width: 26em;
   }
 
   .email {
-    margin-top: calc(var(--line) * 1.5);
+    margin-top: calc(var(--line) * 2);
     container-type: inline-size;
   }
 
-  /* The address is 11.3 em wide in the display voice. It fills its column and never wraps. */
+  /* The address is 11.8 em wide in the display voice. It runs margin to margin and never wraps. */
   .email a {
     display: inline-block;
-    font-size: min(3.5rem, calc(100cqi / 11.6));
+    font-size: calc(100cqi / 11.9);
     line-height: 1.2;
+    margin-left: -0.04em;
     white-space: nowrap;
-    text-decoration-thickness: 0.04em;
-    text-underline-offset: 0.14em;
+    text-decoration-thickness: 0.035em;
+    text-underline-offset: 0.12em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--t-2) linear;
+  }
+
+  .email a:hover,
+  .email a:focus-visible {
+    text-decoration-color: currentColor;
   }
 
   .contact-actions {
-    margin-top: var(--line);
+    margin-top: calc(var(--line) * 0.5);
     display: flex;
     flex-wrap: wrap;
     gap: 8px 28px;
@@ -249,7 +381,7 @@
   }
 
   .source-note summary:hover {
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--accent);
   }
 
   .source-note[open] > span {
