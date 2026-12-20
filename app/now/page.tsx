@@ -15,6 +15,7 @@ export default function Now() {
   return (
     <main id="content" tabIndex={-1}>
       <PageHead
+        tone="red"
         meta={`Updated ${displayDate(NOW.updated)}`}
         title={
           <h1 className="page-title display">

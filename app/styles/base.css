@@ -3,19 +3,36 @@
 :root {
   color-scheme: light;
 
-  /* The whole palette. Nothing else is allowed on screen. */
+  /*
+   * The palette. The page sits on a warm off-white. Red, blue and ink are
+   * used as whole fields: a section takes one with a tone class below, which
+   * re-points these same tokens, so everything inside follows.
+   */
+  --c-red: #e30613;
+  --c-blue: #1b3cf0;
+  --c-ink: #111111;
+  --c-ground: #f2f0ea;
+
+  --ground: var(--c-ground);
   --white: #ffffff;
-  --paper: #f6f6f4;
-  --ink: #111111;
-  --grey: #6b6b6b;
-  --grey-quiet: #8c8c8c;
-  --rule: #e6e6e3;
-  --red: #e30613;
+  --paper: #e6e3d9;
+  --ink: var(--c-ink);
+  --grey: #5c5c57;
+  --grey-quiet: #8c8a83;
+  --rule: #d6d3c9;
+  --accent: var(--c-red);
 
   /* Grid: 4, 6 or 12 columns. --axis is the column where content starts. */
   --cols: 4;
   --margin: 16px;
   --gutter: 16px;
+
+  /*
+   * The inked width of the name in em, in the display voice: the whole line,
+   * and its first word alone. The name is sized by dividing a width by these.
+   */
+  --name-em-line: 4.454;
+  --name-em-word: 2.467;
 
   /* Rhythm: one body line, split into 4 px units. */
   --line: 1.75rem;
@@ -131,7 +148,7 @@
 
 @layer base {
   html {
-    background: var(--white);
+    background: var(--ground);
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -161,12 +178,16 @@
   }
 
   ::selection {
-    background: var(--red);
+    background: var(--c-red);
     color: var(--white);
   }
 
+  .tone-red ::selection {
+    background: var(--c-ink);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--red);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -182,7 +203,7 @@
   }
 
   a:hover {
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--accent);
   }
 
   strong,
@@ -209,7 +230,7 @@
   }
 
   .red {
-    color: var(--red);
+    color: var(--accent);
   }
 
   .sr-only {
@@ -228,7 +249,8 @@
     left: var(--margin);
     z-index: 100;
     padding: 8px 12px;
-    background: var(--white);
+    background: var(--c-ground);
+    color: var(--c-ink);
     transform: translateY(-200%);
   }
 
@@ -320,5 +342,57 @@
   cite {
     font-family: var(--font-archivo-italic), var(--font-archivo), Arial, sans-serif;
     font-style: italic;
+  }
+}
+
+@layer layout {
+  /* Tones: a section that is a field of one colour. */
+  .tone-red,
+  .tone-blue,
+  .tone-ink {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  /* Back to the page's own colours, for a figure that sits inside a field. */
+  .tone-ground {
+    --ground: var(--c-ground);
+    --ink: var(--c-ink);
+    --grey: #5c5c57;
+    --grey-quiet: #8c8a83;
+    --rule: #d6d3c9;
+    --paper: #e6e3d9;
+    --accent: var(--c-red);
+    color: var(--ink);
+  }
+
+  .tone-red {
+    --ground: var(--c-red);
+    --ink: #ffffff;
+    --grey: #ffffff;
+    --grey-quiet: #ffc2c6;
+    --rule: rgb(255 255 255 / 0.4);
+    --paper: #c20410;
+    --accent: #ffffff;
+  }
+
+  .tone-blue {
+    --ground: var(--c-blue);
+    --ink: #ffffff;
+    --grey: #e3e7ff;
+    --grey-quiet: #aab6ff;
+    --rule: rgb(255 255 255 / 0.32);
+    --paper: #1430cc;
+    --accent: #ffffff;
+  }
+
+  .tone-ink {
+    --ground: var(--c-ink);
+    --ink: #f2f0ea;
+    --grey: #b8b6ae;
+    --grey-quiet: #85837c;
+    --rule: rgb(255 255 255 / 0.2);
+    --paper: #1e1e1e;
+    --accent: var(--c-red);
   }
 }

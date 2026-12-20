@@ -23,6 +23,7 @@ export default function About() {
   return (
     <main id="content" tabIndex={-1}>
       <PageHead
+        tone="ink"
         meta={`${identity.role}, ${identity.location}`}
         title={
           <h1 className="page-title display">
@@ -38,7 +39,7 @@ export default function About() {
           <Image
             className="portrait"
             src={withBase('/me.jpg')}
-            alt="Lourdhu Raju"
+            alt="Lourdu Raju"
             width={480}
             height={600}
           />

@@ -8,7 +8,7 @@ import { displayDate, readingTime } from '@/lib/site'
 export const metadata: Metadata = pageMeta({
   title: 'Writing',
   description:
-    'Post-mortems, inference notes and research by Lourdhu Raju.',
+    'Post-mortems, inference notes and research by Lourdu Raju.',
   path: '/writing/',
 })
 
@@ -17,6 +17,7 @@ export default function Writing() {
   return (
     <main id="content" tabIndex={-1}>
       <PageHead
+        tone="red"
         meta={`${published.length} field notes`}
         title={
           <h1 className="page-title display">

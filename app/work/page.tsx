@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/meta'
 export const metadata: Metadata = pageMeta({
   title: 'Work',
   description:
-    'Six projects by Lourdhu Raju: production OCR, an open-source AI curriculum, text recognition research, local agents, private document AI and a preprint.',
+    'Six projects by Lourdu Raju: production OCR, an open-source AI curriculum, text recognition research, local agents, private document AI and a preprint.',
   path: '/work/',
 })
 
@@ -15,6 +15,7 @@ export default function Work() {
   return (
     <main id="content" tabIndex={-1}>
       <PageHead
+        tone="blue"
         meta="Six projects, 2025 to 2026"
         title={
           <h1 className="page-title display">

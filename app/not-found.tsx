@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Page not found' }
 export default function NotFound() {
   return (
     <main id="content" tabIndex={-1}>
-      <section className="grid not-found">
+      <section className="grid not-found tone-red">
         <p className="full not-found-mark display" aria-hidden="true">
           NA<span className="red">.</span>
         </p>

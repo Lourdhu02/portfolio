@@ -13,6 +13,16 @@
     padding-block: calc(var(--line) * 1.5) calc(var(--line) * 2.5);
   }
 
+  .page-head-field {
+    padding-block: calc(var(--line) * 2) calc(var(--line) * 3);
+    margin-bottom: calc(var(--line) * 1.5);
+  }
+
+  .page-head-field + .block::before,
+  .headline + .block::before {
+    display: none;
+  }
+
   .page-meta > * + * {
     margin-top: 8px;
   }
@@ -40,7 +50,9 @@
   /* The project's number, across the whole grid. */
   .headline {
     row-gap: var(--line);
-    padding-bottom: calc(var(--line) * 2.5);
+    padding-block: calc(var(--line) * 2) calc(var(--line) * 2.5);
+    margin-bottom: calc(var(--line) * 1.5);
+    overflow: clip;
   }
 
   .headline-number {
@@ -240,7 +252,7 @@
 
   .notes-title a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 0.05em;
     text-underline-offset: 0.12em;
   }
@@ -336,7 +348,7 @@
   /* 404 */
   .not-found {
     row-gap: var(--line);
-    padding-top: var(--line);
+    padding-block: calc(var(--line) * 2) calc(var(--line) * 3);
   }
 
   .not-found-mark {

@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/meta'
 export const metadata: Metadata = pageMeta({
   title: 'Elsewhere',
   description:
-    'Where to find Lourdhu Raju: code, models, notebooks, notes and the studio.',
+    'Where to find Lourdu Raju: code, models, notebooks, notes and the studio.',
   path: '/elsewhere/',
 })
 
@@ -94,6 +94,7 @@ export default async function Elsewhere() {
   return (
     <main id="content" tabIndex={-1}>
       <PageHead
+        tone="blue"
         meta="Eight places"
         title={
           <h1 className="page-title display">
