@@ -16,10 +16,12 @@ export default function Work() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta="Six projects, 2025 to 2026"
-        title={<h1 className="page-title display">Work</h1>}
+        title={<h1 className="page-title display">
+            Work<span className="red">.</span>
+          </h1>}
         lead="One production system, four open-source projects and one preprint. Each has one number, and each number has a source."
       />
-      <WorkIndex projects={PROJECTS} />
+      <WorkIndex projects={PROJECTS} level={2} />
     </main>
   )
 }

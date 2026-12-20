@@ -24,7 +24,7 @@
   .page-title {
     font-size: clamp(3rem, 11vw, 11rem);
     line-height: 0.88;
-    margin-left: -0.045em;
+    margin-left: -0.03em;
   }
 
   .article-title {

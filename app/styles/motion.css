@@ -1,2 +1,442 @@
+/*
+ * Motion. One language: things roll up into place like a meter register and
+ * settle hard. Only transform, opacity and clip-path are animated.
+ */
 @layer motion {
+  .wordmark {
+    view-transition-name: wordmark;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  /* The pointer figure: hidden unless a mouse is over the index. */
+  .index-wrap {
+    overflow-x: clip;
+  }
+
+  .pointer-figure {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
+    .index-figure {
+      display: none;
+    }
+
+    .pointer-figure {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 400px;
+      height: 300px;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .pointer-window {
+      height: 100%;
+      overflow: clip;
+      background: var(--paper);
+      clip-path: inset(50%);
+      transition: clip-path var(--t-2) var(--ease-lift);
+    }
+
+    .pointer-figure[data-open] .pointer-window {
+      clip-path: inset(0);
+      transition-timing-function: var(--ease-set);
+    }
+
+    .pointer-strip {
+      height: 100%;
+      transform: translateY(calc(var(--row, 0) * -100%));
+      transition: transform var(--t-3) var(--ease-set);
+    }
+
+    .pointer-cell {
+      height: 100%;
+      display: grid;
+      align-content: center;
+    }
+  }
+
+  .pointer-cell figcaption,
+  .index-figure figcaption {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The signature: the hero reads a meter. Plays once from CSS on load. */
+    .reading:not([data-still]) .crop-box {
+      animation: detect var(--t-3) var(--ease-set) both;
+    }
+
+    .reading:not([data-still]) .frame {
+      animation: frame-in var(--t-2) var(--ease-set) both;
+      animation-delay: calc(400ms + var(--j) * 55ms);
+    }
+
+    .reading:not([data-still]) .frame-ink {
+      animation: strike var(--t-2) linear both;
+      animation-delay: calc(1300ms + var(--d) * 50ms);
+    }
+
+    .reading:not([data-still]) .reading-rule {
+      animation: draw var(--t-3) var(--ease-set) both;
+      animation-delay: 1300ms;
+    }
+
+    .reading:not([data-still]) .value-char {
+      animation: read var(--t-3) var(--ease-set) both;
+      animation-delay: calc(1850ms + var(--i) * 70ms);
+    }
+
+    .reading:not([data-still]) .stage-ink {
+      animation: stage linear both;
+    }
+
+    .reading:not([data-still]) li:nth-child(1) .stage-ink {
+      animation-duration: 400ms;
+    }
+
+    .reading:not([data-still]) li:nth-child(2) .stage-ink {
+      animation-duration: 900ms;
+      animation-delay: 400ms;
+    }
+
+    .reading:not([data-still]) li:nth-child(3) .stage-ink {
+      animation-duration: 550ms;
+      animation-delay: 1300ms;
+    }
+
+    .reading:not([data-still]) li:nth-child(4) .stage-ink {
+      animation-name: stage-last;
+      animation-duration: 100ms;
+      animation-delay: 1850ms;
+    }
+
+    @keyframes detect {
+      from {
+        opacity: 0;
+        transform: rotate(-5deg) scale(1.14);
+      }
+    }
+
+    @keyframes frame-in {
+      from {
+        opacity: 0;
+        transform: translateY(60%);
+      }
+    }
+
+    @keyframes strike {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes draw {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    /* Each digit leaves its frame and sets as the reading. */
+    @keyframes read {
+      0% {
+        opacity: 0;
+        transform: translate(
+            calc((var(--source) + 0.5) * var(--frame) - var(--centre) * 1em),
+            -23.54cqi
+          )
+          scale(0.25);
+      }
+
+      1% {
+        opacity: 1;
+        transform: translate(
+            calc((var(--source) + 0.5) * var(--frame) - var(--centre) * 1em),
+            -23.54cqi
+          )
+          scale(0.25);
+      }
+
+      100% {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes stage {
+      0% {
+        opacity: 0;
+      }
+
+      1%,
+      99% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes stage-last {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes roll-up {
+      from {
+        transform: translateY(115%);
+      }
+    }
+
+    /* The menu opens from the top edge and its links roll up. */
+    .menu {
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path var(--t-2) var(--ease-lift),
+        display var(--t-2) allow-discrete,
+        overlay var(--t-2) allow-discrete;
+    }
+
+    .menu[open] {
+      clip-path: inset(0);
+      transition-timing-function: var(--ease-set);
+    }
+
+    @starting-style {
+      .menu[open] {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+
+    .menu[open] .menu-links a {
+      animation: roll-up var(--t-3) var(--ease-set) both;
+      animation-delay: calc(60ms + var(--i) * 60ms);
+    }
+  }
+
+  /* Scroll-linked motion runs on scroll and view timelines, off the main thread. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after {
+        animation: appear linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 48px;
+      }
+
+      @keyframes appear {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* On the homepage the header has no wordmark until the name has left. */
+      body:has(main[data-home]) .wordmark {
+        animation: wordmark-roll var(--ease-set) both;
+        animation-timeline: --name;
+        animation-range: exit 55% exit 100%;
+      }
+
+      @keyframes wordmark-roll {
+        from {
+          transform: translateY(160%);
+          visibility: hidden;
+          view-transition-name: none;
+        }
+
+        to {
+          transform: none;
+          visibility: visible;
+          view-transition-name: wordmark;
+        }
+      }
+
+      /* Index rows arrive along the grid: the title slides onto the axis, the number rolls up. */
+      .index-title {
+        animation: slide-on var(--ease-set) both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 28%;
+      }
+
+      @keyframes slide-on {
+        from {
+          transform: translateX(calc((100vw - 2 * var(--margin) + var(--gutter)) / var(--cols)));
+        }
+      }
+
+      .index-number .roll-digit {
+        animation: roll-up var(--ease-set) both;
+        animation-timeline: view(block);
+        animation-range: entry calc(20% + var(--i) * 12%) cover calc(18% + var(--i) * 2.5%);
+      }
+    }
+
+    /* From 768 px the name is one line, and it docks into the header as the wordmark. */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+      .hero-name {
+        position: relative;
+        z-index: 20;
+      }
+
+      .name {
+        --dock-scale: tan(atan2(var(--wordmark), 1em));
+        --dock-shift: calc(0.86em - 0.86 * var(--wordmark));
+        animation: dock linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0
+          calc(var(--header) + var(--hero-top) - var(--wordmark-top) + var(--dock-shift));
+      }
+
+      @keyframes dock {
+        0% {
+          transform: none;
+          opacity: 1;
+          view-transition-name: wordmark;
+        }
+
+        99.9% {
+          transform: translateY(var(--dock-shift)) scale(var(--dock-scale));
+          opacity: 1;
+          view-transition-name: wordmark;
+        }
+
+        100% {
+          transform: translateY(var(--dock-shift)) scale(var(--dock-scale));
+          opacity: 0;
+          view-transition-name: none;
+        }
+      }
+
+      body:has(main[data-home]) .wordmark {
+        animation: wordmark-swap linear both;
+        animation-timeline: --name;
+        animation-range: exit 0% exit 100%;
+      }
+
+      @keyframes wordmark-swap {
+        0%,
+        99.9% {
+          opacity: 0;
+          visibility: hidden;
+          view-transition-name: none;
+        }
+
+        100% {
+          opacity: 1;
+          visibility: visible;
+          view-transition-name: wordmark;
+        }
+      }
+    }
+  }
+
+  /* Page transitions. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  /* Only named parts move. The rest of the page changes at once. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-old(root) {
+    display: none;
+  }
+
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 10;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  ::view-transition-group(wordmark),
+  ::view-transition-group(.title) {
+    animation-duration: var(--t-3);
+    animation-timing-function: var(--ease-set);
+    z-index: 20;
+  }
+
+  ::view-transition-old(wordmark),
+  ::view-transition-new(wordmark),
+  ::view-transition-old(.title),
+  ::view-transition-new(.title) {
+    height: 100%;
+    animation-duration: var(--t-2);
+  }
+
+  ::view-transition-old(.page-out) {
+    animation: lift-out var(--t-2) var(--ease-lift) both;
+  }
+
+  ::view-transition-new(.page-in) {
+    animation: rise-in var(--t-3) var(--ease-set) var(--t-1) both;
+  }
+
+  @keyframes lift-out {
+    to {
+      transform: translateY(-28px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      transform: translateY(56px);
+      opacity: 0;
+    }
+  }
+
+  /* Reduced motion: no travel, only a short change of opacity. */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) {
+      animation-duration: 0s !important;
+    }
+
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: cross var(--t-1) linear both !important;
+    }
+
+    ::view-transition-old(*) {
+      animation-direction: reverse !important;
+    }
+
+    @keyframes cross {
+      from {
+        opacity: 0;
+      }
+    }
+
+    .pointer-window,
+    .pointer-strip,
+    .nav-link::after,
+    .line-link::after {
+      transition-duration: 0s;
+    }
+  }
 }

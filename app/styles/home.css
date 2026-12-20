@@ -26,7 +26,8 @@
     font-size: calc(100cqi / var(--name-em));
     line-height: 0.86;
     margin-left: calc(-1 * var(--name-inset));
-    transform-origin: 0 0;
+    /* Scale about the margin, so the L stays on it while the name docks. */
+    transform-origin: var(--name-inset) 0;
   }
 
   .name > span {
@@ -136,7 +137,7 @@
   .index-title a:hover {
     text-decoration: underline;
     text-decoration-color: var(--red);
-    text-decoration-thickness: 0.05em;
+    text-decoration-thickness: 0.04em;
     text-underline-offset: 0.1em;
   }
 
@@ -266,5 +267,12 @@
 
   .roll-digit {
     display: inline-block;
+  }
+}
+
+@layer components {
+  /* The homepage hero already shows the reading, so its index row does not repeat it. */
+  main[data-home] .index-row[data-figure='reading'] .index-figure {
+    display: none;
   }
 }

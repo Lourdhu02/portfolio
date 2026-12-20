@@ -16,7 +16,9 @@ export default function Writing() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta={`${published.length} field notes`}
-        title={<h1 className="page-title display">Writing</h1>}
+        title={<h1 className="page-title display">
+            Writing<span className="red">.</span>
+          </h1>}
         lead="Post-mortems, inference notes and research. What worked, what broke, and how I measured it."
       />
       <ol className="notes">

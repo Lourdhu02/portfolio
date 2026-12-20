@@ -29,11 +29,10 @@
   .wordmark-clip {
     position: absolute;
     left: var(--margin);
-    top: 0;
-    height: var(--header);
-    padding-top: var(--wordmark-top);
+    top: var(--wordmark-top);
+    height: calc(0.86 * var(--wordmark));
     overflow: clip;
-    overflow-clip-margin: 4px;
+    overflow-clip-margin: 5px;
   }
 
   .wordmark {
@@ -142,8 +141,11 @@
     justify-content: space-between;
   }
 
-  .menu-top .wordmark {
-    padding-top: 0;
+  .menu-mark {
+    font-size: var(--wordmark);
+    line-height: 0.86;
+    margin-left: -0.063em;
+    text-decoration: none;
   }
 
   .menu-links {

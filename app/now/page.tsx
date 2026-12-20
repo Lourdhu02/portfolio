@@ -14,7 +14,9 @@ export default function Now() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta={`Updated ${displayDate(NOW.updated)}`}
-        title={<h1 className="page-title display">Now</h1>}
+        title={<h1 className="page-title display">
+            Now<span className="red">.</span>
+          </h1>}
         lead="What has my attention in Bengaluru."
       />
       {NOW.items.map((item) => (

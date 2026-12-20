@@ -37,7 +37,7 @@ export function Menu({ email }: { email: string }) {
       </a>
       <dialog ref={dialog} className="menu" aria-label="Menu">
         <div className="menu-top">
-          <Link className="wordmark display" href="/" onClick={close}>
+          <Link className="menu-mark display" href="/" onClick={close}>
             Lourdhu Raju<span className="red">.</span>
           </Link>
           <button type="button" className="menu-button" onClick={close}>

@@ -94,7 +94,9 @@ export default async function Elsewhere() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta="Eight places"
-        title={<h1 className="page-title display">Elsewhere</h1>}
+        title={<h1 className="page-title display">
+            Elsewhere<span className="red">.</span>
+          </h1>}
         lead="Code, models, notebooks, short notes and the studio."
       />
       <ul className="notes">

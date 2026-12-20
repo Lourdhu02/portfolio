@@ -17,13 +17,16 @@ export function ProjectHead({ project }: { project: Project }) {
         }
         title={
           <ViewTransition name={`title-${project.slug}`} share="title" default="none">
-            <h1 className="page-title display">{project.title}</h1>
+            <h1 className="page-title display">
+              {project.title}
+              <span className="red">.</span>
+            </h1>
           </ViewTransition>
         }
         lead={project.line}
       />
       <section className="grid headline" aria-label="Headline number">
-        <p className="full headline-number display red">
+        <p className="full headline-number display">
           <Roll value={project.headline.value} />
         </p>
         <div className="body headline-note">

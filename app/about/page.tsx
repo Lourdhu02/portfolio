@@ -24,7 +24,9 @@ export default function About() {
     <main id="content" tabIndex={-1}>
       <PageHead
         meta={`${identity.role}, ${identity.location}`}
-        title={<h1 className="page-title display">About</h1>}
+        title={<h1 className="page-title display">
+            About<span className="red">.</span>
+          </h1>}
         lead="I work where models meet production: computer vision, TensorRT and GPU serving."
       />
 

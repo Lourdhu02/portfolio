@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { METRICS, PREPRINT_PAGES, TRUTH, fmt } from '@/content/truth'
 import type { Figure } from '@/content/projects'
 import { Reading } from './Reading'
@@ -84,16 +85,17 @@ function Recall() {
 }
 
 function Corpus() {
+  const pattern = useId()
   return (
     <div className="fig fig-corpus">
       <svg viewBox="0 0 400 160" role="presentation" className="corpus-field">
         <defs>
-          <pattern id="corpus-mark" width="8" height="8" patternUnits="userSpaceOnUse">
+          <pattern id={pattern} width="8" height="8" patternUnits="userSpaceOnUse">
             <rect x="2" y="2" width="4" height="4" fill="#111111" />
           </pattern>
         </defs>
         {/* 50 columns by 20 rows: one mark per document. */}
-        <rect width="400" height="160" fill="url(#corpus-mark)" />
+        <rect width="400" height="160" fill={`url(#${pattern})`} />
       </svg>
       <p className="fig-label">
         {fmt(METRICS.finSentinel.corpus.value)} synthetic documents, 10 layouts
