@@ -6,8 +6,8 @@ import { useRef } from 'react'
 import { NAV } from './nav'
 
 /**
- * The small-screen menu. A native modal dialog: the browser traps focus,
- * closes on Escape and returns focus to the button. Without JavaScript the
+ * The small-screen menu. A native modal dialog: the page behind is inert,
+ * Escape closes it and focus returns to the button. Without JavaScript the
  * button is a plain link to the same list in the footer.
  */
 export function Menu({ email }: { email: string }) {
@@ -15,6 +15,20 @@ export function Menu({ email }: { email: string }) {
   const pathname = usePathname()
   const open = () => dialog.current?.showModal()
   const close = () => dialog.current?.close()
+  /** Tab wraps inside the dialog, so focus never moves to the browser's own controls. */
+  const wrap = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key !== 'Tab') return
+    const stops = event.currentTarget.querySelectorAll<HTMLElement>('a[href], button')
+    const first = stops[0]
+    const last = stops[stops.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
   return (
     <>
       <a
@@ -35,7 +49,7 @@ export function Menu({ email }: { email: string }) {
       >
         Menu
       </a>
-      <dialog ref={dialog} className="menu" aria-label="Menu">
+      <dialog ref={dialog} className="menu" aria-label="Menu" onKeyDown={wrap}>
         <div className="menu-top">
           <Link className="menu-mark display" href="/" onClick={close}>
             Lourdhu Raju<span className="red">.</span>
