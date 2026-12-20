@@ -1,0 +1,316 @@
+@layer reset, base, layout, components, figures, motion;
+
+:root {
+  color-scheme: light;
+
+  /* The whole palette. Nothing else is allowed on screen. */
+  --white: #ffffff;
+  --paper: #f6f6f4;
+  --ink: #111111;
+  --grey: #6b6b6b;
+  --grey-quiet: #8c8c8c;
+  --rule: #e6e6e3;
+  --red: #e30613;
+
+  /* Grid: 4, 6 or 12 columns. --axis is the column where content starts. */
+  --cols: 4;
+  --margin: 16px;
+  --gutter: 16px;
+
+  /* Rhythm: one body line, split into 4 px units. */
+  --line: 1.75rem;
+  --header: 64px;
+  --wordmark: 22px;
+  --wordmark-top: calc((var(--header) - 0.86 * var(--wordmark)) / 2);
+
+  /* Scale: perfect fourth from the body size. */
+  --f-caption: 0.875rem;
+  --l-caption: 1.25rem;
+  --f-body: 1.0625rem;
+  --l-body: 1.75rem;
+  --f-lead: 1.5rem;
+  --l-lead: 2rem;
+  --f-small-head: 2rem;
+  --l-small-head: 2.25rem;
+  --f-section: 2.625rem;
+  --l-section: 2.75rem;
+  --f-index: clamp(2.75rem, 7.5vw, 7rem);
+  --f-page: clamp(4.5rem, 13vw, 13.75rem);
+
+  /* Motion: things arrive on --ease-set and leave on --ease-lift. */
+  --ease-set: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-lift: cubic-bezier(0.7, 0, 0.84, 0);
+  --t-1: 120ms;
+  --t-2: 240ms;
+  --t-3: 480ms;
+  --t-4: 960ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cols: 6;
+    --margin: 32px;
+    --gutter: 24px;
+    --f-body: 1.125rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --cols: 12;
+    --margin: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --margin: 64px;
+    --gutter: 32px;
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote,
+  pre {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--white);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header) + 16px);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-archivo), Arial, sans-serif;
+    font-size: var(--f-body);
+    line-height: var(--l-body);
+    font-weight: 400;
+    font-synthesis: none;
+    font-variant-numeric: tabular-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    /* Lets the header react to the homepage name leaving the screen. */
+    timeline-scope: --name;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  ::selection {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--red);
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  /* Display voice: the same family, narrow and heavy. */
+  .display {
+    font-stretch: 80%;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .caption {
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+    color: var(--grey);
+  }
+
+  .lead {
+    font-size: var(--f-lead);
+    line-height: var(--l-lead);
+  }
+
+  .red {
+    color: var(--red);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: var(--margin);
+    z-index: 100;
+    padding: 8px 12px;
+    background: var(--white);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+}
+
+@layer layout {
+  /* The grid every page sits on. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--margin);
+  }
+
+  /* Left of the text axis: labels, dates, numbers, sources. */
+  .meta {
+    grid-column: 1 / -1;
+  }
+
+  /* On the text axis: content. */
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .meta {
+      grid-column: 1 / span 2;
+    }
+
+    .body {
+      grid-column: 3 / -1;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .meta {
+      grid-column: 1 / span 4;
+    }
+
+    .body {
+      grid-column: 5 / -1;
+    }
+  }
+
+  /* A ruled section: its name left of the axis, its content on it. */
+  .block {
+    row-gap: var(--line);
+    padding-block: calc(var(--line) * 2);
+    position: relative;
+  }
+
+  .block::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--margin) auto;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .block > .meta {
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+    color: var(--grey);
+    padding-top: 4px;
+  }
+
+  .measure > * {
+    max-width: 34em;
+  }
+
+  .stack > * + * {
+    margin-top: var(--line);
+  }
+
+  .stack-tight > * + * {
+    margin-top: calc(var(--line) / 2);
+  }
+}

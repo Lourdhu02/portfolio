@@ -1,52 +1,52 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
 import { TRUTH } from '@/content/truth'
-import { Header, Footer } from '@/components/SiteChrome'
-import { withBase } from '@/lib/path'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
+import { GridOverlay } from '@/components/GridOverlay'
 import { siteAddress } from '@/lib/site'
-import { MotionSystem } from '@/components/MotionSystem'
 import './globals.css'
-const sans = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
-const mono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
+
+// Archivo, one variable file: weight 400 to 600, width 80 to 100.
+const archivo = localFont({
+  src: [
+    { path: './fonts/archivo.woff2', weight: '400 600', style: 'normal' },
+    { path: './fonts/archivo-italic.woff2', weight: '400 600', style: 'italic' },
+  ],
+  variable: '--font-archivo',
   display: 'swap',
-  preload: true,
+  adjustFontFallback: 'Arial',
+  declarations: [{ prop: 'font-stretch', value: '80% 100%' }],
 })
-const { name, role, pitch, links } = TRUTH.identity
+
+const { name, pitch, links } = TRUTH.identity
+const title = `${name}, machine learning engineer`
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteAddress()),
-  title: { default: `${name} — ${role}`, template: `%s — ${name}` },
+  title: { default: title, template: `%s · ${name}` },
   description: pitch,
   alternates: { canonical: siteAddress() },
   openGraph: {
     type: 'website',
     siteName: name,
-    title: `${name} — ${role}`,
+    title,
     description: pitch,
     url: siteAddress(),
-    images: [{ url: withBase('/og.png'), width: 1200, height: 630, alt: `${name}, ${role}` }],
   },
-  twitter: { card: 'summary_large_image', images: [withBase('/og.png')] },
-  icons: { icon: withBase('/icon.svg') },
+  twitter: { card: 'summary_large_image' },
 }
-const themeScript = `try{var t=localStorage.getItem('portfolio-theme')||'light';if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}catch{document.documentElement.dataset.theme='light'}`
+
+export const viewport: Viewport = {
+  colorScheme: 'light',
+  themeColor: '#ffffff',
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const sameAs = [...new Set(Object.values(links).filter((url) => url.startsWith('https://')))]
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" className={archivo.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>
-            {'[data-motion], [data-page-stage] { opacity:1!important; transform:none!important; }'}
-          </style>
-        </noscript>
         {sameAs.map((url) => (
           <link key={url} rel="me" href={url} />
         ))}
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'Person',
               name,
-              jobTitle: role,
+              jobTitle: TRUTH.identity.role,
               url: siteAddress(),
               worksFor: { '@type': 'Organization', name: TRUTH.identity.company },
               sameAs,
@@ -69,12 +69,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#content" className="skip-link">
           Skip to content
         </a>
-        <div className="shell">
-          <Header />
-          <MotionSystem>{children}</MotionSystem>
-          <Footer />
-        </div>
-        <script src={withBase('/preferences.js')} defer />
+        <Header />
+        {children}
+        <Footer />
+        <GridOverlay />
       </body>
     </html>
   )
