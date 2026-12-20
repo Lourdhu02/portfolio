@@ -1,52 +1,81 @@
-# Lourdhu Raju — portfolio
+# Lourdhu Raju, portfolio
 
-A white-first portfolio with a restrained cobalt accent, built with Next.js 16 App Router, React 19, Tailwind v4, Motion for React and Velite. Full-width asymmetric grids, square project cards, custom SVG diagrams and an animated full-screen index. The header button switches directly between light and dark, and remembers the preference.
+The personal site of Lourdhu Raju, machine learning engineer in Bengaluru. It is a static site set entirely in one typeface, Archivo, on a white page with one red accent. The design brief is in [DESIGN.md](DESIGN.md).
+
+Built with Next.js 16 (App Router, static export), React 19 and Velite. Styles are plain CSS with custom properties and cascade layers. There is no CSS framework and no animation library.
 
 ## Run locally
 
-Use Node.js 22 and the pnpm version declared in package.json.
+Use Node.js 22 or newer and the pnpm version declared in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## Content
+The site is at http://localhost:3000. Press `G` on any page to show the column grid.
 
-- `content/truth.ts`: identity, public links, career, metrics, measurement context and source records. Update numbers here; preserve their provenance.
-- `content/writing/*.mdx`: articles compiled to HTML by Velite. Drafts are excluded from public routes.
-- `content/now.ts`: dated notes about current work.
-- `public/me.jpg`: optional portrait. Without it, the server renders a typographic LR block.
-- `public/LourdhuRaju_Resume.pdf`: résumé.
-- `lib/stats.ts`: build-time GitHub and Hugging Face requests, each with a five-second timeout. Verified fallbacks and sources live in truth.ts.
-
-## GitHub Pages
-
-Select **GitHub Actions** as the repository's Pages source. `.github/workflows/deploy.yml` validates, builds, uploads `out/`, and deploys when main changes. It chooses an empty base path for an owner.github.io repository, and `/<repo>` otherwise. This repository publishes at `https://lourdhu02.github.io/portfolio/`.
+To look at the production build:
 
 ```sh
-# Match the project-site deployment locally (PowerShell)
-$env:NEXT_PUBLIC_BASE_PATH='/portfolio'
 pnpm build
+pnpm start
 ```
 
-`lib/path.ts` prefixes native links and public assets. Canonical URLs, sitemap and robots use the same base. `.nojekyll` preserves Next's `_next` directory. Serve the exported folder with a static file server; `next start` is not used for static exports.
+`pnpm build` writes the static site to `out/`. `pnpm start` serves that folder at http://localhost:3021.
+
+## Content
+
+- `content/truth.ts`: identity, links, career, every metric with its context and source. Change numbers here and nowhere else.
+- `content/projects.ts`: the six projects. Each number is read from `truth.ts`.
+- `content/writing/*.mdx`: the notes, compiled by Velite. Drafts are left out of the build.
+- `content/now.ts`: the Now page.
+- `public/me.jpg`: optional portrait for the About page, 4:5. It is shown in greyscale. The page is complete without it.
+- `public/LourdhuRaju_Resume.pdf`: the résumé.
+- `lib/stats.ts`: GitHub and Hugging Face counts, fetched at build time with a five-second timeout and a recorded fallback.
+
+## Structure
+
+- `app/`: routes. `app/styles/` holds the CSS, one file per layer: `base`, `chrome`, `home`, `figures`, `pages`, `motion`.
+- `app/fonts/`: Archivo, subset and self-hosted, with its licence. The two `.ttf` files are static cuts used only to draw the share images.
+- `app/og/[name]/route.tsx`: share images, written as PNG files at build time. One for the site, one per project, one per note.
+- `components/`: the header, menu, footer, the work index and its pointer figure, the reading figure and the project figures.
+- `scripts/`: the build fix described below and the checks.
+
+## Motion
+
+All scroll-linked motion is CSS (`animation-timeline`), so it runs off the main thread and the page reads the same without it. Page changes use React's `ViewTransition` with Next's `Link`. JavaScript is used for five small things: the figure that follows the pointer over the work index, replaying the reading, the menu dialog, the copy button and the clock.
+
+`prefers-reduced-motion: reduce` has its own still version. Browsers without scroll timelines or view transitions show the finished state.
 
 ## Checks
 
 ```sh
 pnpm lint
+pnpm exec tsc --noEmit
 pnpm check:claims
 pnpm build
-pnpm exec tsc --noEmit
+pnpm verify
+pnpm lighthouse
 ```
 
-The claims check validates bold numeric claims in MDX against the metric registry. Source receipts explain private measurements without fabricating public links. Build output and browser audits are the evidence for performance; a Lighthouse target is not a guaranteed score on every machine.
+- `check:claims` checks every bold number in the notes against `content/truth.ts`.
+- `verify` opens the built site in Chrome at 360, 768, 1280 and 1920 px. For every page it records console output, failed requests, horizontal overflow, axe violations and the share of red pixels on each screen, and saves a screenshot. It also checks the keyboard path, the menu dialog, client-side navigation, the page with JavaScript off, reduced motion, and scrolling at 4x CPU throttle. Results are in `docs/verification.json` and `docs/screenshots/`.
+- `lighthouse` runs Lighthouse in its mobile form on eight pages, once with its default simulated throttling and once with the throttling really applied, and writes `docs/lighthouse.json`. Scores vary a little between runs and machines.
 
-`components/MotionSystem.tsx` provides shared route exit/entry, viewport reveals, spring card interactions and reading progress. Internal links retain native anchor fallbacks and use Next client navigation after an exit animation. Content is pre-rendered to static HTML. `prefers-reduced-motion` disables movement, and noscript fallbacks retain content and navigation. `components/Navigation.tsx` uses a native modal dialog for focus containment, Escape dismissal and an inert background. Its cobalt shutters and numbered links animate with Motion. `components/ThemeToggle.tsx` owns theme interaction, observes the prepaint theme and synchronizes across tabs; `public/preferences.js` only handles the clock and email copying.
+Both browser checks need Chrome installed.
 
-`scripts/fix-export-paths.mjs` creates flat RSC segment filename aliases on Windows for the URLs expected by Next 16.3's client router; Linux exports are unchanged. This is covered by browser navigation and failed-request checks.
+## Deployment
 
-To review the production export locally, run `pnpm start` with the same `NEXT_PUBLIC_BASE_PATH` used to build, then run `pnpm verify` in another terminal. The browser checks require Chrome and cover 320–1920px layouts, both themes, reduced motion, routing, menu focus/scroll behavior, theme persistence and accessibility. The Lab route, inference model, training code and public assets have been removed; the verification suite asserts their former URLs return 404.
+The site is published at https://lourdu.netlify.app from the `out/` folder that `pnpm build` produces.
 
-Current screenshots are in `docs/screenshots/iteration-3-*`; current browser results are in `docs/verification.json`. Earlier iteration reviews are historical records.
+A GitHub Pages workflow is also kept in `.github/workflows/deploy.yml`. It builds with a base path for a project site:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH='/portfolio'
+pnpm build
+```
+
+`lib/path.ts` adds the base path to links and public assets, and the canonical URLs, sitemap and share images use it too.
+
+`scripts/fix-export-paths.mjs` runs at the end of the build. On Windows, Next 16.3 writes some route payload files with a path its own client router does not ask for, and this script adds the names it expects. On Linux it does nothing.
