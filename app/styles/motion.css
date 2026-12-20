@@ -21,8 +21,29 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
-    .index-figure {
-      display: none;
+    /*
+     * With a mouse the figure follows the pointer, so the one in the row is
+     * hidden. With the keyboard it shows in the row's last three columns,
+     * laid over the row so that nothing moves.
+     */
+    .index-row {
+      position: relative;
+    }
+
+    .index-row .index-figure {
+      display: block;
+      position: absolute;
+      top: 50%;
+      right: var(--margin);
+      z-index: 5;
+      width: calc((100% - 2 * var(--margin) + var(--gutter)) / 4 - var(--gutter));
+      transform: translateY(-50%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .index-row:has(.index-title a:focus-visible) .index-figure {
+      visibility: visible;
     }
 
     .pointer-figure {
@@ -439,11 +460,18 @@
       }
     }
 
-    .pointer-window,
-    .pointer-strip,
     .nav-link::after,
     .line-link::after {
       transition-duration: 0s;
+    }
+
+    /* Nothing follows the pointer. Hovering a row shows its figure in place. */
+    .pointer-figure {
+      display: none;
+    }
+
+    .index-row:hover .index-figure {
+      visibility: visible;
     }
   }
 }

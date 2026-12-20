@@ -9,7 +9,8 @@ const DAMPING = 30
 /**
  * The figure that follows the pointer over the work index. One panel holds
  * every project's figure in a strip and rolls to the row under the pointer.
- * With the keyboard, or with reduced motion, it opens in place beside the row.
+ * With the keyboard, or with reduced motion, CSS shows the row's own figure
+ * in place and this panel stays out of it.
  */
 export function IndexPointer({ children }: { children: ReactNode }) {
   const panel = useRef<HTMLDivElement>(null)
@@ -56,10 +57,10 @@ export function IndexPointer({ children }: { children: ReactNode }) {
       tx = Math.min(Math.max(px + 40, window.innerWidth * 0.66), right)
       ty = Math.max(80, Math.min(py - h / 2, window.innerHeight - h - 16))
     }
-    const show = (row: HTMLElement, px: number, py: number, follow: boolean) => {
+    const show = (row: HTMLElement, px: number, py: number) => {
       element.style.setProperty('--row', String(rows.indexOf(row)))
       target(px, py)
-      if (!open || !follow) {
+      if (!open) {
         x = tx
         y = ty
         vx = vy = 0
@@ -67,41 +68,27 @@ export function IndexPointer({ children }: { children: ReactNode }) {
       }
       open = true
       element.dataset.open = ''
-      if (follow) run()
+      run()
     }
     const hide = () => {
       open = false
       delete element.dataset.open
     }
-    const beside = (row: HTMLElement) => {
-      const box = row.getBoundingClientRect()
-      return [window.innerWidth, box.top + box.height / 2] as const
-    }
-
     const onMove = (event: PointerEvent) => {
-      if (!fine.matches || event.pointerType !== 'mouse') return
+      if (!fine.matches || still.matches || event.pointerType !== 'mouse') return
       const row = (event.target as HTMLElement).closest<HTMLElement>('.index-row')
-      if (!row) return hide()
-      if (still.matches) show(row, ...beside(row), false)
-      else show(row, event.clientX, event.clientY, true)
-    }
-    const onFocus = (event: FocusEvent) => {
-      const link = event.target as HTMLElement
-      if (!fine.matches || !link.matches('.index-title a:focus-visible')) return
-      const row = link.closest<HTMLElement>('.index-row')
-      if (row) show(row, ...beside(row), false)
+      if (row) show(row, event.clientX, event.clientY)
+      else hide()
     }
     index.addEventListener('pointermove', onMove)
     index.addEventListener('pointerleave', hide)
-    index.addEventListener('focusin', onFocus)
-    index.addEventListener('focusout', hide)
+    index.addEventListener('focusin', hide)
     window.addEventListener('scroll', hide, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       index.removeEventListener('pointermove', onMove)
       index.removeEventListener('pointerleave', hide)
-      index.removeEventListener('focusin', onFocus)
-      index.removeEventListener('focusout', hide)
+      index.removeEventListener('focusin', hide)
       window.removeEventListener('scroll', hide)
     }
   }, [])
