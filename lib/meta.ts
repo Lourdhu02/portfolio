@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { TRUTH } from '@/content/truth'
 import { OG_SIZE } from './og-size'
-import { withBase } from './path'
 import { siteAddress } from './site'
 
 type Page = {
@@ -18,7 +17,7 @@ type Page = {
 /** Canonical address, share card and share image for one page. */
 export function pageMeta({ title, description, path, image = 'site', published }: Page): Metadata {
   const url = siteAddress(path)
-  const images = [{ url: withBase(`/og/${image}.png`), ...OG_SIZE, alt: title }]
+  const images = [{ url: siteAddress(`/og/${image}.png`), ...OG_SIZE, alt: title }]
   return {
     title,
     description,
