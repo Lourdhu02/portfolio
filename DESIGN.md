@@ -1,168 +1,250 @@
 # Design brief
 
-A personal site for Lourdhu Raju, machine learning engineer in Bengaluru. Readers are engineering leads, founders and researchers. In ten seconds they should know who he is, what he builds and one number that proves it. In one minute they should have seen the best work and know how to write to him.
+A personal site for Lourdhu Raju, machine learning engineer in Bengaluru. The readers are engineering leads, founders and researchers. In ten seconds they should know who he is, what he builds and one number that proves it. In one minute they should have seen the best work and know how to write to him.
 
-The direction is Swiss typographic minimalism: one typeface, a visible grid, very large type, white paper, one red. The layout stays quiet and the motion carries the richness.
+## The idea
+
+Lourdhu's work is teaching machines to read type: digits on an electricity meter become a number a billing system can trust. So the site is built from type alone, and it behaves like a reading. Numbers are treated as readings: each one is set large, and each one carries its source, the way the production system returns a value with a confidence.
+
+Three rules follow from that.
+
+1. **Load is still.** The page arrives complete: name, one line, one number. Nothing important animates in.
+2. **Scroll and pointer bring the motion.** What moves, moves like a meter register: it rolls up into a fixed window and settles hard.
+3. **One signature.** The hero reads a meter the way the real decoder does, frame by frame.
 
 ## Typeface: Archivo
 
-One family for everything: **Archivo** by Omnibus-Type (SIL Open Font License), variable on two axes, weight 100 to 900 and width 62 to 125.
+One family for everything: **Archivo** by Omnibus-Type, SIL Open Font License, variable in weight (100 to 900) and width (62 to 125).
 
-Why Archivo:
+I chose it by setting the real hero in nine open-source grotesks at 1280 px and 360 px: Archivo at two widths, Schibsted Grotesk, Host Grotesk, Familjen Grotesk, Mona Sans, Hanken Grotesk, Radio Canada Big and Zalando Sans. The specimen is in `.specimen/index.html` (not tracked by git) if you want to look.
 
-- It is a grotesque in the nineteenth-century line that the Swiss designers worked from, not a neutral UI sans. The `R`, `a`, `t` and the figures have visible construction at display sizes.
-- The width axis gives one family a real display voice and a real text voice. Display is set semi-condensed and heavy (width 80, weight 600), so a two-word name can be set at 20vw on a 360 px phone. Text is set at normal width (width 100, weight 400). The contrast comes from one family, so nothing looks assembled.
-- Its tabular figures are good. Numbers are this site's proof, and `23×`, `1,386 ms` and `99.8%` need to align in columns and hold still while digits change in the signature moment.
-- It is not a framework default and is rarely used on engineer portfolios.
+Why Archivo won:
 
-There is no monospace face. Code blocks in writing use the system `ui-monospace` stack, so no second font is downloaded. Small labels are set in Archivo, not in mono.
+- At width 80 and weight 600 the name reads as a poster, not a web heading. "Lourdhu Raju." is 5.0 em wide in that setting, so it fills a 1280 px page at 234 px. The others need 186 to 206 px for the same line and look like large UI text.
+- Its full stop is a square. The red full stop after the name is the site's mark, and a square reads as Swiss where a round dot reads as friendly. Schibsted, Familjen, Mona and Radio Canada all have round dots.
+- The condensed tabular figures look like a meter register. `4777.1` in Archivo at width 80 is already the hero figure before anything is drawn around it.
+- At normal width and weight 400 it is a plain, even text face at 18 px. One family gives two voices, so nothing looks assembled.
+- It is not a framework default, and it is rare on engineers' sites.
 
-Loading: the variable woff2 is subset to Basic Latin plus the punctuation the content uses (`× → – ’ “ ” · ₹ é`), self-hosted through `next/font/local`, preloaded, with `font-display: swap` and a size-adjusted Arial fallback that `next/font` generates, so the swap causes no layout shift. Target weight: under 45 KB.
+Settings: display is width 80, weight 600, tracking -0.03 em. Text is width 100, weight 400, with 600 for emphasis. Numbers always use tabular figures.
 
-If Archivo does not hold up in real rendering at 360 px, the fallback choice is Schibsted Grotesk (also OFL), with the same scale. I will note any switch here.
+There is no monospace face for labels. Code blocks in the writing use the system `ui-monospace` stack, so no second font is downloaded.
+
+Loading: one variable woff2, instanced to the ranges in use (weight 300 to 800, width 75 to 100) and subset to Basic Latin, Latin-1 and the punctuation the content uses. It is self-hosted through `next/font/local`, preloaded, with `font-display: swap` and a size-adjusted fallback so the swap causes no layout shift. A small italic file (text weights only) loads on writing pages without preload. The OFL text ships beside the font files.
 
 ## Grid
 
-A 12-column grid that is drawn, not just implied. A hairline (`--rule`) marks the left edge of columns 1, 4, 7 and 10 in the page margin of the homepage hero and fades out below it, so the reader sees the structure once and then trusts it.
+Twelve columns from edge to edge, with two fixed axes that every page obeys. The **margin axis** is column 1. The **text axis** is column 5. Meta goes left of the text axis (dates, sources, captions, the numbers). Content starts on it. This is the classic asymmetric Swiss page, and holding it on every page is what makes the grid visible without drawing it.
 
-| Width | Columns | Margin | Gutter |
-|---|---|---|---|
-| 360 | 4 | 16 px | 16 px |
-| 768 | 8 | 32 px | 24 px |
-| 1280 | 12 | 48 px | 24 px |
-| 1920 | 12 | 64 px | 32 px |
+| Width | Columns | Margin | Gutter | Text axis |
+|---|---|---|---|---|
+| 360 | 4 | 16 px | 16 px | column 1 (meta stacks above content) |
+| 768 | 6 | 32 px | 24 px | column 3 |
+| 1280 | 12 | 48 px | 24 px | column 5 |
+| 1920 | 12 | 64 px | 32 px | column 5 |
 
-The grid runs edge to edge up to 1920 px. Text measure is capped at 34 em for paragraphs, wherever they sit on the grid.
+Hairline rules (`--rule`, 1 px) run the full width between index rows and above the footer. There are no boxes, cards, borders, badges or pills anywhere.
 
-Deliberate breaks, only these:
+Deliberate breaks, only these three:
 
-1. The hero proof number hangs into the left margin by its own figure width, so `23×` reads as a mark, not a line of text.
-2. In the work index, the project figure follows the pointer and ignores the columns.
-3. On each project page the headline number spans all 12 columns once.
+1. **The name runs from margin to margin exactly.** Its size is computed from the font's own metrics at build time, so the L sits on the margin axis and the red full stop ends on the right margin at every width. On phones it stacks in two lines and "Lourdhu" spans the width.
+2. **The index figure follows the pointer** and ignores the columns.
+3. **Each project page sets its headline number across all twelve columns**, once.
+
+Pressing `G` shows the column grid as hairlines. It is a small courtesy to designers and it is how I will check alignment.
 
 ## Type scale and rhythm
 
-Baseline unit 4 px. Every line height and vertical space is a multiple of 4. Body is 18 px on 28 px (17 on 28 under 768 px).
+The baseline is one body line, 28 px, divided into 4 px units for small type. Every line height and every vertical space is a multiple of 4, and section spacing is in whole body lines.
 
-Modular scale, ratio 1.333 (perfect fourth), fluid above step 3:
+Ratio 1.333 (perfect fourth) from an 18 px body:
 
-| Step | Size | Line | Use |
+| Step | Size | Line height | Use |
 |---|---|---|---|
-| -1 | 14 px | 20 | Captions, sources, dates (grey) |
-| 0 | 18 px | 28 | Body |
-| 1 | 24 px | 32 | Lead paragraphs, project descriptions |
-| 2 | 32 px | 36 | Small headings |
-| 3 | 42 px | 44 | Section headings |
-| 4 | clamp(48, 7.5vw, 104) | 0.95 | Project titles in the index |
-| 5 | clamp(64, 14vw, 240) | 0.88 | Project page titles, the proof number |
-| 6 | clamp(72, 20vw, 360) | 0.82 | The name, homepage only |
+| -1 | 14 px | 20 px | Sources, captions, dates, nav (grey or ink) |
+| 0 | 18 px (17 under 768) | 28 px | Body |
+| 1 | 24 px | 32 px | Lead paragraph, index descriptions |
+| 2 | 32 px | 36 px | Small headings |
+| 3 | 42 px | 44 px | Section headings, the email address |
+| 4 | clamp(44 px, 7.5vw, 112 px) | 0.92 | Project titles in the index, index numbers |
+| 5 | clamp(72 px, 13vw, 220 px) | 0.88 | Project page titles and headline numbers |
+| name | page width / 5.0 | 0.86 | "Lourdhu Raju." on the homepage only |
 
-Display steps are tracked tighter (−0.03 em) and use width 80. Hierarchy comes from size, weight and position. Colour does no hierarchical work beyond ink versus grey.
+Paragraphs are capped at 34 em. Hierarchy comes from size, weight and position. Colour only separates ink from grey.
 
 ## Colour
 
-Exactly the seven tokens from the brief, declared once as custom properties. No tints, shadows, gradients or opacity tricks that create new colours on screen. `color-scheme: light` on the root, one theme, no toggle. The current dark theme, the theme toggle and its script are removed.
+Exactly the seven tokens from the palette, declared once as custom properties. No tints, shadows, gradients or resting opacity that would put an eighth colour on screen. `color-scheme: light` on the root. The dark theme, the toggle and their script are removed.
 
-Red (`#E30613`) appears only here, and stays under 2% of any screen:
+Red (`#E30613`) appears only here:
 
-- The full stop after the name in the hero.
-- `23×` on the homepage, the one proof number. On each project page, its single headline number.
-- Link hover: the underline turns red, the text stays ink.
-- Focus: a 2 px red outline with 3 px offset on every control.
-- Text selection: red background, white text.
+- The full stop after the name.
+- One number per screen: `23×` in the homepage hero, and the headline number on each project page. Index numbers further down are ink.
+- Link hover and the current page in the nav: the underline turns red, the text stays ink.
+- Focus: a 2 px red outline, 3 px offset, on every control.
+- Text selection: red behind white text.
 
-`--paper` is used only behind code blocks and project figures. `--grey-quiet` is used only for the large figure strokes and icons, never small text.
+I will measure this, not estimate it: the verification script counts red pixels in every screenshot and fails above 2%.
 
-## Motion language
+`--paper` sits only behind project figures and code blocks. `--grey-quiet` is used only for large figure marks, never for small text.
 
-One idea: **the page reads itself into place**, the way the OCR system reads a meter. Things are measured, then set. Motion is short, decisive and settles hard, like type locking into a forme.
+## Motion
 
-Shared tokens:
+### Language: the register
+
+A mechanical meter shows its reading on drums that roll up into a window. That is the one motion on this site, at three scales:
+
+- **Digits** roll up into their slots (the red number on each screen).
+- **Lines** of display type rise from behind their own baseline mask.
+- **Panels** roll: the index figure changes project by rolling, and pages change by the old content lifting out and the new rising in.
+
+Reading moves left to right. Setting moves bottom to top. Nothing fades in place, nothing drifts, nothing bounces.
 
 | Token | Value | Use |
 |---|---|---|
-| `--ease-set` | `cubic-bezier(0.16, 1, 0.3, 1)` | Everything that arrives |
+| `--ease-set` | `cubic-bezier(0.16, 1, 0.3, 1)` | Everything that arrives: fast start, hard settle |
 | `--ease-lift` | `cubic-bezier(0.7, 0, 0.84, 0)` | Everything that leaves |
-| `--t-1` | 120 ms | Colour and underline changes |
-| `--t-2` | 240 ms | Menu, overlays, focus |
-| `--t-3` | 480 ms | Line unmasking, figure reveal |
-| `--t-4` | 960 ms | Signature steps, page transition |
+| `--t-1` | 120 ms | Underlines, hover |
+| `--t-2` | 240 ms | Menu, overlays, figure open, exits |
+| `--t-3` | 480 ms | Line and digit rolls, page entrance |
+| `--t-4` | 960 ms | The longest single step of the signature |
+| Stagger | 60 ms per line or digit, at most 5 | Never the same delay on unrelated elements |
 | Pointer spring | stiffness 260, damping 30 | The index figure following the pointer |
 
 Only `transform`, `opacity` and `clip-path` are animated.
 
-Techniques, and how they fit:
+### Where it happens
 
-1. **Lines unmask.** Display headings are split into lines on the server. Each line rises from behind a mask (`clip-path`) by 100% of its height, staggered by line (70 ms), never by element. Body text does not animate.
-2. **Scroll-linked type** with CSS scroll-driven animations (`animation-timeline: view()`), which run off the main thread. In the work index, each project title slides in from a 2-column offset and its number unmasks as the row crosses into the middle of the viewport. Ranges finish by `entry 100%`, so anything already on screen is already set, and fast scrolling never shows a gap. Browsers without support simply show the final state.
-3. **Index figure.** On a fine pointer, hovering or focusing a project title reveals a large figure that follows the pointer with the spring above, clipped open from its centre in 240 ms. On touch and keyboard, the figure sits inline beside the title instead. Figures are drawn from the real project: the four OCR stages, the Achilles lab sequence, the ARD routing diagram, the ECHOME memory loop.
-4. **Page transitions** with cross-document View Transitions (`@view-transition { navigation: auto }`). The project title in the index morphs into the title on the project page, and the meter figure morphs into the project page figure. Navigation stays real HTML links, so it works without JavaScript and in browsers without View Transitions. Speculation rules prerender a project page on hover, so the transition starts from a ready page.
-5. **Menu.** A native `<dialog>`, announced as a dialog, focus trapped by the browser, closed by Escape. It opens in 240 ms: the sheet unmasks from the top edge and the four links set line by line.
+1. **The name docks.** On the homepage the header has no wordmark. As you scroll, the name scales down along a straight line into the header's top-left corner and becomes the wordmark. It is one scroll-linked transform, run by a CSS scroll timeline off the main thread. On phones, where the name is two lines, it scrolls away and the wordmark rolls up into the header instead.
+2. **Index rows arrive along the grid.** As a project row enters, its title slides onto the text axis from one column to the right and its number rolls up. These are CSS view timelines that begin before the row is on screen and finish as it enters, so a fast scroll never shows a gap, and browsers without scroll timelines show the finished state.
+3. **The index figure.** With a mouse, hovering a project title opens a figure on `--paper` that follows the pointer on the spring. Moving to another title rolls the figure to that project. With keyboard or touch there is no pointer to follow, so each row shows its figure inline, opened by focus on wide screens and always visible on phones.
+4. **Page transitions.** Next's `Link` with React's `ViewTransition`, which this Next version supports without configuration. The project title you clicked becomes the page title. The homepage name becomes the header wordmark. The rest of the page lifts out in 240 ms and the new page rises in over 480 ms. Going back reverses it. Without JavaScript the links are ordinary links.
+5. **The menu** (under 768 px). A native `dialog`: announced as a dialog, focus trapped by the browser, closed by Escape or the close button, focus returned to the Menu button. The sheet opens from the top edge in 240 ms and the links roll up line by line. Without JavaScript the Menu button is a link to the same list in the footer.
 
-What does not move: body copy, captions, the footer, anything on the writing pages beyond their title.
+What does not move: body text, captions, the footer, and everything on a writing page below its title.
 
-### Signature moment: the reading
+### The signature: the hero reads a meter
 
-The hero shows a meter display being read, using a real reading from the site's own history: `4777.1`, the value the CTC decoder bug once turned into `47.1`.
+The hero figure decodes a reading the way the production recognizer does. The recognizer is a CTC model: it emits one token per time step, identical neighbours collapse into one, and a blank between two tokens keeps a genuine repeat. The value is `4777.1`, the reading from the post-mortem where a decoder bug turned it into `47.1`. Three sevens in a row is exactly the case that bug broke, so the figure shows the fixed decoder getting it right.
 
-It runs once, about 2.4 seconds, in the four stages the production system uses, each named in grey beneath the figure as it happens:
+It plays once, in about 2.6 seconds, in four stages named in grey under the figure as each begins:
 
-1. **Detect.** Four crop corners close from the figure's edges onto the digit window.
-2. **Recognize.** Each digit cycles through candidate glyphs, the way CTC frames emit, and settles left to right. Tabular figures keep the width fixed, so nothing shifts.
-3. **Verify.** A hairline under the window draws across to show confidence.
-4. **Read.** The value locks in ink, and the stage label reads `4777.1, read`.
+1. **Detect.** A hairline box drawn slightly off-axis snaps square, the way an oriented bounding box is rectified into a crop.
+2. **Recognize.** The frames appear left to right in small grey figures: `4 4 _ 7 _ 7 7 _ 7 _ . 1 1`, where `_` is a drawn blank mark.
+3. **Verify.** Repeats slide together into one, blanks drop out, and a hairline draws under the result.
+4. **Read.** The value rolls up large in ink: `4777.1`.
 
-The same figure is the Meter OCR project figure, so it carries across into the project page through the view transition.
+The finished figure keeps the frame row above the reading, so it still explains itself as a still image. A small "Read again" control replays it.
 
-Before JavaScript, and without it, the figure shows its final read state. LCP is the name, which is plain text and never waits on this.
+The frame sequence is a diagram built from the two decoding rules in the post, not a logged model output, and the figure's caption says so. The figure is drawn in type and hairlines only. If you have one real field photo you are allowed to publish, the Detect stage can work on it instead; the design does not depend on it.
+
+The name, the line and `23×` never wait for this. Without JavaScript the figure shows its finished state. The same figure is the Meter OCR figure in the index and on its project page.
 
 ### Reduced motion
 
-`prefers-reduced-motion: reduce` gets its own design, not a switched-off one:
+`prefers-reduced-motion: reduce` gets its own design:
 
-- The reading is shown as a four-frame strip: detect, recognize, verify, read, side by side at small size, final frame large. It tells the same story without movement.
-- Line unmasking and scroll-linked motion become a 120 ms opacity change at most.
-- The index figure appears and disappears in place, without following the pointer.
-- Page transitions become a 120 ms crossfade.
+- The reading is a still, three-row diagram: frames, collapsed frames, reading, with the four stage names beneath. It tells the whole story without moving.
+- The name does not dock. The wordmark is simply present in the header.
+- Rolls become a 120 ms opacity change. The index figure opens in place beside its title and does not follow the pointer.
+- Page transitions are a 120 ms cross-fade.
+
+### Performance rules for motion
+
+- Scroll-linked motion uses CSS scroll and view timelines on the compositor. No scroll listeners.
+- JavaScript runs only for the pointer spring, the reading sequence, the menu, the copy button and the clock.
+- All of it is checked at 4× CPU throttling on a 360 px viewport as a stand-in for a mid-range Android phone.
 
 ## Pages
 
-**Home** (`/`). Only three things.
+**Home** (`/`). Three things.
 
-1. The name, set at step 6, with the red full stop. One plain line under it: "I build and run production OCR for two state electricity utilities at Sujanix, and I run spacedrift, a small ML studio." The proof number beside it: `23×` faster end-to-end p50, 1,386 ms to 60 ms on the same 1,000 meter photos, with its source note. The reading figure sits on the right half on desktop, below on mobile.
-2. Selected work, four projects as a typographic index, not cards. Each row: title at step 4, one sentence, one number with its source note. Meter OCR (`23×`), Achilles (`229` reference tests in CI), SVTRv2-ARD (`49` tests passing, 17 for ARD) and ECHOME (`92%` multi-session memory recall against a 0% baseline). ECHOME takes the fourth place because its number is a measured result against a baseline. FinSentinelAI's number describes a test corpus, and No Final Save's is a page count. Both stay on the work index.
-3. Contact. The availability line, the email at step 3 with a copy button, and the résumé link.
+1. *Hero.* The name from margin to margin. Under it, on the grid: `23×` in red left of the text axis with its source caption; the line on the text axis; the reading figure in the last four columns (below the line on phones).
+   - Line: "I build and run the OCR that reads electricity meters for two state utilities at Sujanix. I also run spacedrift, a small ML studio in Bengaluru."
+   - Caption: "Faster end-to-end p50 on the GPU path: 1,386 ms to 60 ms, on the same 1,000 meter photos. Source."
+2. *Selected work.* Four rows, type only. Each has a title at step 4, one sentence, one number and its source.
+   - **Meter OCR**: 330,707 requests on the busiest day.
+   - **Achilles**: 229 reference tests passing in CI.
+   - **SVTRv2-ARD**: 49 tests passing, 17 of them for ARD.
+   - **ECHOME**: 92% multi-session memory recall, against 0% with memory off.
 
-**Work** (`/work/`). All six projects in the same index style, including FinSentinelAI and No Final Save.
+   ECHOME takes the fourth place because its number is a measured result against a baseline. FinSentinelAI's number counts a synthetic test corpus and No Final Save's is a page count. A line under the index links to all six.
+3. *Contact.* "I'm open to collaborations on OCR, inference and agents, studio projects through spacedrift, and talks or guest posts." The email at step 3 with a Copy button, the résumé link, and the time in Bengaluru.
 
-**Project pages** (`/work/meter-ocr/`, `/work/achilles/`, `/work/svtrv2-ard/`, `/work/echome/`, `/work/finsentinel/`). Title, the headline number at full width, then problem, what I built, the numbers as a table, links. Every number keeps its measurement context and source. Achilles gets its own page, built from the existing Achilles write-up, instead of linking straight to GitHub. No Final Save links to its writing page and to PhilArchive.
+**Work** (`/work/`). All six projects in the same index.
 
-**Writing** (`/writing/`, `/writing/[slug]/`). The field notes as a list of title, date and summary. Articles set at a 34 em measure.
+**Project pages**: `/work/meter-ocr/`, `/work/achilles/`, `/work/svtrv2-ard/`, `/work/echome/`, `/work/finsentinel/`, `/work/no-final-save/`. One template: title, the headline number across twelve columns, then Problem, What I built, Numbers (a table, each row with context and source), Links, and What I'd do differently where the current site has one. Meter OCR keeps its full case study. The other five are written from the facts in their existing write-ups and link to the full write-up under Writing. Achilles and No Final Save get pages for the first time.
 
-**About** (`/about/`). A short first-person account, the timeline, spacedrift, publications, education and credentials. A slot for a portrait (`public/me.jpg`, 4:5, shown in greyscale so it stays inside the palette); the page is designed to stand without it.
+Each project's figure is made from its own content:
 
-**Elsewhere** (`/elsewhere/`). GitHub, Hugging Face, Kaggle, X, LinkedIn, spacedrift, PhilArchive, Instagram, as a list. The Hugging Face model count is hidden while it is zero.
+| Project | Figure |
+|---|---|
+| Meter OCR | The CTC reading |
+| Achilles | The 18 lab names as one typographic column, autograd to mixture of experts |
+| SVTRv2-ARD | The training path with routing and distillation beside the unchanged serving path |
+| ECHOME | Twelve scenario marks, eleven filled; the same twelve empty with memory off |
+| FinSentinelAI | The 1,000-document corpus by document type |
+| No Final Save | Its title set as a title page, 23 pages |
 
-**Now** (`/now/`). Kept, restyled, linked from the footer.
+**Writing** (`/writing/`, `/writing/[slug]/`). All seven notes as a list: date left of the text axis, title and summary on it. Articles at a 34 em measure. URLs do not change.
 
-**404**. The name's full stop alone, then one line and a link home.
+**About** (`/about/`). A short first-person account, then the timeline, spacedrift, publications, education and credentials, all on the two axes. A place for your portrait at `public/me.jpg` (4:5, shown in greyscale so it stays inside the palette). The page is complete without it.
 
-Navigation: the name links home. Work, Writing, About and Elsewhere sit inline from 768 px up and in the menu dialog below it. The footer carries the profiles, the Now link, the IST clock and a small "Hosted on Netlify" credit.
+**Elsewhere** (`/elsewhere/`). GitHub, Hugging Face, Kaggle, X, LinkedIn, spacedrift, PhilArchive and Instagram as a list with what each is for. The Hugging Face model count is hidden while it is zero.
 
-## Receipts
+**Now** (`/now/`). Kept, on the same axes, linked from the footer.
 
-Every number keeps its source, everywhere, but quietly: a grey caption line under the number at step -1 holding the measurement context in one sentence and the word "source" as the link. Private sources open a short note in place. No arrows on links. External links get `rel="noreferrer"` and are identified in the accessible name.
+**404.** The system answers an unreadable photo with "NA" rather than a wrong number, and so does the site: a large `NA`, one line ("This page could not be read."), and a link home.
+
+**Chrome.** Header: the wordmark on the left; Work, Writing, About and Elsewhere on the right from 768 px, a Menu button below that. Footer: the same links, the eight profiles, Now, "Hosted on Netlify", the year, and the date of the last build.
+
+## Sources
+
+Every number keeps its source on every page, including the homepage. It is one grey caption line at step -1 under or beside the number: the measurement in a sentence, then the word "Source" as the link. Private sources open a short note in place that names the repository and file. Links have no arrows. External links say where they go in their accessible name.
 
 ## Copy
 
-Plain first-person sentences with specific facts. No slogans, no paired taglines, no em dashes. Every number, date and link comes from `content/truth.ts` exactly as it is. Nothing is invented.
+Plain first-person sentences with specific facts. No slogans, no paired taglines, no em dashes, no numbered section labels. Every number, date and link comes from `content/truth.ts` unchanged, and the claims check in CI keeps running. Nothing is invented.
 
-## Stack and changes
+## Stack and code changes
 
-- Keep Next.js (static export) and Velite. Canonical address becomes `https://lourdu.netlify.app`. Base-path support stays, so the existing GitHub Pages workflow still builds; I do not touch Netlify settings or that workflow.
-- Remove Tailwind, its typography plugin and PostCSS. The design system is about 700 lines of plain CSS in cascade layers, which is smaller and easier to read than utility classes for a site this size.
-- Remove the `motion` package. CSS scroll-driven animations, View Transitions and a few small hooks (the pointer spring, the reading sequence, copy to clipboard) replace it with less JavaScript.
-- Remove the theme toggle, `public/preferences.js`, the Geist fonts, the old project visuals and the default Next placeholder SVGs.
-- Fix React error #418. It comes from `preferences.js` rewriting the IST clock's text before React hydrates. The clock becomes a client component that renders an empty, fixed-width slot on the server and fills it after hydration.
-- Open Graph images generated at build time in Archivo, one per project page.
-- The "Powered by Netlify" badge is not in this repository. It is injected by Netlify, so it has to be turned off in the Netlify dashboard. The footer gets a small text credit instead.
+- **Keep** Next.js 16 as a static export, React 19, Velite for the writing, and `content/truth.ts` as the single source of facts. The build command and the `out/` directory stay the same, so the Netlify deployment needs no change.
+- **Canonical address** becomes `https://lourdu.netlify.app`. Base-path support stays so the GitHub Pages workflow still builds. I will not touch that workflow or any Netlify setting.
+- **Remove Tailwind**, its typography plugin and PostCSS. The design is two axes, eight type steps and seven colours, which is clearer as plain CSS with custom properties and cascade layers than as utility classes.
+- **Remove the `motion` package.** CSS scroll timelines, React view transitions and a few small client components replace it with less JavaScript.
+- **Remove** the theme toggle, `public/preferences.js`, the Geist fonts, the custom router-and-exit system, the old project visuals, and the default Next placeholder SVGs.
+- **Fix React error #418.** `preferences.js` rewrites the clock's text before React hydrates, so the markup no longer matches. The clock becomes a client component with an empty fixed-width slot on the server that fills in after hydration.
+- **Open Graph images** generated at build time in Archivo: one for the site and one per project.
+- **Old review records** in `docs/` (screenshots and Lighthouse reports of earlier iterations) are replaced by the new ones. Git history keeps the old files.
+- The **"Powered by Netlify" badge** is not in this repository. Netlify injects it, so it has to be switched off in the Netlify dashboard. The footer carries a small text credit.
+
+## How I will check it
+
+- Screenshots at 360, 768, 1280 and 1920 px for every page, in `docs/screenshots/`.
+- Motion at normal speed and with reduced motion, plus the 4× CPU throttle check.
+- Keyboard only: every control reachable, focus always visible, the menu traps and returns focus.
+- With JavaScript disabled: every page readable and navigable.
+- Console clean on every page. Axe with zero violations.
+- Lighthouse on mobile against the built site: Performance 95 or higher, Accessibility, Best Practices and SEO at 100, LCP under 2.0 s, CLS under 0.05.
+- Red pixel count under 2% in every screenshot.
+
+## Build order
+
+Each step is one or a few Conventional Commits on the local `redesign` branch. Nothing is pushed or deployed.
+
+1. Font files, tokens, base CSS, the grid and the `G` overlay.
+2. Layout, header, footer, menu, clock. Old theme, Tailwind and `motion` removed.
+3. Homepage: hero, the reading, the index and its figure, contact.
+4. Work index and the six project pages with their figures.
+5. Writing, About, Elsewhere, Now, 404.
+6. Scroll timelines, the docking name, view transitions, reduced motion.
+7. Metadata, Open Graph images, sitemap, canonical address.
+8. Verification, fixes, README, and the final report.
+
+## Open points
+
+None of these block the build. I will use the default unless you say otherwise.
+
+1. **A real meter photo.** If you can publish one, tell me where it is. Default: the figure stays typographic.
+2. **How Netlify builds.** I am assuming it runs `pnpm build` and publishes `out/`, or that you upload `out/` yourself. Both keep working.
+3. **The portrait.** Add `public/me.jpg` whenever you like. The About page picks it up at the next build.
