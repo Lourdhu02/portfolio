@@ -1,24 +1,28 @@
 import Link from 'next/link'
-import { ViewTransition } from 'react'
+import { posts } from '#velite'
+import { PROJECTS } from '@/content/projects'
 import { TRUTH } from '@/content/truth'
-import { Menu } from './Menu'
-import { NavLinks } from './NavLinks'
+import { Menu, type MenuPanel } from './Menu'
 
 export function Header() {
+  const { name, email, location } = TRUTH.identity
+  const notes = posts.filter((post) => !post.draft).length
+  const panels: MenuPanel[] = [
+    { label: 'Work', href: '/work/', note: `${PROJECTS.length} projects`, tone: 'red' },
+    { label: 'Writing', href: '/writing/', note: `${notes} field notes`, tone: 'blue' },
+    { label: 'About', href: '/about/', note: location, tone: 'ink' },
+    { label: 'Elsewhere', href: '/elsewhere/', note: 'Eight places', tone: 'paper' },
+  ]
   return (
     <header className="site-header">
       <div className="header-inner">
         <div className="wordmark-clip">
-          <ViewTransition name="wordmark" share="wordmark" default="none">
-            <Link className="wordmark display" href="/" aria-label="Lourdhu Raju, home">
-              Lourdhu Raju<span className="red">.</span>
-            </Link>
-          </ViewTransition>
+          <Link className="wordmark display" href="/" aria-label={`${name}, home`}>
+            {name}
+            <span className="red">.</span>
+          </Link>
         </div>
-        <nav className="site-nav" aria-label="Main">
-          <NavLinks className="nav-link" />
-        </nav>
-        <Menu email={TRUTH.identity.email} />
+        <Menu name={name} email={email} panels={panels} />
       </div>
     </header>
   )

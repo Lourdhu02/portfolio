@@ -2,21 +2,54 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useRef } from 'react'
-import { NAV } from './nav'
+import { useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
+
+export type MenuPanel = {
+  label: string
+  href: string
+  /** A few words under the bar: what is behind the door. */
+  note: string
+  tone: 'red' | 'blue' | 'ink' | 'paper'
+}
+
+function Burger() {
+  return (
+    <span className="burger" aria-hidden="true">
+      <i />
+      <i />
+    </span>
+  )
+}
 
 /**
- * The small-screen menu. A native modal dialog: the page behind is inert,
- * Escape closes it and focus returns to the button. Without JavaScript the
- * button is a plain link to the same list in the footer.
+ * The menu: four fields of colour, one per section, that drop into place.
+ * It is a native modal dialog, so the page behind is inert, Escape closes it
+ * and focus returns to the button. Without JavaScript the button is a plain
+ * link to the same list in the footer.
  */
-export function Menu({ email }: { email: string }) {
+export function Menu({ name, email, panels }: { name: string; email: string; panels: MenuPanel[] }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
-  const open = () => dialog.current?.showModal()
+  const open = () => {
+    delete dialog.current?.dataset.instant
+    dialog.current?.showModal()
+  }
   const close = () => dialog.current?.close()
+  /**
+   * A link to another page leaves the menu open. The page changes behind it,
+   * and the menu is then lifted away as part of the page transition.
+   */
+  const go = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.currentTarget.pathname === location.pathname) close()
+  }
+  useLayoutEffect(() => {
+    const menu = dialog.current
+    if (!menu?.open) return
+    menu.dataset.instant = ''
+    menu.close()
+  }, [pathname])
   /** Tab wraps inside the dialog, so focus never moves to the browser's own controls. */
-  const wrap = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+  const wrap = (event: KeyboardEvent<HTMLDialogElement>) => {
     if (event.key !== 'Tab') return
     const stops = event.currentTarget.querySelectorAll<HTMLElement>('a[href], button')
     const first = stops[0]
@@ -47,36 +80,42 @@ export function Menu({ email }: { email: string }) {
           }
         }}
       >
-        Menu
+        <span>Menu</span>
+        <Burger />
       </a>
       <dialog ref={dialog} className="menu" aria-label="Menu" onKeyDown={wrap}>
-        <div className="menu-top">
-          <Link className="menu-mark display" href="/" onClick={close}>
-            Lourdhu Raju<span className="red">.</span>
+        <div className="menu-bar">
+          <Link className="menu-mark display" href="/" onClick={go}>
+            {name}
+            <span className="red">.</span>
           </Link>
-          <button type="button" className="menu-button" onClick={close}>
-            Close
+          <button type="button" className="menu-button menu-close" onClick={close} autoFocus>
+            <span>Close</span>
+            <Burger />
           </button>
         </div>
-        <nav aria-label="Menu">
-          <ul className="menu-links">
-            {NAV.map(({ label, href }, i) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className="display"
-                  style={{ '--i': i } as React.CSSProperties}
-                  aria-current={pathname.startsWith(href) ? 'page' : undefined}
-                  onClick={close}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav className="menu-panels" aria-label="Menu">
+          {panels.map(({ label, href, note, tone }, i) => (
+            <Link
+              key={href}
+              href={href}
+              className={`menu-panel menu-${tone}${tone === 'paper' ? '' : ` tone-${tone}`}`}
+              style={{ '--i': i } as CSSProperties}
+              aria-current={pathname.startsWith(href) ? 'page' : undefined}
+              onClick={go}
+            >
+              <span className="menu-note">{note}</span>
+              <span className="menu-label display">
+                <span>{label}</span>
+              </span>
+            </Link>
+          ))}
         </nav>
-        <p className="menu-foot">
+        <p className="menu-strip tone-ink">
           <a href={`mailto:${email}`}>{email}</a>
+          <Link href="/now/" onClick={go}>
+            Now
+          </Link>
         </p>
       </dialog>
     </>
