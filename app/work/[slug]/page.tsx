@@ -1,91 +1,85 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { posts } from '#velite'
-import { TRUTH, METRICS, show } from '@/content/truth'
-import { PostSources } from '@/components/PostSources'
-import { withBase } from '@/lib/path'
+import { PROJECTS, project as find } from '@/content/projects'
+import { ProjectFigure } from '@/components/figures'
+import { Numbers } from '@/components/Numbers'
+import { Block } from '@/components/Page'
+import { Facts, ProjectHead } from '@/components/ProjectHead'
 import { siteAddress } from '@/lib/site'
-const projects: Record<
-  string,
-  { role: string; period: string; stack: string; impact: string; github: string; next: string }
-> = {
-  'svtrv2-ard': {
-    role: 'Sole author',
-    period: '2026',
-    stack: 'PyTorch, CTC, LMDB, Union14M-L, pytest',
-    impact: `${METRICS.svtrv2.tests.value} tests passing; served model unchanged`,
-    github: TRUTH.identity.links.svtrv2,
-    next: 'Train the benchmark baseline before the ARD ablation grid. Tests establish implementation correctness; accuracy still needs to be measured.',
-  },
-  echome: {
-    role: 'Sole author',
-    period: '2026',
-    stack: 'FastAPI, LangGraph, Qdrant, IRT, Whisper, XTTSv2, Ollama',
-    impact: `${show(METRICS.echome.memoryRecall)} recall; ${show(METRICS.echome.assessmentCut)} shorter assessment`,
-    github: TRUTH.identity.links.echome,
-    next: 'Broaden the memory evaluation beyond the current scripted scenarios, especially ambiguous and conflicting facts.',
-  },
-  finsentinel: {
-    role: 'Sole author',
-    period: '2026',
-    stack: 'React, FastAPI, ChromaDB, SentenceTransformers, cross-encoder, Ollama',
-    impact: 'Local finance RAG with per-user isolation inside the vector store',
-    github: TRUTH.identity.links.finSentinel,
-    next: 'Measure retrieval and answer quality separately, and extend evaluation beyond the synthetic corpus before making claims about real documents.',
-  },
-}
+
 type Props = { params: Promise<{ slug: string }> }
+/** Meter OCR has its own page with the full case study. */
+const pages = PROJECTS.filter((p) => p.slug !== 'meter-ocr')
 export const dynamicParams = false
 export function generateStaticParams() {
-  return Object.keys(projects).map((slug) => ({ slug }))
+  return pages.map(({ slug }) => ({ slug }))
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug && !p.draft)
-  return post && projects[slug]
-    ? {
-        title: post.title,
-        description: post.summary,
-        alternates: { canonical: siteAddress(`/work/${slug}/`) },
-      }
-    : {}
+  const project = find(slug)
+  if (!project) return {}
+  return {
+    title: project.title,
+    description: project.line,
+    alternates: { canonical: siteAddress(`/work/${slug}/`) },
+    openGraph: { title: project.title, description: project.line, url: siteAddress(`/work/${slug}/`) },
+  }
 }
-export default async function Project({ params }: Props) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug && !p.draft)
-  const meta = projects[slug]
-  if (!post || !meta) notFound()
+  const project = find(slug)
+  if (!project || slug === 'meter-ocr') notFound()
   return (
     <main id="content" tabIndex={-1}>
-      <header className="page-header">
-        <a className="mono muted" href={withBase('/#work')}>
-          ← Selected work
-        </a>
-        <h1>{post.title}</h1>
-        <p className="muted">{post.summary}</p>
-      </header>
-      <article className="article">
-        <dl className="meta-table">
-          <dt>Role</dt>
-          <dd>{meta.role}</dd>
-          <dt>Period</dt>
-          <dd>{meta.period}</dd>
-          <dt>Stack</dt>
-          <dd>{meta.stack}</dd>
-          <dt>Links</dt>
-          <dd>
-            <a href={meta.github} target="_blank" rel="noreferrer">
-              Source code ↗
-            </a>
-          </dd>
-          <dt>Results</dt>
-          <dd>{meta.impact}</dd>
-        </dl>
-        <div dangerouslySetInnerHTML={{ __html: post.content }} />
-        <PostSources slug={slug} />
-        <h2>What I&apos;d do differently</h2>
-        <p>{meta.next}</p>
-      </article>
+      <ProjectHead project={project} />
+      <Block title="Problem">
+        <div className="stack measure">
+          {project.problem.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+      </Block>
+      <Block title={project.madeTitle}>
+        <div className="stack measure">
+          {project.made.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <div className="block-figure">
+          <ProjectFigure kind={project.figure} />
+        </div>
+      </Block>
+      <Block title="Numbers">
+        <Numbers metrics={project.numbers} />
+        {project.caveat ? <p className="measure-p block-note">{project.caveat}</p> : null}
+      </Block>
+      <Block title="Details">
+        <Facts facts={project.facts} />
+      </Block>
+      <Block title="Links">
+        <ul className="links">
+          {project.links.map(({ label, href }) => (
+            <li key={href}>
+              <a className="line-link" href={href} rel="noreferrer">
+                {label}
+              </a>
+            </li>
+          ))}
+          {project.writeup ? (
+            <li>
+              <Link className="line-link" href={`/writing/${project.writeup}/`}>
+                Read the full write-up
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+      </Block>
+      {project.next ? (
+        <Block title="What I’d do differently">
+          <p className="measure-p">{project.next}</p>
+        </Block>
+      ) : null}
     </main>
   )
 }
