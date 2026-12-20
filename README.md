@@ -1,6 +1,6 @@
-# Lourdhu Raju, portfolio
+# Lourdu Raju, portfolio
 
-The personal site of Lourdhu Raju, machine learning engineer in Bengaluru. It is a static site set entirely in one typeface, Archivo, on a white page with one red accent. The design brief is in [DESIGN.md](DESIGN.md).
+The personal site of Lourdu Raju, machine learning engineer in Bengaluru. It is a static site set entirely in one typeface, Archivo, on an off-white page with whole fields of red, blue and ink. The design brief is in [DESIGN.md](DESIGN.md).
 
 Built with Next.js 16 (App Router, static export), React 19 and Velite. Styles are plain CSS with custom properties and cascade layers. There is no CSS framework and no animation library.
 
@@ -44,7 +44,7 @@ pnpm start
 
 ## Motion
 
-All scroll-linked motion is CSS (`animation-timeline`), so it runs off the main thread and the page reads the same without it. Page changes use React's `ViewTransition` with Next's `Link`. JavaScript is used for five small things: the figure that follows the pointer over the work index, replaying the reading, the menu dialog, the copy button and the clock.
+All scroll-linked motion is CSS (`animation-timeline`), so it runs off the main thread and the page reads the same without it. The load animation, the menu's opening and the rows that flood with colour are CSS as well. Page changes use React's `ViewTransition` with Next's `Link`: a field of colour sweeps up the screen between pages, and the menu lifts away like a curtain. JavaScript is used for six small things: the figure that follows the pointer over the work index, replaying the reading, the menu dialog, choosing the colour of the next field, the copy button and the clock.
 
 `prefers-reduced-motion: reduce` has its own still version. Browsers without scroll timelines or view transitions show the finished state.
 
@@ -60,7 +60,7 @@ pnpm lighthouse
 ```
 
 - `check:claims` checks every bold number in the notes against `content/truth.ts`.
-- `verify` opens the built site in Chrome at 360, 768, 1280 and 1920 px. For every page it records console output, failed requests, horizontal overflow, axe violations and the share of red pixels on each screen, and saves a screenshot. It also checks the keyboard path, the menu dialog, client-side navigation, the page with JavaScript off, reduced motion, and scrolling at 4x CPU throttle. Results are in `docs/verification.json` and `docs/screenshots/`.
+- `verify` opens the built site in Chrome at 360, 768, 1280 and 1920 px. For every page it records console output, failed requests, horizontal overflow and axe violations, and saves a screenshot. It also checks the keyboard path, the menu dialog, client-side navigation, the page with JavaScript off, reduced motion, and scrolling at 4x CPU throttle. Results are in `docs/verification.json` and `docs/screenshots/`.
 - `lighthouse` runs Lighthouse in its mobile form on eight pages, once with its default simulated throttling and once with the throttling really applied, and writes `docs/lighthouse.json`. Scores vary a little between runs and machines.
 
 Both browser checks need Chrome installed.
