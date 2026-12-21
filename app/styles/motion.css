@@ -321,30 +321,34 @@
 
     /* First load only: the name and the tiles set themselves. */
     html:not([data-nav]) .name .char {
-      animation: char-rise 900ms var(--ease-set) both;
-      animation-delay: calc(80ms + var(--i) * 38ms);
+      animation: char-rise 720ms var(--ease-set) both;
+      animation-delay: calc(40ms + var(--i) * 30ms);
     }
 
     html:not([data-nav]) .hero .tile {
-      animation: wipe-in 800ms var(--ease-set) 420ms both;
+      animation: wipe-in 700ms var(--ease-set) 240ms both;
     }
 
     html:not([data-nav]) .hero .reading.tile {
-      animation-delay: 540ms;
+      animation-delay: 340ms;
     }
 
+    /* The line is readable from the first paint. It only moves. */
     html:not([data-nav]) .hero-line {
-      animation: settle 700ms var(--ease-set) 480ms both;
+      animation: lift 640ms var(--ease-set) both;
     }
 
     html:not([data-nav]) .page-title,
     html:not([data-nav]) .article-title {
-      animation: title-rise 900ms var(--ease-set) 60ms both;
+      animation: title-rise 720ms var(--ease-set) 40ms both;
     }
 
-    html:not([data-nav]) .page-meta,
+    html:not([data-nav]) .page-meta {
+      animation: settle 560ms var(--ease-set) 160ms both;
+    }
+
     html:not([data-nav]) .page-lead {
-      animation: settle 700ms var(--ease-set) 320ms both;
+      animation: lift 640ms var(--ease-set) both;
     }
 
     @keyframes char-rise {
@@ -360,6 +364,12 @@
 
       to {
         clip-path: inset(0);
+      }
+    }
+
+    @keyframes lift {
+      from {
+        transform: translateY(28px);
       }
     }
 
