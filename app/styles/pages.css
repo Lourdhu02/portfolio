@@ -366,3 +366,262 @@
     margin-top: var(--line);
   }
 }
+
+@layer components {
+  /* Pictures and films from the repositories. */
+  .media {
+    margin: 0;
+  }
+
+  .media picture,
+  .media .film {
+    display: block;
+    background: var(--paper);
+  }
+
+  .media img,
+  .media video,
+  .media-still img,
+  img.media-still {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .media figcaption {
+    margin-top: 8px;
+    max-width: 40em;
+  }
+
+  .film {
+    position: relative;
+  }
+
+  .film-control {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    min-width: 56px;
+    min-height: 32px;
+    padding: 4px 12px;
+    background: var(--c-ink);
+    color: #ffffff;
+  }
+
+  .film-control:focus-visible {
+    outline-color: var(--c-red);
+  }
+
+  /* The first picture of a project, across the grid under its number. */
+  .lead-media {
+    padding-bottom: calc(var(--line) * 2);
+  }
+
+  .lead-media + .block::before {
+    display: none;
+  }
+
+  /* More pictures: two up from 768 px. */
+  .gallery {
+    display: grid;
+    gap: calc(var(--line) * 1.5) var(--gutter);
+  }
+
+  @media (min-width: 768px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery[data-count='1'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gallery[data-count='3'] > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .results-caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 12px;
+  }
+
+  /* Open source */
+  .os-head,
+  .courses-head {
+    padding-block: calc(var(--line) * 2.5) calc(var(--line) * 3);
+    margin-top: calc(var(--line) * 2);
+  }
+
+  .os-head::before,
+  .courses-head::before,
+  .os-head + .block::before,
+  .courses-head + .block::before {
+    display: none;
+  }
+
+  .os-head > .meta,
+  .courses-head > .meta {
+    color: var(--grey);
+  }
+
+  .os-lead {
+    max-width: 24em;
+  }
+
+  .os-stats {
+    display: grid;
+    gap: var(--line) var(--gutter);
+    margin-top: calc(var(--line) * 2);
+  }
+
+  .os-stats dd.display {
+    font-size: var(--f-index);
+    line-height: 0.92;
+    margin-top: 8px;
+  }
+
+  .os-stats dd.caption {
+    margin-top: 6px;
+    max-width: 18em;
+  }
+
+  @media (min-width: 768px) {
+    .os-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .tools {
+    margin-top: calc(var(--line) * 1.5);
+    display: grid;
+    gap: 0 var(--gutter);
+  }
+
+  .tool {
+    padding-block: var(--line);
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 1280px) {
+    .tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tool-command {
+    font-size: var(--f-small-head);
+    line-height: var(--l-small-head);
+  }
+
+  .tool-name {
+    margin-top: 4px;
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+  }
+
+  .tool-line {
+    margin-top: 8px;
+    max-width: 30em;
+  }
+
+  .tool-status {
+    margin-top: 8px;
+    max-width: 30em;
+  }
+
+  .tool .source {
+    margin-top: 4px;
+  }
+
+  /* Courses */
+  .courses-achilles {
+    margin-top: var(--line);
+  }
+
+  .diagrams {
+    display: grid;
+    gap: calc(var(--line) * 1.5) var(--gutter);
+  }
+
+  @media (min-width: 768px) {
+    .diagrams {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .diagrams > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .diagrams picture {
+    background: #ffffff;
+  }
+
+  .course-row {
+    position: relative;
+    row-gap: var(--line);
+    padding-block: calc(var(--line) * 1.5);
+  }
+
+  .course-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--margin) auto;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .course-fact + .course-fact {
+    margin-top: var(--line);
+  }
+
+  .course-value {
+    font-size: var(--f-small-head);
+    line-height: var(--l-small-head);
+  }
+
+  .course-fact .source {
+    margin-top: 4px;
+    max-width: 22em;
+  }
+
+  .course-caveat {
+    margin-top: 8px;
+    max-width: 34em;
+  }
+}
+
+@layer components {
+  /* A column drawn as bars: each bar grows from the left in proportion to its row. */
+  .bar-cell {
+    min-width: 14rem;
+  }
+
+  .bar {
+    display: inline-block;
+    vertical-align: middle;
+    width: calc(var(--v) * 8rem);
+    height: 10px;
+    margin-right: 12px;
+    background: var(--c-blue);
+    transform-origin: 0 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: bar-in var(--ease-set) both;
+        animation-timeline: view(block);
+        animation-range: entry 10% cover 40%;
+      }
+
+      @keyframes bar-in {
+        from {
+          transform: scaleX(0);
+        }
+      }
+    }
+  }
+}

@@ -82,9 +82,15 @@ export default function Home() {
         </div>
         <WorkIndex projects={selectedProjects} />
         <div className="grid work-more">
-          <p className="body">
+          <p className="body work-more-links">
             <Link className="line-link" href="/work/">
               All {PROJECTS.length} projects
+            </Link>
+            <Link className="line-link" href="/work/#open-source">
+              Open source
+            </Link>
+            <Link className="line-link" href="/work/#courses">
+              Courses
             </Link>
           </p>
         </div>

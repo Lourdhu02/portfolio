@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { TRUTH, PREPRINT_PAGES, SOCIAL_SOURCES, type Source } from '@/content/truth'
+import { COURSES, TRUTH, PREPRINT_PAGES, SOCIAL_SOURCES, type Source } from '@/content/truth'
 import { getStats } from '@/lib/stats'
 import { PageHead } from '@/components/Page'
 import { SourceLink } from '@/components/Source'
@@ -29,11 +29,20 @@ export default async function Elsewhere() {
     {
       name: 'GitHub',
       handle: '@Lourdhu02',
-      description: 'Code for everything here, Achilles and OCR tooling.',
+      description: 'Lannotex, Achilles, the five tools and the courses. The meter-reading engines are under @lourdu-raju.',
       href: links.github,
       stat: `${stats.repos} repositories, ${stats.followers} followers`,
       source: SOCIAL_SOURCES.github,
       snapshot: stats.githubFallback,
+    },
+    {
+      name: 'PyPI',
+      handle: 'lannotex',
+      description: 'The annotation app, installed with pip.',
+      href: links.lannotexPypi,
+      stat: `${stats.downloads} downloads last month`,
+      source: SOCIAL_SOURCES.pypistats,
+      snapshot: stats.pypiFallback,
     },
     {
       name: 'Hugging Face',
@@ -52,9 +61,10 @@ export default async function Elsewhere() {
     {
       name: 'Kaggle',
       handle: 'blourdhuraju',
-      description: 'Notebooks on computer vision and tabular ML.',
+      description: 'Notebooks on computer vision and tabular ML, in a 150-notebook challenge.',
       href: links.kaggle,
-      stat: 'Notebooks Expert',
+      stat: '17 of 150 notebooks published',
+      source: COURSES.find((c) => c.slug === 'kaggle-notebooks')!.facts[0].source,
     },
     {
       name: 'X',
@@ -95,7 +105,7 @@ export default async function Elsewhere() {
     <main id="content" tabIndex={-1}>
       <PageHead
         tone="blue"
-        meta="Eight places"
+        meta="Nine places"
         title={
           <h1 className="page-title display">
             Elsewhere

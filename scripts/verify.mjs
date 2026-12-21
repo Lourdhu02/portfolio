@@ -27,7 +27,8 @@ const ROUTES = [
   ['work', '/work/'],
   ['work-meter-ocr', '/work/meter-ocr/'],
   ['work-achilles', '/work/achilles/'],
-  ['work-svtrv2-ard', '/work/svtrv2-ard/'],
+  ['work-lannotex', '/work/lannotex/'],
+  ['work-svtr', '/work/svtr/'],
   ['work-echome', '/work/echome/'],
   ['work-finsentinel', '/work/finsentinel/'],
   ['work-no-final-save', '/work/no-final-save/'],
@@ -364,7 +365,7 @@ for (const [width, height] of [
   await page.waitForTimeout(3500)
   await page.screenshot({ path: `${SHOTS}/no-js-home-${width}.jpg`, type: 'jpeg', quality: 60 })
   const text = (await page.locator('main').textContent()) ?? ''
-  const present = ['Lourdu', '23×', '4777.1', 'Meter OCR', 'Achilles', 'SVTRv2-ARD', 'b.lourdhuraju1234@gmail.com'].filter(
+  const present = ['Lourdu', '23×', '4777.1', 'Meter OCR', 'Lannotex', 'SVTR engines', 'Achilles', 'b.lourdhuraju1234@gmail.com'].filter(
     (word) => !text.includes(word),
   )
   report.checks[`noJs${width}`] = { missing: present }

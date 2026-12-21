@@ -8,6 +8,7 @@ export function Footer() {
   const { links, name } = TRUTH.identity
   const profiles = [
     ['GitHub', links.github],
+    ['PyPI', links.lannotexPypi],
     ['Hugging Face', links.huggingface],
     ['Kaggle', links.kaggle],
     ['X', links.x],
@@ -31,6 +32,12 @@ export function Footer() {
                   <Link href={href}>{label}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/work/#open-source">Open source</Link>
+              </li>
+              <li>
+                <Link href="/work/#courses">Courses</Link>
+              </li>
               <li>
                 <Link href="/now/">Now</Link>
               </li>
