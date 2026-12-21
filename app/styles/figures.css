@@ -1,7 +1,7 @@
 @layer figures {
   /* The reading. Sizes are in cqi so the geometry holds at any width. */
   .reading {
-    --frame: calc(86cqi / 13);
+    --frame: calc(86cqi / var(--n, 13));
     container-type: inline-size;
   }
 
@@ -13,7 +13,7 @@
   .reading-frames {
     display: flex;
     height: 9cqi;
-    font-size: 7cqi;
+    font-size: min(7cqi, var(--frame) * 1.05);
     line-height: 9cqi;
   }
 
@@ -82,8 +82,9 @@
     border-width: 0 1px 1px 0;
   }
 
+  /* 28cqi for 4777.1; a longer reading sets smaller so it always fits the crop. */
   .reading-value {
-    font-size: 28cqi;
+    font-size: calc(86cqi / max(var(--value-em, 2.74), 3.07));
     line-height: 0.86;
     letter-spacing: 0;
     white-space: nowrap;
@@ -270,5 +271,104 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 30%;
+  }
+}
+
+@layer figures {
+  /* The live reading's controls, in the colours of the tile they sit on. */
+  .reading-controls {
+    margin-top: 16px;
+  }
+
+  .reading-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .reading-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.375rem;
+    font-stretch: 80%;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .reading-input::placeholder {
+    color: var(--grey-quiet);
+  }
+
+  .reading-input[aria-invalid='true'] {
+    border-width: 2px;
+  }
+
+  .reading-go {
+    min-height: 44px;
+    padding: 6px 18px;
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 600;
+  }
+
+  .reading-hint {
+    margin-top: 6px;
+    min-height: var(--l-caption);
+  }
+
+  .reading-switches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .reading-chip,
+  .reading-bug {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--t-1) linear,
+      color var(--t-1) linear;
+  }
+
+  .reading-chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--ground);
+    border-color: var(--ink);
+  }
+
+  .reading-bug {
+    border-color: var(--ink);
+  }
+
+  .reading-bug[aria-pressed='true'] {
+    background: var(--c-red);
+    border-color: var(--c-red);
+    color: #ffffff;
+  }
+
+  .reading-switches .read-again {
+    margin-left: auto;
+  }
+
+  .reading figcaption strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* With the bug, the reading is wrong: it sets on a red rule. */
+  .reading[data-buggy] .reading-rule {
+    height: 3px;
+    background: var(--c-red);
   }
 }

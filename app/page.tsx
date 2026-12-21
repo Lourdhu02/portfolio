@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { HERO_PROOF, PROJECTS, project, selectedProjects } from '@/content/projects'
 import { TRUTH, show } from '@/content/truth'
 import { CopyEmail } from '@/components/CopyEmail'
-import { Reading } from '@/components/Reading'
+import { LiveReading } from '@/components/LiveReading'
 import { Roll } from '@/components/Roll'
 import { Source } from '@/components/Source'
 import { WorkIndex } from '@/components/WorkIndex'
@@ -65,7 +65,7 @@ export default function Home() {
               same 1,000 meter photos.
             </Source>
           </div>
-          <Reading className="tile tone-blue" />
+          <LiveReading className="tile tone-blue" />
         </div>
       </section>
 

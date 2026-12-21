@@ -1,46 +1,62 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { BLANK, decode, decodeWithBug, framesFor, widthOf } from '@/lib/ctc'
 import { ReadAgain } from './ReadAgain'
 
 /**
- * The reading from the CTC post-mortem, decoded the way the recognizer does:
- * one token per time step, identical neighbours collapse, and a blank between
- * two tokens keeps a genuine repeat. The frame sequence is a diagram built
- * from those two rules, not a logged model output.
+ * A reading, decoded the way the recognizer does: one token per time step,
+ * identical neighbours collapse, and a blank between two tokens keeps a
+ * genuine repeat. The frame sequence is a diagram built from those two
+ * rules, not a logged model output.
  */
-const BLANK = '_'
-const FRAMES = ['4', '4', BLANK, '7', BLANK, '7', '7', BLANK, '7', BLANK, '.', '1', '1']
-/** For each character of the reading: the frame it comes from, and its slot centre in em. */
-const VALUE = [
-  { character: '4', source: 0, centre: 0.25 },
-  { character: '7', source: 3, centre: 0.75 },
-  { character: '7', source: 5, centre: 1.25 },
-  { character: '7', source: 8, centre: 1.75 },
-  { character: '.', source: 10, centre: 2.12 },
-  { character: '1', source: 11, centre: 2.49 },
-]
 const STAGES = ['Detect', 'Recognize', 'Verify', 'Read']
-const kept = new Set(VALUE.map((v) => v.source))
 
 function Glyph({ token }: { token: string }) {
   return token === BLANK ? <i className="blank" /> : <>{token}</>
 }
 
 export function Reading({
+  reading = '4777.1',
+  buggy = false,
   still = false,
   id,
   className = '',
+  caption,
+  controls,
 }: {
+  reading?: string
+  /** Decode with the bug from the post-mortem. */
+  buggy?: boolean
   still?: boolean
   id?: string
   className?: string
+  /** Replaces the default caption. */
+  caption?: ReactNode
+  /** Shown under the caption, in place of the Read again control. */
+  controls?: ReactNode
 }) {
+  const frames = framesFor(reading)
+  const { value, sources } = (buggy ? decodeWithBug : decode)(frames)
+  const kept = new Set(sources)
+  let left = 0
+  const characters = [...value].map((character, i) => {
+    const width = widthOf(character)
+    const centre = left + width / 2
+    left += width
+    return { character, source: sources[i], centre }
+  })
   return (
-    <figure className={`reading ${className}`.trim()} data-still={still ? '' : undefined} id={id}>
+    <figure
+      className={`reading ${className}`.trim()}
+      data-still={still ? '' : undefined}
+      data-buggy={buggy ? '' : undefined}
+      id={id}
+      style={{ '--n': frames.length, '--value-em': left } as CSSProperties}
+    >
       <div className="reading-stage" aria-hidden="true">
         <div className="reading-frames display">
-          {FRAMES.map((token, j) => {
+          {frames.map((token, j) => {
             const dropped = !kept.has(j)
-            const order = FRAMES.slice(0, j).filter((_, k) => !kept.has(k)).length
+            const order = frames.slice(0, j).filter((_, k) => !kept.has(k)).length
             return (
               <span
                 key={j}
@@ -65,7 +81,7 @@ export function Reading({
             <i className="corner corner-br" />
           </div>
           <div className="reading-value display">
-            {VALUE.map(({ character, source, centre }, i) => (
+            {characters.map(({ character, source, centre }, i) => (
               <span
                 key={i}
                 className={character === '.' ? 'value-char value-point' : 'value-char'}
@@ -88,11 +104,15 @@ export function Reading({
       </div>
       <figcaption className="caption">
         <span>
-          How the recognizer reads 4777.1. It emits one token per time step. Repeats collapse and
-          blanks drop out, so three sevens survive. A diagram of the decoding rules, not a logged
-          output.
+          {caption ?? (
+            <>
+              How the recognizer reads {reading}. It emits one token per time step. Repeats collapse and
+              blanks drop out, so three sevens survive. A diagram of the decoding rules, not a logged
+              output.
+            </>
+          )}
         </span>
-        {still ? null : <ReadAgain />}
+        {still ? null : (controls ?? <ReadAgain />)}
       </figcaption>
     </figure>
   )
