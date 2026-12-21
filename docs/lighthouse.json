@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "lighthouse": "13.5.0",
   "form": "mobile",
   "results": [
@@ -10,13 +10,109 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.87,
-      "lcpSeconds": 2.33,
+      "fcpSeconds": 0.95,
+      "lcpSeconds": 2.38,
       "cls": 0,
-      "tbtMs": 20
+      "tbtMs": 47
     },
     {
       "page": "/",
+      "method": "devtools",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 1.07,
+      "lcpSeconds": 1.07,
+      "cls": 0,
+      "tbtMs": 193
+    },
+    {
+      "page": "/work/",
+      "method": "simulate",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.9,
+      "lcpSeconds": 2.34,
+      "cls": 0,
+      "tbtMs": 16
+    },
+    {
+      "page": "/work/",
+      "method": "devtools",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.99,
+      "lcpSeconds": 0.99,
+      "cls": 0.002,
+      "tbtMs": 113
+    },
+    {
+      "page": "/work/meter-ocr/",
+      "method": "simulate",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.89,
+      "lcpSeconds": 2.34,
+      "cls": 0,
+      "tbtMs": 18
+    },
+    {
+      "page": "/work/meter-ocr/",
+      "method": "devtools",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.99,
+      "lcpSeconds": 0.99,
+      "cls": 0,
+      "tbtMs": 124
+    },
+    {
+      "page": "/work/achilles/",
+      "method": "simulate",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.86,
+      "lcpSeconds": 2.66,
+      "cls": 0,
+      "tbtMs": 52
+    },
+    {
+      "page": "/work/achilles/",
+      "method": "devtools",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.92,
+      "lcpSeconds": 0.92,
+      "cls": 0.022,
+      "tbtMs": 131
+    },
+    {
+      "page": "/writing/",
+      "method": "simulate",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpSeconds": 0.85,
+      "lcpSeconds": 2.56,
+      "cls": 0,
+      "tbtMs": 43
+    },
+    {
+      "page": "/writing/",
       "method": "devtools",
       "performance": 100,
       "accessibility": 100,
@@ -24,152 +120,56 @@
       "seo": 100,
       "fcpSeconds": 0.93,
       "lcpSeconds": 0.93,
-      "cls": 0,
-      "tbtMs": 47
+      "cls": 0.012,
+      "tbtMs": 81
     },
     {
-      "page": "/work/",
+      "page": "/writing/ctc-blank-frame-bug/",
       "method": "simulate",
       "performance": 97,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.85,
-      "lcpSeconds": 2.62,
+      "fcpSeconds": 0.93,
+      "lcpSeconds": 2.41,
       "cls": 0,
-      "tbtMs": 18
+      "tbtMs": 66
     },
     {
-      "page": "/work/",
-      "method": "devtools",
-      "performance": 100,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.88,
-      "lcpSeconds": 0.88,
-      "cls": 0.003,
-      "tbtMs": 45
-    },
-    {
-      "page": "/work/meter-ocr/",
-      "method": "simulate",
-      "performance": 97,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.85,
-      "lcpSeconds": 2.63,
-      "cls": 0,
-      "tbtMs": 20
-    },
-    {
-      "page": "/work/meter-ocr/",
-      "method": "devtools",
-      "performance": 100,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.91,
-      "lcpSeconds": 0.91,
-      "cls": 0,
-      "tbtMs": 62
-    },
-    {
-      "page": "/work/achilles/",
-      "method": "simulate",
-      "performance": 97,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.8,
-      "lcpSeconds": 2.62,
-      "cls": 0,
-      "tbtMs": 18
-    },
-    {
-      "page": "/work/achilles/",
-      "method": "devtools",
-      "performance": 100,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.83,
-      "lcpSeconds": 0.83,
-      "cls": 0.023,
-      "tbtMs": 92
-    },
-    {
-      "page": "/writing/",
-      "method": "simulate",
-      "performance": 97,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.8,
-      "lcpSeconds": 2.56,
-      "cls": 0,
-      "tbtMs": 60
-    },
-    {
-      "page": "/writing/",
+      "page": "/writing/ctc-blank-frame-bug/",
       "method": "devtools",
       "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.88,
-      "lcpSeconds": 0.88,
-      "cls": 0.03,
-      "tbtMs": 92
-    },
-    {
-      "page": "/writing/ctc-blank-frame-bug/",
-      "method": "simulate",
-      "performance": 98,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.87,
-      "lcpSeconds": 2.33,
-      "cls": 0,
-      "tbtMs": 12
-    },
-    {
-      "page": "/writing/ctc-blank-frame-bug/",
-      "method": "devtools",
-      "performance": 100,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "seo": 100,
-      "fcpSeconds": 0.87,
-      "lcpSeconds": 0.87,
+      "fcpSeconds": 0.97,
+      "lcpSeconds": 0.97,
       "cls": 0.013,
-      "tbtMs": 44
+      "tbtMs": 106
     },
     {
       "page": "/about/",
       "method": "simulate",
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.8,
-      "lcpSeconds": 2.48,
+      "fcpSeconds": 0.87,
+      "lcpSeconds": 2.51,
       "cls": 0,
-      "tbtMs": 22
+      "tbtMs": 51
     },
     {
       "page": "/about/",
       "method": "devtools",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.86,
-      "lcpSeconds": 0.86,
-      "cls": 0.006,
-      "tbtMs": 41
+      "fcpSeconds": 0.97,
+      "lcpSeconds": 0.97,
+      "cls": 0.005,
+      "tbtMs": 120
     },
     {
       "page": "/elsewhere/",
@@ -178,22 +178,22 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.79,
-      "lcpSeconds": 2.46,
+      "fcpSeconds": 0.85,
+      "lcpSeconds": 2.35,
       "cls": 0,
-      "tbtMs": 8
+      "tbtMs": 43
     },
     {
       "page": "/elsewhere/",
       "method": "devtools",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "fcpSeconds": 0.81,
-      "lcpSeconds": 0.81,
+      "fcpSeconds": 0.9,
+      "lcpSeconds": 0.9,
       "cls": 0.004,
-      "tbtMs": 41
+      "tbtMs": 94
     }
   ]
 }
