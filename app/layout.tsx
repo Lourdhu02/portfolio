@@ -4,6 +4,7 @@ import { TRUTH } from '@/content/truth'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { GridOverlay } from '@/components/GridOverlay'
+import { Cursor } from '@/components/Cursor'
 import { Sweep } from '@/components/Sweep'
 import { pageMeta } from '@/lib/meta'
 import { siteAddress } from '@/lib/site'
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <GridOverlay />
         <Sweep />
+        <Cursor />
       </body>
     </html>
   )

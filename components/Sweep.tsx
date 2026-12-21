@@ -22,7 +22,9 @@ export function Sweep() {
         root.dataset.sweep = 'menu'
         return
       }
-      root.dataset.sweep = COLOURS[turn % COLOURS.length]
+      // A project carries its own colour into the change of page.
+      const tone = link.closest<HTMLElement>('[data-tone]')?.dataset.tone
+      root.dataset.sweep = tone ?? COLOURS[turn % COLOURS.length]
       turn += 1
     }
     document.addEventListener('click', onClick, true)

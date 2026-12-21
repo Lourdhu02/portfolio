@@ -534,6 +534,28 @@
         }
       }
 
+      /* Pictures open from the bottom edge as they arrive, like a shutter. */
+      .media picture,
+      .media .film,
+      .index-figure picture {
+        animation: shutter linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 30%;
+      }
+
+      @keyframes shutter {
+        from {
+          clip-path: inset(18% 0 0 0);
+          transform: translateY(24px);
+        }
+
+        to {
+          clip-path: inset(0);
+          transform: none;
+        }
+      }
+
+      .os-stats .roll-digit,
       .index-number .roll-digit {
         animation: roll-up var(--ease-set) both;
         animation-timeline: view(block);
@@ -635,6 +657,10 @@
 
   html[data-sweep='red']::view-transition-group(sweep) {
     background: var(--c-red);
+  }
+
+  html[data-sweep='ink']::view-transition-group(sweep) {
+    background: var(--c-ink);
   }
 
   ::view-transition-image-pair(sweep) {
@@ -799,6 +825,89 @@
 
     .index-row:hover .index-figure {
       visibility: visible;
+    }
+  }
+}
+
+@layer motion {
+  /* The pointer's ring. Hidden until a mouse moves; never drawn for touch or reduced motion. */
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--t-1) linear;
+  }
+
+  .cursor[data-on] {
+    opacity: 1;
+  }
+
+  .cursor::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--c-red);
+    border-radius: 50%;
+    transition:
+      transform var(--t-2) var(--ease-set),
+      background-color var(--t-2) linear;
+  }
+
+  /* Over a link with a word, the ring fills red and says what a click does. */
+  .cursor[data-state='link']:not([data-word=''])::before {
+    transform: scale(2.3);
+    background: var(--c-red);
+  }
+
+  .cursor[data-state='link'][data-word='']::before {
+    transform: scale(1.5);
+  }
+
+  .cursor[data-state='text']::before {
+    transform: scale(0.4);
+  }
+
+  .cursor::after {
+    content: attr(data-word);
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transition: opacity var(--t-1) linear;
+  }
+
+  .cursor[data-state='link']:not([data-word=''])::after {
+    opacity: 1;
+  }
+
+  .cursor[data-field='on']::before {
+    border-color: #ffffff;
+  }
+
+  .cursor[data-field='on'][data-state='link']:not([data-word=''])::before {
+    background: #ffffff;
+  }
+
+  .cursor[data-field='on']::after {
+    color: var(--c-ink);
+  }
+
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .cursor {
+      display: none;
     }
   }
 }
