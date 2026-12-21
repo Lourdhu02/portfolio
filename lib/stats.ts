@@ -11,17 +11,22 @@ async function getJson(url: string) {
 }
 /** Build-only; failed requests use the last verified snapshot. */
 export const getStats = cache(async () => {
-  const [github, huggingface] = await Promise.allSettled([
+  const [github, huggingface, pypistats] = await Promise.allSettled([
     getJson('https://api.github.com/users/Lourdhu02'),
     getJson('https://huggingface.co/api/models?author=lourdhu02'),
+    getJson('https://pypistats.org/api/packages/lannotex/recent'),
   ])
   const g = github.status === 'fulfilled' ? github.value : null
   const h = huggingface.status === 'fulfilled' ? huggingface.value : null
+  const p = pypistats.status === 'fulfilled' ? pypistats.value : null
+  const downloads = p?.data?.last_month
   return {
     repos: typeof g?.public_repos === 'number' ? g.public_repos : SOCIAL_FALLBACK.repos,
     followers: typeof g?.followers === 'number' ? g.followers : SOCIAL_FALLBACK.followers,
     models: Array.isArray(h) ? h.length : SOCIAL_FALLBACK.models,
+    downloads: typeof downloads === 'number' ? downloads : SOCIAL_FALLBACK.downloads,
     githubFallback: !g,
     huggingfaceFallback: !Array.isArray(h),
+    pypiFallback: typeof downloads !== 'number',
   }
 })

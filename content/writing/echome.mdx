@@ -16,14 +16,13 @@ ECHOME is a digital twin that runs entirely on your own machine. It learns how y
 
 Chat history in a context window is not memory. ECHOME uses a CoALA-style design with three tiers: episodic memories in Qdrant with recency-decayed retrieval, semantic facts consolidated from those episodes, and procedural patterns mined from how you interact.
 
-The repo includes a multi-session evaluation (`python -m tests.eval.run_eval`). A fact is planted in one session and probed later, between 2 and 52 turns afterward:
+The repo includes a multi-session evaluation (`python -m tests.eval.run_eval`). A fact is planted in one session and probed later, between 2 and 52 turns afterward, across **12** scripted scenarios:
 
-- **With memory**: the needed fact is recalled in 11 of 12 scenarios (**92%**).
-- **With memory off**: **0%**.
-- **Retrieval**: under 1 ms with 200 episodes stored.
+- **Three conditions**: full memory, episodic memory only, and memory off, scored on recall@k, context-hit rate and latency against store size.
+- **Where the numbers are**: the harness writes its report to a file the repository ignores, so no result is recorded there yet. The README says so, and the figures below are what the harness measures, not what it has reported.
 
 ## An assessment that asks less
 
-The personality test uses Item Response Theory: a Graded Response Model with MAP estimation, choosing each next question to maximize Fisher information at your current trait estimate. It cuts test length by **70%** while keeping standard error under 0.32 across 8 trait dimensions.
+The personality test uses Item Response Theory: a Graded Response Model with MAP estimation, choosing each next question to maximize Fisher information at your current trait estimate. The design goal is a far shorter test with standard error held under 0.32 across 8 trait dimensions. The README lists that as a target, not a measured result.
 
 Speech runs locally too: Whisper for speech-to-text, Resemblyzer speaker embeddings, and XTTSv2 with HiFi-GAN for the voice.
