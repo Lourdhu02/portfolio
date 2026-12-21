@@ -1,0 +1,111 @@
+{
+  "lannotex/workspace-light": {
+    "width": 1672,
+    "height": 1072,
+    "widths": [
+      800,
+      1400
+    ],
+    "film": false
+  },
+  "lannotex/workspace-dark": {
+    "width": 1672,
+    "height": 1072,
+    "widths": [
+      800,
+      1400
+    ],
+    "film": false
+  },
+  "lannotex/home-light": {
+    "width": 1672,
+    "height": 1072,
+    "widths": [
+      800,
+      1400
+    ],
+    "film": false
+  },
+  "lannotex/demo": {
+    "width": 1120,
+    "height": 700,
+    "widths": [
+      1120
+    ],
+    "film": true
+  },
+  "svtr/pipeline": {
+    "width": 1280,
+    "height": 660,
+    "widths": [
+      960
+    ],
+    "film": true
+  },
+  "achilles/llm": {
+    "width": 900,
+    "height": 635,
+    "widths": [
+      900
+    ],
+    "film": false
+  },
+  "achilles/vision": {
+    "width": 900,
+    "height": 635,
+    "widths": [
+      900
+    ],
+    "film": false
+  },
+  "achilles/token": {
+    "width": 900,
+    "height": 635,
+    "widths": [
+      900
+    ],
+    "film": false
+  },
+  "courses/loss": {
+    "width": 1680,
+    "height": 700,
+    "widths": [
+      800,
+      1400
+    ],
+    "film": false
+  },
+  "courses/block": {
+    "width": 1106,
+    "height": 1071,
+    "widths": [
+      800
+    ],
+    "film": false
+  },
+  "courses/margin": {
+    "width": 1260,
+    "height": 980,
+    "widths": [
+      800
+    ],
+    "film": false
+  },
+  "courses/attention": {
+    "width": 1715,
+    "height": 763,
+    "widths": [
+      800
+    ],
+    "film": false
+  },
+  "spacedrift/og": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      800,
+      1200
+    ],
+    "film": false
+  }
+}
