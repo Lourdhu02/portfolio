@@ -7,7 +7,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5088,
+      "height": 5272,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
       "axe": []
@@ -18,7 +18,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4933,
+      "height": 12929,
       "h1": 1,
       "title": "Work · Lourdu Raju",
       "axe": []
@@ -29,7 +29,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 8006,
+      "height": 8034,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
       "axe": []
@@ -40,20 +40,31 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3962,
+      "height": 5668,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
       "axe": []
     },
     {
-      "page": "work-svtrv2-ard",
+      "page": "work-lannotex",
       "width": 360,
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4424,
+      "height": 6863,
       "h1": 1,
-      "title": "SVTRv2-ARD · Lourdu Raju",
+      "title": "Lannotex · Lourdu Raju",
+      "axe": []
+    },
+    {
+      "page": "work-svtr",
+      "width": 360,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 6846,
+      "h1": 1,
+      "title": "SVTR engines · Lourdu Raju",
       "axe": []
     },
     {
@@ -62,7 +73,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4349,
+      "height": 4719,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
       "axe": []
@@ -73,7 +84,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4172,
+      "height": 5197,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
       "axe": []
@@ -84,7 +95,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3729,
+      "height": 3757,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
       "axe": []
@@ -95,7 +106,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3317,
+      "height": 3345,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
       "axe": []
@@ -106,7 +117,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3712,
+      "height": 3740,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
       "axe": []
@@ -117,7 +128,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5207,
+      "height": 5235,
       "h1": 1,
       "title": "About · Lourdu Raju",
       "axe": []
@@ -128,7 +139,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2763,
+      "height": 3018,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
       "axe": []
@@ -139,7 +150,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2314,
+      "height": 2342,
       "h1": 1,
       "title": "Now · Lourdu Raju",
       "axe": []
@@ -150,7 +161,7 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1261,
+      "height": 1289,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
       "axe": []
@@ -161,7 +172,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4359,
+      "height": 4543,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
       "axe": []
@@ -172,7 +183,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4214,
+      "height": 10434,
       "h1": 1,
       "title": "Work · Lourdu Raju",
       "axe": []
@@ -183,7 +194,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6892,
+      "height": 6920,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
       "axe": []
@@ -194,20 +205,31 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3536,
+      "height": 5147,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
       "axe": []
     },
     {
-      "page": "work-svtrv2-ard",
+      "page": "work-lannotex",
       "width": 768,
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3882,
+      "height": 6341,
       "h1": 1,
-      "title": "SVTRv2-ARD · Lourdu Raju",
+      "title": "Lannotex · Lourdu Raju",
+      "axe": []
+    },
+    {
+      "page": "work-svtr",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 6179,
+      "h1": 1,
+      "title": "SVTR engines · Lourdu Raju",
       "axe": []
     },
     {
@@ -216,7 +238,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3769,
+      "height": 4075,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
       "axe": []
@@ -227,7 +249,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3635,
+      "height": 4596,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
       "axe": []
@@ -238,7 +260,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3255,
+      "height": 3283,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
       "axe": []
@@ -249,7 +271,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2728,
+      "height": 2756,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
       "axe": []
@@ -260,7 +282,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3239,
+      "height": 3267,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
       "axe": []
@@ -271,7 +293,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4609,
+      "height": 4637,
       "h1": 1,
       "title": "About · Lourdu Raju",
       "axe": []
@@ -282,7 +304,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2300,
+      "height": 2512,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
       "axe": []
@@ -293,7 +315,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 1980,
+      "height": 2008,
       "h1": 1,
       "title": "Now · Lourdu Raju",
       "axe": []
@@ -304,7 +326,7 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1370,
+      "height": 1398,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
       "axe": []
@@ -315,7 +337,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3666,
+      "height": 4009,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
       "axe": []
@@ -326,7 +348,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2936,
+      "height": 8809,
       "h1": 1,
       "title": "Work · Lourdu Raju",
       "axe": []
@@ -337,7 +359,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6460,
+      "height": 6488,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
       "axe": []
@@ -348,20 +370,31 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3488,
+      "height": 5443,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
       "axe": []
     },
     {
-      "page": "work-svtrv2-ard",
+      "page": "work-lannotex",
       "width": 1280,
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3714,
+      "height": 6726,
       "h1": 1,
-      "title": "SVTRv2-ARD · Lourdu Raju",
+      "title": "Lannotex · Lourdu Raju",
+      "axe": []
+    },
+    {
+      "page": "work-svtr",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 5797,
+      "h1": 1,
+      "title": "SVTR engines · Lourdu Raju",
       "axe": []
     },
     {
@@ -370,7 +403,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3657,
+      "height": 3894,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
       "axe": []
@@ -381,7 +414,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3567,
+      "height": 4288,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
       "axe": []
@@ -392,7 +425,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3255,
+      "height": 3283,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
       "axe": []
@@ -403,7 +436,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2693,
+      "height": 2721,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
       "axe": []
@@ -414,7 +447,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3051,
+      "height": 3079,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
       "axe": []
@@ -425,7 +458,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3959,
+      "height": 3987,
       "h1": 1,
       "title": "About · Lourdu Raju",
       "axe": []
@@ -436,7 +469,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2450,
+      "height": 2659,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
       "axe": []
@@ -447,7 +480,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 1934,
+      "height": 1962,
       "h1": 1,
       "title": "Now · Lourdu Raju",
       "axe": []
@@ -458,7 +491,7 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1528,
+      "height": 1556,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
       "axe": []
@@ -469,7 +502,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4183,
+      "height": 4401,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
       "axe": []
@@ -480,7 +513,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3063,
+      "height": 9387,
       "h1": 1,
       "title": "Work · Lourdu Raju",
       "axe": []
@@ -491,7 +524,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6699,
+      "height": 6727,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
       "axe": []
@@ -502,20 +535,31 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3727,
+      "height": 6322,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
       "axe": []
     },
     {
-      "page": "work-svtrv2-ard",
+      "page": "work-lannotex",
       "width": 1920,
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3953,
+      "height": 7928,
       "h1": 1,
-      "title": "SVTRv2-ARD · Lourdu Raju",
+      "title": "Lannotex · Lourdu Raju",
+      "axe": []
+    },
+    {
+      "page": "work-svtr",
+      "width": 1920,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 6350,
+      "h1": 1,
+      "title": "SVTR engines · Lourdu Raju",
       "axe": []
     },
     {
@@ -524,7 +568,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3896,
+      "height": 4133,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
       "axe": []
@@ -535,7 +579,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3806,
+      "height": 4527,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
       "axe": []
@@ -546,7 +590,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3494,
+      "height": 3522,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
       "axe": []
@@ -557,7 +601,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2844,
+      "height": 2872,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
       "axe": []
@@ -568,7 +612,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3187,
+      "height": 3215,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
       "axe": []
@@ -579,7 +623,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4098,
+      "height": 4126,
       "h1": 1,
       "title": "About · Lourdu Raju",
       "axe": []
@@ -590,7 +634,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2644,
+      "height": 2856,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
       "axe": []
@@ -601,7 +645,7 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2101,
+      "height": 2129,
       "h1": 1,
       "title": "Now · Lourdu Raju",
       "axe": []
@@ -612,7 +656,7 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1736,
+      "height": 1764,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
       "axe": []
@@ -620,22 +664,31 @@
   ],
   "checks": {
     "keyboard": {
-      "stops": 29,
+      "stops": 41,
       "first": "Skip to content",
       "order": [
         "Skip to content",
         "Menu",
         "Source",
+        "",
+        "Read",
+        "4777.1",
+        "1009",
+        "33.30",
+        "88888",
+        "Use the buggy decoder",
         "Read again",
         "Meter OCR",
         "Source",
+        "Lannotex",
+        "Source: Lannotex CI, test (ubuntu-latest",
+        "SVTR engines",
+        "Source: svtrv2-analog, README.md",
         "Achilles",
         "Source: achilles, README.md",
-        "SVTRv2-ARD",
-        "Source: svtrv2, agents/status.md",
-        "ECHOME",
-        "Source: echome, tests/eval/run_eval.py",
-        "All 6 projects",
+        "All 7 projects",
+        "Open source",
+        "Courses",
         "b.lourdhuraju1234@gmail.com",
         "Copy email address",
         "Résumé (PDF)",
@@ -643,8 +696,11 @@
         "Writing",
         "About",
         "Elsewhere",
+        "Open source",
+        "Courses",
         "Now",
         "GitHub",
+        "PyPI",
         "Hugging Face",
         "Kaggle",
         "X",
@@ -656,8 +712,8 @@
       "withoutVisibleFocus": 0
     },
     "menu": {
-      "usableInMs": 45,
-      "setInMs": 982,
+      "usableInMs": 51,
+      "setInMs": 986,
       "modal": true,
       "label": "Menu",
       "focusStaysInside": true,
@@ -734,10 +790,10 @@
       "missing": []
     },
     "throttledScroll": {
-      "frames": 949,
+      "frames": 931,
       "medianMs": 4.2,
       "p95Ms": 4.3,
-      "worstMs": 16.7,
+      "worstMs": 20.8,
       "framesOver34Ms": 0
     }
   },

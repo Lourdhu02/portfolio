@@ -13,7 +13,7 @@ import { join } from 'node:path'
 
 const PORT = 3022
 const ORIGIN = `http://127.0.0.1:${PORT}`
-const PAGES = ['/', '/work/', '/work/meter-ocr/', '/work/achilles/', '/writing/', '/writing/ctc-blank-frame-bug/', '/about/', '/elsewhere/']
+const PAGES = ['/', '/work/', '/work/meter-ocr/', '/work/lannotex/', '/work/svtr/', '/work/achilles/', '/writing/', '/writing/ctc-blank-frame-bug/', '/about/', '/elsewhere/']
 
 const server = spawn(process.execPath, ['scripts/serve-export.mjs'], {
   env: { ...process.env, PORT: String(PORT) },
