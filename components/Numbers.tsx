@@ -1,4 +1,4 @@
-import { factor, show, type Metric } from '@/content/truth'
+import { factor, fmt, show, type Metric } from '@/content/truth'
 import { Source } from './Source'
 
 /** A project's numbers: each with what it measures, how, and where it is recorded. */
@@ -14,7 +14,7 @@ export function Numbers({ metrics }: { metrics: Metric[] }) {
               <p className="caption">
                 Before: {show(metric, 'before')}
                 {metric.before !== 0 && metric.unit !== '%'
-                  ? `. Factor: ${Math.round(factor(metric))}×`
+                  ? `. Factor: ${fmt(Math.round(factor(metric)))}×`
                   : ''}
                 .
               </p>

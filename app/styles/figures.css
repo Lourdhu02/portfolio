@@ -237,3 +237,38 @@
     gap: 0 12px;
   }
 }
+
+@layer figures {
+  .fig-memory .marks + .fig-label,
+  .fig-memory > div + div {
+    margin-top: 12px;
+  }
+
+  .fig-memory > .fig-label:last-child {
+    margin-top: 16px;
+  }
+
+  /* A project's picture standing in the index and under the pointer. */
+  .index-figure picture,
+  .pointer-cell picture {
+    display: block;
+    background: var(--paper);
+  }
+
+  .index-figure img,
+  .pointer-cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pointer-cell:has(img) {
+    align-content: stretch;
+  }
+
+  .pointer-cell img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+}

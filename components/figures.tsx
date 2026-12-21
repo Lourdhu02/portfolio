@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { METRICS, PREPRINT_PAGES, TRUTH, fmt } from '@/content/truth'
-import type { Figure } from '@/content/projects'
+import type { Project } from '@/content/projects'
+import { MediaStill } from './Media'
 import { Reading } from './Reading'
 
 /** The 18 Achilles labs, in order, as named in the write-up. */
@@ -48,38 +49,25 @@ function Labs() {
   )
 }
 
-function Ard() {
+/** Twelve scenarios in three conditions, drawn empty: the harness exists, its report is not on record. */
+function Memory() {
+  const conditions = ['Full memory', 'Episodic only', 'Memory off']
   return (
-    <div className="fig fig-ard">
-      <p className="fig-label">Routing</p>
-      <ol className="chain">
-        <li>Crop</li>
-        <li className="chain-new">Learned resize bin</li>
-        <li>SVTRv2</li>
-      </ol>
-      <p className="fig-label">Distillation, training only</p>
-      <ol className="chain">
-        <li>Semantic guidance</li>
-        <li className="chain-new">Viterbi alignment</li>
-        <li>CTC head</li>
-      </ol>
-      <p className="fig-label">Served model</p>
-      <p className="fig-head display">Byte-identical</p>
-    </div>
-  )
-}
-
-function Recall() {
-  const marks = (filled: number) =>
-    Array.from({ length: 12 }, (_, i) => (
-      <i key={i} className={i < filled ? 'mark mark-on' : 'mark'} />
-    ))
-  return (
-    <div className="fig fig-recall">
-      <p className="fig-label">With memory, 11 of 12 scenarios</p>
-      <div className="marks">{marks(11)}</div>
-      <p className="fig-label">Memory off, 0 of 12</p>
-      <div className="marks">{marks(0)}</div>
+    <div className="fig fig-memory">
+      {conditions.map((condition) => (
+        <div key={condition}>
+          <p className="fig-label">{condition}</p>
+          <div className="marks">
+            {Array.from({ length: METRICS.echome.scenarios.value }, (_, i) => (
+              <i key={i} className="mark" />
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="fig-label">
+        {METRICS.echome.scenarios.value} scenarios, probed 2 to {METRICS.echome.horizon.value} turns later. Results
+        not yet recorded.
+      </p>
     </div>
   )
 }
@@ -122,12 +110,16 @@ function Paper() {
   )
 }
 
-/** Each project's figure, made from that project's own content. */
-export function ProjectFigure({ kind, id }: { kind: Figure; id?: string }) {
+/**
+ * What stands for a project: its first picture where it has one, otherwise
+ * a figure made from its own content.
+ */
+export function ProjectFigure({ project, id }: { project: Project; id?: string }) {
+  if (project.media?.length) return <MediaStill item={project.media[0]} sizes="(min-width: 1280px) 25vw, 100vw" />
+  const kind = project.figure
   if (kind === 'reading') return <Reading still id={id} />
   if (kind === 'labs') return <Labs />
-  if (kind === 'ard') return <Ard />
-  if (kind === 'recall') return <Recall />
+  if (kind === 'memory') return <Memory />
   if (kind === 'corpus') return <Corpus />
   return <Paper />
 }

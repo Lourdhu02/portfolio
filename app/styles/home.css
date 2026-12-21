@@ -195,11 +195,12 @@
     transition: color var(--t-2) linear;
   }
 
-  .index-row:nth-child(3n + 2) {
+  /* Each row floods with its project's own colour, the one its page uses. */
+  .index-row[data-tone='blue'] {
     --flood: var(--c-blue);
   }
 
-  .index-row:nth-child(3n) {
+  .index-row[data-tone='ink'] {
     --flood: var(--c-ink);
   }
 
@@ -301,6 +302,12 @@
   .work-more {
     padding-block: var(--line) calc(var(--line) * 3);
     position: relative;
+  }
+
+  .work-more-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
   }
 
   .work-more::before {

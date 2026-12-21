@@ -20,8 +20,8 @@ const sources: Record<string, Metric[]> = {
     METRICS.meterOcr.sustainedL4,
   ],
   echome: Object.values(METRICS.echome),
-  'svtrv2-ard': Object.values(METRICS.svtrv2),
-  finsentinel: Object.values(METRICS.finSentinel),
+  'svtrv2-ard': [...Object.values(METRICS.ard), METRICS.svtr.canvases, METRICS.svtr.v2Tests],
+  finsentinel: [METRICS.finSentinel.corpus, METRICS.finSentinel.tests],
   'no-final-save': [PREPRINT_PAGES],
 }
 

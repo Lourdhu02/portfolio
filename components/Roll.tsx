@@ -12,7 +12,7 @@ export function Roll({ value }: { value: string }) {
         {[...value].map((character, i) => (
           <span className="roll-slot" key={i}>
             <span className="roll-digit" style={{ '--i': i } as CSSProperties}>
-              {character}
+              {character === ' ' ? '\u00a0' : character}
             </span>
           </span>
         ))}

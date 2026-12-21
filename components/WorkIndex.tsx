@@ -8,7 +8,7 @@ import { Source } from './Source'
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1) + '.'
 
-/** Projects as a typographic index: title, one sentence, one number. */
+/** Projects as a typographic index: title, one sentence, one number, and what stands for the project. */
 export function WorkIndex({
   projects,
   level = 3,
@@ -22,7 +22,13 @@ export function WorkIndex({
     <div className="index-wrap">
       <ol className="index">
         {projects.map((project) => (
-          <li className="index-row grid" key={project.slug} data-figure={project.figure}>
+          <li
+            className="index-row grid"
+            key={project.slug}
+            data-figure={project.figure}
+            data-tone={project.tone}
+            data-media={project.media ? '' : undefined}
+          >
             <div className="index-main body">
               <ViewTransition name={`title-${project.slug}`} share="title" default="none">
                 <Title className="index-title display">
@@ -38,7 +44,7 @@ export function WorkIndex({
               <Source metric={project.index.metric}>{sentence(project.index.label)}</Source>
             </div>
             <div className="index-figure tone-ground">
-              <ProjectFigure kind={project.figure} />
+              <ProjectFigure project={project} />
             </div>
           </li>
         ))}
@@ -46,7 +52,7 @@ export function WorkIndex({
       <IndexPointer>
         {projects.map((project) => (
           <div className="pointer-cell" key={project.slug}>
-            <ProjectFigure kind={project.figure} />
+            <ProjectFigure project={project} />
           </div>
         ))}
       </IndexPointer>
