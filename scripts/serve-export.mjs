@@ -1,6 +1,6 @@
 import http from 'node:http'
 import { readFileSync, statSync } from 'node:fs'
-import { resolve, extname } from 'node:path'
+import { resolve, extname, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 const root = resolve('out')
 const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '')
@@ -19,7 +19,15 @@ const mime = {
   '.bin': 'application/octet-stream',
 }
 const server = http.createServer((request, response) => {
-  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+  let path
+  try {
+    path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+  } catch {
+    // A malformed escape such as /%E0%A4%A is a bad request, not a crash.
+    response.writeHead(400)
+    response.end()
+    return
+  }
   if (base && path === base) {
     response.writeHead(301, { Location: `${base}/` })
     response.end()
@@ -31,7 +39,8 @@ const server = http.createServer((request, response) => {
     return
   }
   let file = resolve(root, '.' + path.slice(base.length))
-  if (!file.startsWith(root)) {
+  // Inside out/ only: a bare prefix test would let /..%2fout-evil/x reach a sibling folder.
+  if (file !== root && !file.startsWith(root + sep)) {
     response.writeHead(403)
     response.end()
     return

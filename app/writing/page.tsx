@@ -2,8 +2,10 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/meta'
 import { posts } from '#velite'
-import { PageHead } from '@/components/Page'
+import { PageHead, Tiles } from '@/components/Page'
 import { displayDate, readingTime } from '@/lib/site'
+import { Main } from '@/components/Main'
+import { Icon } from '@/components/Icon'
 
 export const metadata: Metadata = pageMeta({
   title: 'Writing',
@@ -15,7 +17,7 @@ export const metadata: Metadata = pageMeta({
 export default function Writing() {
   const published = [...posts].filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date))
   return (
-    <main id="content" tabIndex={-1}>
+    <Main>
       <PageHead
         tone="red"
         meta={`${published.length} field notes`}
@@ -27,23 +29,26 @@ export default function Writing() {
         }
         lead="Post-mortems, inference notes and research. What worked, what broke, and how I measured it."
       />
-      <ol className="notes">
-        {published.map((post) => (
-          <li className="grid notes-row" key={post.slug}>
-            <p className="meta caption">
+      <ol className="grid tiles-grid note-cards">
+        {published.map((post, i) => (
+          <li className={`card note-card${i === 0 ? ' tone-blue' : ''}`} key={post.slug}>
+            <p className="card-label">
+              <Icon name="notebook-pen" />
               <time dateTime={post.date}>{displayDate(post.date)}</time>
-              <br />
+              <span aria-hidden="true">·</span>
               {readingTime(post.content)} min read
             </p>
-            <div className="body">
-              <h2 className="notes-title display">
-                <Link href={`/writing/${post.slug}/`}>{post.title}</Link>
-              </h2>
-              <p className="notes-summary">{post.summary}</p>
-            </div>
+            <h2 className="note-title display">
+              <Link className="card-cover" href={`/writing/${post.slug}/`}>
+                {post.title}
+              </Link>
+            </h2>
+            {i === 0 ? <Tiles tone="blue" cols={4} rows={1} start={2} className="note-tiles" /> : null}
+            <p className="note-summary">{post.summary}</p>
+            <Icon name="arrow-up-right" className="card-arrow" />
           </li>
         ))}
       </ol>
-    </main>
+    </Main>
   )
 }

@@ -1,22 +1,12 @@
 import Link from 'next/link'
 import { TRUTH } from '@/content/truth'
+import { basePath, withBase } from '@/lib/path'
 import { buildDate } from '@/lib/site'
 import { Clock } from './Clock'
-import { NAV } from './nav'
+import { NAV, PROFILES } from './nav'
 
 export function Footer() {
   const { links, name } = TRUTH.identity
-  const profiles = [
-    ['GitHub', links.github],
-    ['PyPI', links.lannotexPypi],
-    ['Hugging Face', links.huggingface],
-    ['Kaggle', links.kaggle],
-    ['X', links.x],
-    ['LinkedIn', links.linkedin],
-    ['spacedrift', links.studio],
-    ['PhilArchive', links.preprint],
-    ['Instagram', links.instagram],
-  ]
   return (
     <footer className="site-footer tone-ink">
       <div className="grid footer-grid">
@@ -41,14 +31,17 @@ export function Footer() {
               <li>
                 <Link href="/now/">Now</Link>
               </li>
+              <li>
+                <a href={withBase(links.resume)}>Résumé (PDF)</a>
+              </li>
             </ul>
           </nav>
           <nav aria-label="Elsewhere" className="footer-profiles">
             <h2>Elsewhere</h2>
             <ul>
-              {profiles.map(([label, url]) => (
+              {PROFILES.map(({ name: label, href }) => (
                 <li key={label}>
-                  <a href={url} rel="me noreferrer">
+                  <a href={href} rel="me noreferrer">
                     {label}
                   </a>
                 </li>
@@ -61,7 +54,8 @@ export function Footer() {
             </p>
             <p>Last built {buildDate}</p>
             <p>Static site, no tracking</p>
-            <p>Set in Archivo. Hosted on Netlify.</p>
+            {/* The GitHub Pages build is the only one served under a base path. */}
+            <p>Set in Archivo. Hosted on {basePath ? 'GitHub Pages' : 'Netlify'}.</p>
           </div>
         </div>
       </div>

@@ -178,33 +178,6 @@
     break-inside: avoid;
   }
 
-  .chain {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
-  .chain li {
-    display: flex;
-    align-items: center;
-  }
-
-  .chain li + li::before {
-    content: '';
-    width: 16px;
-    height: 1px;
-    margin-inline: 8px;
-    background: var(--ink);
-  }
-
-  .chain-new {
-    font-weight: 600;
-  }
-
-  .fig-ard .fig-head {
-    margin-top: 4px;
-  }
-
   .marks {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -216,10 +189,6 @@
   .mark {
     aspect-ratio: 1;
     border: 1px solid var(--ink);
-  }
-
-  .mark-on {
-    background: var(--ink);
   }
 
   .corpus-field {
@@ -248,119 +217,9 @@
   .fig-memory > .fig-label:last-child {
     margin-top: 16px;
   }
-
-  /* A project's picture standing in the index and under the pointer. */
-  .index-figure picture,
-  .pointer-cell picture {
-    display: block;
-    background: var(--paper);
-  }
-
-  .index-figure img,
-  .pointer-cell img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .pointer-cell:has(img) {
-    align-content: stretch;
-  }
-
-  .pointer-cell img {
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
 }
 
 @layer figures {
-  /* The live reading's controls, in the colours of the tile they sit on. */
-  .reading-controls {
-    margin-top: 16px;
-  }
-
-  .reading-form {
-    display: flex;
-    gap: 8px;
-  }
-
-  .reading-input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    padding: 6px 12px;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-size: 1.375rem;
-    font-stretch: 80%;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .reading-input::placeholder {
-    color: var(--grey-quiet);
-  }
-
-  .reading-input[aria-invalid='true'] {
-    border-width: 2px;
-  }
-
-  .reading-go {
-    min-height: 44px;
-    padding: 6px 18px;
-    background: var(--ink);
-    color: var(--ground);
-    font-weight: 600;
-  }
-
-  .reading-hint {
-    margin-top: 6px;
-    min-height: var(--l-caption);
-  }
-
-  .reading-switches {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .reading-chip,
-  .reading-bug {
-    min-height: 32px;
-    padding: 4px 10px;
-    border: 1px solid var(--rule);
-    font-variant-numeric: tabular-nums;
-    transition:
-      background-color var(--t-1) linear,
-      color var(--t-1) linear;
-  }
-
-  .reading-chip[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--ground);
-    border-color: var(--ink);
-  }
-
-  .reading-bug {
-    border-color: var(--ink);
-  }
-
-  .reading-bug[aria-pressed='true'] {
-    background: var(--c-red);
-    border-color: var(--c-red);
-    color: #ffffff;
-  }
-
-  .reading-switches .read-again {
-    margin-left: auto;
-  }
-
   .reading figcaption strong {
     font-weight: 600;
     color: var(--ink);
@@ -370,5 +229,99 @@
   .reading[data-buggy] .reading-rule {
     height: 3px;
     background: var(--c-red);
+  }
+}
+
+@layer figures {
+  /*
+   * The meter illustration. These are its resting styles, the end of the
+   * sequence; motion.css plays it in. Colours are the palette's own, so the
+   * drawing reads the same on any card.
+   */
+  .meter-art text {
+    font-family: var(--font-archivo), Arial, sans-serif;
+  }
+
+  .meter-label {
+    fill: var(--c-ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .meter-label-quiet {
+    fill: #8c8a83;
+    font-weight: 400;
+  }
+
+  .meter-digit {
+    fill: var(--c-ink);
+    font-size: 96px;
+    font-stretch: 80%;
+    font-weight: 600;
+  }
+
+  .meter-box {
+    fill: none;
+    stroke: var(--c-red);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+  }
+
+  .meter-foot {
+    fill: var(--c-ink);
+  }
+
+  .meter-token rect {
+    fill: var(--white);
+  }
+
+  .meter-token text {
+    fill: var(--c-ink);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .meter-token .meter-blank {
+    fill: var(--c-ink);
+  }
+
+  /* A dropped token: an outline, struck through. */
+  .meter-token-dropped rect:first-child {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.6);
+    stroke-width: 1.5;
+  }
+
+  .meter-token-dropped text {
+    fill: rgb(255 255 255 / 0.6);
+  }
+
+  .meter-token-dropped .meter-blank {
+    fill: rgb(255 255 255 / 0.6);
+  }
+
+  .meter-strike {
+    stroke: var(--c-red);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+
+  .meter-result-label {
+    fill: var(--white);
+    font-size: 18px;
+  }
+
+  .meter-result-value {
+    fill: var(--white);
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .meter-tile {
+    transform-box: fill-box;
+    transform-origin: center;
   }
 }

@@ -13,12 +13,8 @@
     padding-block: calc(var(--line) * 1.5) calc(var(--line) * 2.5);
   }
 
-  .page-head-field {
-    padding-block: calc(var(--line) * 2) calc(var(--line) * 3);
-    margin-bottom: calc(var(--line) * 1.5);
-  }
-
-  .page-head-field + .block::before,
+  /* The head as a card (a page with a tone) is in tiles.css. */
+  .page-head-card + .block::before,
   .headline + .block::before {
     display: none;
   }
@@ -47,16 +43,89 @@
     max-width: 24em;
   }
 
-  /* The project's number, across the whole grid. */
-  .headline {
-    row-gap: var(--line);
-    padding-block: calc(var(--line) * 2) calc(var(--line) * 2.5);
-    margin-bottom: calc(var(--line) * 1.5);
-    overflow: clip;
+  /*
+   * Project head: the title and its sentence beside the project's drawing on
+   * its own colour (under it below 1024 px), then the number on a card.
+   */
+  .project-head {
+    row-gap: var(--gutter);
+    padding-block: calc(var(--line) * 1.5) var(--gutter);
   }
 
+  .project-head-text {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--line);
+    /* 100cqi is the text column, so the title never runs into the drawing. */
+    container-type: inline-size;
+  }
+
+  /* --title-em is the title's width in em, full stop included (ProjectHead.tsx). */
+  .project-head .page-title {
+    font-size: min(clamp(3rem, 11vw, 11rem), 100cqi / (var(--title-em, 6) * 1.04));
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .project-art-card {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 1024px) {
+    .project-head {
+      align-items: end;
+    }
+
+    .project-head-text {
+      grid-column: 1 / span 3;
+      padding-bottom: 8px;
+    }
+
+    .project-art-card {
+      grid-column: 4 / -1;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .project-head-text {
+      grid-column: 1 / span 5;
+    }
+
+    .project-art-card {
+      grid-column: 6 / -1;
+    }
+  }
+
+  /* The project's number, on a card across the grid. */
+  .headline-row {
+    padding-bottom: calc(var(--line) * 1.5);
+  }
+
+  .headline-row + .block::before {
+    display: none;
+  }
+
+  .headline {
+    gap: var(--line);
+    padding-block: calc(var(--line) * 1.25);
+    overflow: clip;
+    /* 100cqi is the room inside the card. */
+    container-type: inline-size;
+  }
+
+  /*
+   * As large as the card allows, but never wider than it: --em is the value's
+   * width in em, set from its characters, so a long value like "0.965 MRR@5"
+   * sets smaller and a short one like "23×" keeps the full size. The 1.02 is
+   * the -0.03 em pull to the edge, plus a little air.
+   */
   .headline-number {
-    font-size: clamp(7rem, 26vw, 26rem);
+    font-size: min(clamp(6rem, 24vw, 24rem), 100cqi / (var(--em, 3) * 1.02));
     line-height: 0.86;
     margin-left: -0.03em;
   }
@@ -68,6 +137,120 @@
   .headline-note .source {
     margin-top: 12px;
     max-width: 34em;
+  }
+
+  @media (min-width: 1024px) {
+    .headline-note {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: var(--gutter);
+    }
+
+    .headline-note .source {
+      margin-top: 0;
+    }
+  }
+
+  /*
+   * The end of a project page: the next project as a card in its colour, its
+   * drawing beside it from 1024 px, then email and résumé.
+   */
+  .next {
+    row-gap: var(--line);
+    padding-top: calc(var(--line) * 2);
+    /* The card rises into place as it enters; keep it from widening the page. */
+    overflow-x: clip;
+  }
+
+  .next-card {
+    grid-column: 1 / -1;
+    gap: var(--line);
+    /* 100cqi is the card's width, for the title. */
+    container-type: inline-size;
+  }
+
+  .next-label {
+    padding-right: 40px;
+  }
+
+  .next-title {
+    font-size: min(clamp(3rem, 1.6rem + 5vw, 8rem), 100cqi / (var(--title-em, 6) * 1.04));
+    line-height: 0.92;
+  }
+
+  .next-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.1em;
+  }
+
+  .next-line {
+    margin-top: 16px;
+    max-width: 22em;
+  }
+
+  .next-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+
+  .next-contact .line-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  @media (min-width: 1024px) {
+    .next-card {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: calc(var(--gutter) * 2);
+    }
+
+    .next-label {
+      grid-area: 1 / 1;
+    }
+
+    .next-main {
+      grid-area: 2 / 1;
+      align-self: end;
+    }
+
+    .next-art {
+      grid-area: 1 / 2 / span 2;
+      padding-top: 32px;
+    }
+
+    /* The text has half the card. */
+    .next-title {
+      font-size: min(clamp(3rem, 1.6rem + 5vw, 8rem), 47cqi / (var(--title-em, 6) * 1.04));
+    }
+  }
+
+  /* The old SVTRv2-ARD address: one card to where the work moved. */
+  .moved-card {
+    grid-column: 1 / -1;
+  }
+
+  .moved-title {
+    font-size: var(--f-section);
+    line-height: 1;
+  }
+
+  @media (min-width: 768px) {
+    .moved-card {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .moved-card {
+      grid-column: 5 / span 5;
+    }
   }
 
   /* Inside blocks */
@@ -93,8 +276,6 @@
     margin-top: 8px;
   }
 
-  .facts > div,
-  .numbers > li,
   .timeline > li {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -103,11 +284,28 @@
     border-top: 1px solid var(--rule);
   }
 
-  .facts > div:first-child,
-  .numbers > li:first-child,
   .timeline > li:first-child {
     border-top: 0;
     padding-top: 0;
+  }
+
+  /* A project's facts: one paper card, a term and its detail per row. */
+  .facts {
+    padding: 4px 20px;
+    border-radius: 24px;
+    background: var(--paper);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px var(--gutter);
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts > div:first-child {
+    border-top: 0;
   }
 
   .facts dt {
@@ -121,9 +319,44 @@
     max-width: 34em;
   }
 
+  /* A project's numbers: small cards, two or three across as the column allows. */
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--gutter);
+  }
+
+  .numbers + .block-note,
+  .sources + .numbers {
+    margin-top: var(--line);
+  }
+
+  /* Cards in these lists take one track each, not the whole row a card takes by default. */
+  :is(.numbers, .stat-cards, .course-list, .progress-list, .contrib-list) > .card {
+    grid-column: auto;
+  }
+
+  .stat-card {
+    gap: 8px;
+  }
+
+  .stat-card .card-label {
+    align-items: flex-start;
+  }
+
+  .stat-card .card-label .icon {
+    margin-top: 1px;
+  }
+
+  /* The source sits at the foot of the card, so cards in a row end together. */
+  .numbers .stat-card > div {
+    margin-top: auto;
+  }
+
   .numbers-value {
-    font-size: var(--f-small-head);
-    line-height: var(--l-small-head);
+    padding-top: 8px;
+    font-size: 2.25rem;
+    line-height: 1;
     white-space: nowrap;
   }
 
@@ -146,13 +379,13 @@
   }
 
   @media (min-width: 768px) {
+    .facts {
+      padding-inline: 24px;
+    }
+
     .facts > div,
     .timeline > li {
       grid-template-columns: 9rem minmax(0, 1fr);
-    }
-
-    .numbers > li {
-      grid-template-columns: 12rem minmax(0, 1fr);
     }
   }
 
@@ -160,8 +393,30 @@
     margin-top: 4px;
   }
 
-  .incidents > div + div {
-    margin-top: calc(var(--line) * 1.5);
+  /* What went wrong (Meter OCR): one paper card per incident, two across from 1024 px. */
+  .incidents {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .incidents > div {
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--paper);
+  }
+
+  .incidents h3 + p {
+    margin-top: 8px;
+  }
+
+  @media (min-width: 1024px) {
+    .incidents {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .incidents > div {
+      padding: 24px;
+    }
   }
 
   .incidents h3 {
@@ -175,6 +430,13 @@
   .table-scroll {
     overflow-x: auto;
     margin-bottom: calc(var(--line) * 1.5);
+  }
+
+  /* A table of measurements sits on a paper card. */
+  .table-scroll:has(> .results) {
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--paper);
   }
 
   .results {
@@ -345,194 +607,80 @@
     border-left: 1px solid var(--ink);
   }
 
-  /* 404 */
-  .not-found {
-    row-gap: var(--line);
-    padding-block: calc(var(--line) * 2) calc(var(--line) * 3);
-  }
-
-  .not-found-mark {
-    font-size: clamp(8rem, 36vw, 34rem);
-    line-height: 0.86;
-    margin-left: -0.05em;
-  }
-
-  .not-found-note {
-    margin-top: 12px;
-    max-width: 30em;
-  }
-
-  .not-found-link {
-    margin-top: var(--line);
-  }
+  /* The 404 is in tiles.css. */
 }
 
 @layer components {
-  /* Pictures and films from the repositories. */
-  .media {
-    margin: 0;
-  }
-
-  .media picture,
-  .media .film {
-    display: block;
-    background: var(--paper);
-  }
-
-  .media img,
-  .media video,
-  .media-still img,
-  img.media-still {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .media figcaption {
-    margin-top: 8px;
-    max-width: 40em;
-  }
-
-  .film {
-    position: relative;
-  }
-
-  .film-control {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    min-width: 56px;
-    min-height: 32px;
-    padding: 4px 12px;
-    background: var(--c-ink);
-    color: #ffffff;
-  }
-
-  .film-control:focus-visible {
-    outline-color: var(--c-red);
-  }
-
-  /* The first picture of a project, across the grid under its number. */
-  .lead-media {
-    padding-bottom: calc(var(--line) * 2);
-  }
-
-  .lead-media + .block::before {
-    display: none;
-  }
-
-  /* More pictures: two up from 768 px. */
-  .gallery {
-    display: grid;
-    gap: calc(var(--line) * 1.5) var(--gutter);
-  }
-
-  @media (min-width: 768px) {
-    .gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .gallery[data-count='1'] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .gallery[data-count='3'] > :first-child {
-      grid-column: 1 / -1;
-    }
-  }
-
   .results-caption {
     caption-side: top;
     text-align: left;
     padding-bottom: 12px;
   }
 
-  /* Open source */
+  /*
+   * Open source and Courses (/work/): each section's head on the two axes,
+   * its numbers and entries as cards on the text axis.
+   */
   .os-head,
   .courses-head {
-    padding-block: calc(var(--line) * 2.5) calc(var(--line) * 3);
     margin-top: calc(var(--line) * 2);
-  }
-
-  .os-head::before,
-  .courses-head::before,
-  .os-head + .block::before,
-  .courses-head + .block::before {
-    display: none;
-  }
-
-  .os-head > .meta,
-  .courses-head > .meta {
-    color: var(--grey);
   }
 
   .os-lead {
     max-width: 24em;
   }
 
-  .os-stats {
+  /* Stat cards: three across from 1024 px, the figure large, its source under it. */
+  .stat-cards {
     display: grid;
-    gap: var(--line) var(--gutter);
-    margin-top: calc(var(--line) * 2);
+    gap: var(--gutter);
+    margin-top: calc(var(--line) * 1.5);
   }
 
-  .os-stats dd.display {
-    font-size: var(--f-index);
+  .stat-cards .stat-card {
+    gap: 8px;
+    container-type: inline-size;
+  }
+
+  .stat-cards dd {
+    margin: 0;
+  }
+
+  .stat-value {
+    margin-top: auto;
+    padding-top: var(--line);
+    /* Never wider than its card: --em is the figure's width in em. */
+    font-size: min(clamp(3rem, 6vw, 5.5rem), 100cqi / (var(--em, 3) * 1.02));
     line-height: 0.92;
-    margin-top: 8px;
   }
 
-  .os-stats dd.caption {
-    margin-top: 6px;
+  .stat-cards .source {
     max-width: 18em;
   }
 
-  @media (min-width: 768px) {
-    .os-stats {
+  @media (min-width: 1024px) {
+    .stat-cards {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  .tools {
-    margin-top: calc(var(--line) * 1.5);
+  /* Contributions: one paper card each. */
+  .contrib-list {
     display: grid;
-    gap: 0 var(--gutter);
+    gap: var(--gutter);
+    margin-top: var(--line);
   }
 
-  .tool {
-    padding-block: var(--line);
-    border-top: 1px solid var(--rule);
+  .contrib-card {
+    gap: 8px;
   }
 
-  @media (min-width: 1280px) {
-    .tools {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .contrib-title {
+    font-weight: 600;
   }
 
-  .tool-command {
-    font-size: var(--f-small-head);
-    line-height: var(--l-small-head);
-  }
-
-  .tool-name {
-    margin-top: 4px;
-    font-size: var(--f-caption);
-    line-height: var(--l-caption);
-  }
-
-  .tool-line {
-    margin-top: 8px;
-    max-width: 30em;
-  }
-
-  .tool-status {
-    margin-top: 8px;
-    max-width: 30em;
-  }
-
-  .tool .source {
-    margin-top: 4px;
+  .contrib-card > p:not(.card-label) {
+    max-width: 34em;
   }
 
   /* Courses */
@@ -540,41 +688,28 @@
     margin-top: var(--line);
   }
 
-  .diagrams {
+  .course-list {
     display: grid;
-    gap: calc(var(--line) * 1.5) var(--gutter);
+    gap: var(--gutter);
+    margin-top: calc(var(--line) * 1.5);
   }
 
-  @media (min-width: 768px) {
-    .diagrams {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .diagrams > :first-child {
-      grid-column: 1 / -1;
-    }
+  .course-card .card-label {
+    padding-right: 40px;
   }
 
-  .diagrams picture {
-    background: #ffffff;
+  .course-title {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.04;
+    max-width: 14em;
   }
 
-  .course-row {
-    position: relative;
-    row-gap: var(--line);
-    padding-block: calc(var(--line) * 1.5);
-  }
-
-  .course-row::before {
-    content: '';
-    position: absolute;
-    inset: 0 var(--margin) auto;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  .course-fact + .course-fact {
-    margin-top: var(--line);
+  .course-facts {
+    display: grid;
+    gap: var(--gutter);
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
   }
 
   .course-value {
@@ -588,8 +723,13 @@
   }
 
   .course-caveat {
-    margin-top: 8px;
     max-width: 34em;
+  }
+
+  @media (min-width: 1024px) {
+    .course-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 
@@ -599,21 +739,39 @@
     min-width: 14rem;
   }
 
+  /*
+   * The figure first, in a slot as wide as the widest, so every bar starts
+   * from the same edge and its length is the only thing that varies.
+   */
+  .bar-value {
+    display: inline-block;
+    min-width: 3ch;
+    margin-right: 12px;
+  }
+
   .bar {
     display: inline-block;
     vertical-align: middle;
     width: calc(var(--v) * 8rem);
     height: 10px;
-    margin-right: 12px;
     background: var(--c-blue);
     transform-origin: 0 50%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
+      /*
+       * One timeline for the whole table, taken from the scrolling region's
+       * place on the page. A bar's own view() would read the region itself,
+       * which scrolls sideways, so each row grew by a different amount.
+       */
+      .table-scroll:has(.bar) {
+        view-timeline: --bars block;
+      }
+
       .bar {
         animation: bar-in var(--ease-set) both;
-        animation-timeline: view(block);
+        animation-timeline: --bars;
         animation-range: entry 10% cover 40%;
       }
 
@@ -622,6 +780,49 @@
           transform: scaleX(0);
         }
       }
+    }
+  }
+}
+
+/* The Skills page is in tiles.css. */
+
+@layer components {
+  /*
+   * In progress (/work/): one compact list of the tools and courses with no
+   * measured result yet. Each is a small paper card: what it is, the name, a
+   * line and its caveat in grey; two across from 1024 px.
+   */
+  .progress-list {
+    display: grid;
+    gap: 12px;
+    margin-top: var(--line);
+  }
+
+  .progress-item {
+    gap: 6px;
+    padding: 16px 20px 20px;
+  }
+
+  .progress-name {
+    font-weight: 600;
+  }
+
+  .progress-kind {
+    font-weight: 400;
+    color: var(--grey);
+  }
+
+  .progress-line {
+    max-width: 34em;
+  }
+
+  .progress-item > .caption {
+    max-width: 34em;
+  }
+
+  @media (min-width: 1024px) {
+    .progress-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }

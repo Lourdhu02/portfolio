@@ -28,23 +28,24 @@ pnpm start
 
 - `content/truth.ts`: identity, links, career, every metric with its context and source. Change numbers here and nowhere else.
 - `content/projects.ts`: the six projects. Each number is read from `truth.ts`.
+- `SKILLS` in `content/truth.ts`: every skill with the projects and role that show it, and a note of the evidence. `lib/skills.ts` checks each project slug and company exists. The home page shows a summary; `/skills/` lists them by area and as a skill-by-project table.
 - `content/writing/*.mdx`: the notes, compiled by Velite. Drafts are left out of the build.
 - `content/now.ts`: the Now page.
 - `public/me.jpg`: optional portrait for the About page, 4:5. It is shown in greyscale. The page is complete without it.
 - `public/LourdhuRaju_Resume.pdf`: the résumé.
-- `lib/stats.ts`: GitHub and Hugging Face counts, fetched at build time with a five-second timeout and a recorded fallback.
+- `lib/stats.ts`: GitHub, Hugging Face and PyPI counts. `scripts/fetch-stats.mjs` fetches them before every `dev` and `build`, with a five-second timeout, into the git-ignored `.stats/social.json`; anything it cannot fetch falls back to the recorded snapshot in `content/truth.ts`.
 
 ## Structure
 
 - `app/`: routes. `app/styles/` holds the CSS, one file per layer: `base`, `chrome`, `home`, `figures`, `pages`, `motion`.
 - `app/fonts/`: Archivo, subset and self-hosted, with its licence. The two `.ttf` files are static cuts used only to draw the share images.
 - `app/og/[name]/route.tsx`: share images, written as PNG files at build time. One for the site, one per project, one per note.
-- `components/`: the header, menu, footer, the work index and its pointer figure, the reading figure and the project figures.
+- `components/`: the header, menu, footer, the work index, the skills section, the reading figure and the drawn project figures. The site has no photographs, films or custom pointer.
 - `scripts/`: the build fix described below and the checks.
 
 ## Motion
 
-All scroll-linked motion is CSS (`animation-timeline`), so it runs off the main thread and the page reads the same without it. The load animation, the menu's opening and the rows that flood with colour are CSS as well. Page changes use React's `ViewTransition` with Next's `Link`: a field of colour sweeps up the screen between pages, and the menu lifts away like a curtain. JavaScript is used for six small things: the figure that follows the pointer over the work index, replaying the reading, the menu dialog, choosing the colour of the next field, the copy button and the clock.
+All scroll-linked motion is CSS (`animation-timeline`), so it runs off the main thread and the page reads the same without it. The load animation, the menu's opening, the cards rising in and the drawings assembling are CSS as well; every illustration is a server-rendered SVG. Page changes use React's `ViewTransition` with Next's `Link`: a field of colour sweeps up the screen between pages, and the menu lifts away like a curtain. JavaScript is used for a few small things: replaying the reading, the menu dialog, choosing the colour of the next field, the copy button and the clock. `components/MotionLayer.tsx` adds the physical layer on top: Lenis smooth scroll, springy pointer tilt, light and magnetic buttons on Motion (formerly Framer Motion), and cards that grow into place as they arrive (about 17 KB gzipped together). It is off with reduced motion and on touch screens apart from the arrivals, and without JavaScript the page is unchanged.
 
 `prefers-reduced-motion: reduce` has its own still version. Browsers without scroll timelines or view transitions show the finished state.
 
@@ -76,6 +77,8 @@ $env:NEXT_PUBLIC_BASE_PATH='/portfolio'
 pnpm build
 ```
 
-`lib/path.ts` adds the base path to links and public assets, and the canonical URLs, sitemap and share images use it too.
+`lib/path.ts` adds the base path to links and public assets. Canonical URLs, the sitemap, share images and JSON-LD always point at the Netlify site, so the GitHub Pages copy is a mirror and search engines see one site.
+
+`public/_headers` sets the security headers (CSP, nosniff, frame and referrer policy) on Netlify. GitHub Pages ignores it.
 
 `scripts/fix-export-paths.mjs` runs at the end of the build. On Windows, Next 16.3 writes some route payload files with a path its own client router does not ask for, and this script adds the names it expects. On Linux it does nothing.

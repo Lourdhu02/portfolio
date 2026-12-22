@@ -205,18 +205,19 @@ export const METRICS = {
       source: gh('achilles', 'README.md'),
     },
     tests: {
-      value: 229,
+      value: 231,
       unit: 'tests',
-      label: 'Reference tests passing in CI',
-      context: 'On Linux, Windows and macOS, with the Triton kernels in Triton’s CPU interpreter.',
-      source: gh('achilles', 'README.md'),
+      label: 'Reference tests passing in CI on Linux, Windows and macOS',
+      context:
+        'pytest against the reference solutions, run of 23 Oct 2026. Windows and macOS skip 7 Triton-kernel tests because Triton is not installed there. The README’s per-lab table lists 229.',
+      source: run('achilles', 39962018910, 'labs (windows-latest, Python 3.12)'),
     },
     ciPassed: {
       value: 238,
       unit: 'tests',
-      label: 'Passed in the last CI run on Linux',
+      label: 'Reference tests passing in CI on Linux',
       context:
-        'More than the 229 reference tests because Linux also runs the Triton kernels in the CPU interpreter (run of 23 Oct 2026).',
+        'Same run. Linux also runs the 7 Triton-kernel tests, in Triton’s CPU interpreter.',
       source: run('achilles', 39962018910, 'labs (ubuntu-latest, Python 3.12)'),
     },
     cheatSheetPages: {
@@ -229,12 +230,12 @@ export const METRICS = {
   },
   lannotex: {
     tests: {
-      value: 306,
+      value: 309,
       unit: 'tests',
       label: 'Tests passing in CI',
       context:
-        'Ubuntu with Python 3.12, in a matrix of three operating systems and Python 3.11 to 3.14 (run of 16 Dec 2026).',
-      source: run('Lannotex', 49834199520, 'test (ubuntu-latest / py3.12)'),
+        'In each of the 12 test jobs: Ubuntu, Windows and macOS with Python 3.11 to 3.14 (main, run of 22 Dec 2026).',
+      source: run('Lannotex', 50976806597, 'test (ubuntu-latest / py3.12)'),
     },
     budget: {
       value: 16,
@@ -302,6 +303,17 @@ export const METRICS = {
       label: 'Releases on PyPI',
       context: '0.1.0 to 1.0.0, each with Windows, macOS and Linux builds on GitHub.',
       source: pypi,
+    },
+    downloads: {
+      value: 881,
+      unit: 'downloads',
+      label: 'PyPI downloads since the first release, without mirrors',
+      context: 'Daily counts from pypistats summed from 14 Oct 2026, the day 0.1.0 was published, to 21 Dec 2026.',
+      source: {
+        name: 'pypistats',
+        path: 'packages/lannotex/overall?mirrors=false',
+        url: 'https://pypistats.org/api/packages/lannotex/overall?mirrors=false',
+      },
     },
   },
   svtr: {
@@ -427,7 +439,7 @@ export const METRICS = {
       decimals: 3,
       label: 'Document recall at five, 66 queries',
       context:
-        'Keyword retrieval over the synthetic corpus, 1 Nov 2026. The queries hold exact identifiers, so the report says this is not a general RAG result.',
+        'Keyword retrieval over the synthetic corpus, 1 Nov 2026. The queries hold exact identifiers, and all 66 query labels are still machine-generated drafts, so the report calls this a provisional baseline, not a general RAG result.',
       source: gh('fin-sentinal.ai', 'evals/reports/BASELINE.md'),
     },
     mrr: {
@@ -435,7 +447,7 @@ export const METRICS = {
       unit: 'MRR@5',
       decimals: 3,
       label: 'Mean reciprocal rank at five, 66 queries',
-      context: 'Same run.',
+      context: 'Same run, with machine-drafted query labels.',
       source: gh('fin-sentinal.ai', 'evals/reports/BASELINE.md'),
     },
     retrieval: {
@@ -489,7 +501,7 @@ export const TOOLS: Tool[] = [
     line: 'Tells you whether a detector’s boxes, scores and latency changed when it moved to another inference backend.',
     status: 'Discovery, with a prototype. Tested only on synthetic outputs, not yet on a real model or GPU.',
     tests: 175,
-    source: run('vision-inference-regression', 50575562267, 'tests'),
+    source: run('vision-inference-regression', 50575449928, 'tests'),
   },
   {
     repo: 'llm-quantization-quality',
@@ -536,6 +548,18 @@ export const CONTRIBUTIONS = [
   },
 ] as const
 
+/** Work by someone else merged into a project of mine: Lannotex's first outside contribution. */
+export const RECEIVED = [
+  {
+    project: 'Lannotex',
+    author: 'Anakintano',
+    title: 'Add headless validation with optional strict warnings: lannotex validate --strict',
+    url: 'https://github.com/Lourdhu02/Lannotex/pull/31',
+    merged: '2026-12-22',
+    change: '+162 −11 in six files, with tests; the first pull request to Lannotex from outside.',
+  },
+] as const
+
 export type Course = {
   slug: string
   title: string
@@ -543,6 +567,8 @@ export type Course = {
   facts: { value: string; label: string; source: Source }[]
   /** Said plainly where a course is a plan rather than finished work. */
   caveat?: string
+  /** Unfinished: listed under "In progress" on /work instead of as a full entry. */
+  inProgress?: boolean
   href: string
 }
 
@@ -577,6 +603,7 @@ export const COURSES: Course[] = [
       { value: '0 of 79', label: 'systems built so far. The tests and the plan exist; the code does not yet', source: gh('tony-stark', 'README.md') },
     ],
     caveat: 'A designed curriculum with its test harnesses in place, not finished systems.',
+    inProgress: true,
     href: 'https://github.com/Lourdhu02/tony-stark',
   },
   {
@@ -587,9 +614,266 @@ export const COURSES: Course[] = [
       { value: '17 of 150', label: 'published, as of 16 Mar 2026', source: gh('kaggle-notebooks', 'PROGRESS.md') },
       { value: '0.980', label: 'test accuracy with ReLU against 0.978 with GELU, in the one notebook with recorded outputs', source: gh('kaggle-notebooks', 'deep-learning-gpu/easy/published/activation-functions-comparison-relu-gelu.ipynb') },
     ],
+    inProgress: true,
     href: 'https://github.com/Lourdhu02/kaggle-notebooks',
   },
 ]
+
+/** The company of a role in TRUTH.career, the key a skill uses to name where it was used at work. */
+export type Company = 'Sujanix Private Limited' | 'spacedrift' | 'BrainOvision Solutions'
+
+export type Skill = {
+  name: string
+  /**
+   * Slugs from content/projects.ts whose Stack fact, page text, write-up or
+   * résumé line names this skill. Omitted when no project does.
+   */
+  projects?: string[]
+  /** Roles in TRUTH.career whose résumé lines name this skill. */
+  roles?: Company[]
+  /** A short qualification shown under the uses, e.g. which part a project used. */
+  note?: string
+  /** Where each use is evidenced. For maintainers; not shown on the page. */
+  evidence: string
+}
+
+export type SkillGroup = {
+  label: string
+  skills: Skill[]
+  /** Where the group is listed. Not shown on the page. */
+  evidence: string
+}
+
+/**
+ * What I work with, as the résumé lists it and the projects use it. No levels
+ * and no ratings: a tool is here only because a line of evidence names it, and
+ * a project or role is attached to it only where that project's Stack fact,
+ * page text or write-up, or the résumé line for that role, names it. A skill
+ * with neither is shown as listed on the résumé only.
+ */
+export const SKILLS: SkillGroup[] = [
+  {
+    label: 'Languages',
+    evidence: 'Résumé, Technical Skills: Languages.',
+    skills: [
+      {
+        name: 'Python',
+        projects: ['meter-ocr', 'lannotex', 'svtr', 'achilles', 'finsentinel', 'echome'],
+        evidence:
+          'Stack facts of Meter OCR, Lannotex, Achilles and FinSentinelAI; Stack lines of the svtrv2-ard (SVTR engines) and echome write-ups. Meter OCR: its page names a Flask gateway, the tensorrt-uint8-transpose write-up names build/patch_classifier_onnx.py and METRICS cite eval/scripts/peak_test.py. GitHub languages on 22 Dec 2026: Python is the main language of Lannotex, svtrv2, achilles, fin-sentinal.ai and echome.',
+      },
+      { name: 'SQL', evidence: 'Résumé, Technical Skills only.' },
+      { name: 'C++', evidence: 'Résumé, Technical Skills only.' },
+      { name: 'Bash', evidence: 'Résumé, Technical Skills only.' },
+    ],
+  },
+  {
+    label: 'Computer vision and modelling',
+    evidence: 'Résumé, Technical Skills: Modeling. CTC from the SVTR engines’ Stack fact.',
+    skills: [
+      {
+        name: 'PyTorch',
+        projects: ['svtr', 'achilles'],
+        roles: ['Sujanix Private Limited'],
+        evidence:
+          'SVTR engines and Achilles Stack facts; Sujanix résumé line “check PyTorch→ONNX parity”.',
+      },
+      { name: 'Hugging Face', evidence: 'Résumé, Technical Skills only.' },
+      {
+        name: 'YOLO (OBB)',
+        projects: ['meter-ocr'],
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Meter OCR Stack fact “YOLO26-OBB”; Sujanix résumé line “YOLO26n-OBB dial detection”.',
+      },
+      {
+        name: 'SVTRv2 with CTC',
+        projects: ['meter-ocr', 'svtr'],
+        roles: ['Sujanix Private Limited'],
+        evidence:
+          'Meter OCR Stack fact “SVTRv2”; SVTR engines Stack fact “CTC” and text “SVTRv2 for seven-segment displays”; Sujanix résumé line “SVTRv2 + CTC recognition”.',
+      },
+      {
+        name: 'MobileViTv2',
+        projects: ['meter-ocr'],
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Meter OCR Stack fact; Sujanix résumé line “MobileViTv2 classifiers”.',
+      },
+      { name: 'OpenCV', evidence: 'Résumé, Technical Skills only.' },
+      { name: 'scikit-learn', evidence: 'Résumé, Technical Skills only.' },
+      { name: 'XGBoost', evidence: 'Résumé, Technical Skills only.' },
+      {
+        name: 'NumPy',
+        projects: ['lannotex', 'achilles'],
+        evidence: 'Lannotex and Achilles Stack facts.',
+      },
+      { name: 'Pandas', evidence: 'Résumé, Technical Skills only.' },
+    ],
+  },
+  {
+    label: 'Inference and serving',
+    evidence:
+      'Résumé, Technical Skills: Inference & Optimization. CUDA from the SVTR engines’ Stack fact; Triton kernels from Achilles (résumé and Stack fact).',
+    skills: [
+      {
+        name: 'TensorRT FP16',
+        projects: ['meter-ocr'],
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Meter OCR Stack fact; Sujanix résumé line “9 TensorRT FP16 engines”.',
+      },
+      {
+        name: 'Triton Inference Server',
+        projects: ['meter-ocr'],
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Meter OCR Stack fact “Triton”; Sujanix résumé line “GPU serving path on Triton”.',
+      },
+      {
+        name: 'ONNX Runtime',
+        projects: ['meter-ocr', 'svtr'],
+        roles: ['Sujanix Private Limited'],
+        evidence:
+          'Meter OCR page text (the classifier moved from ONNX Runtime to TensorRT); SVTR engines Stack fact; Sujanix résumé line “Moved the meter classifier from ONNX Runtime to TensorRT”.',
+      },
+      {
+        name: 'torch.compile',
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Sujanix résumé line “fused SDPA and static torch.compile”.',
+      },
+      {
+        name: 'CUDA',
+        projects: ['svtr'],
+        evidence: 'SVTR engines Stack fact.',
+      },
+      {
+        name: 'Triton kernels',
+        projects: ['achilles'],
+        evidence: 'Achilles Stack fact “Triton” and text “FlashAttention in Triton”.',
+      },
+      {
+        name: 'Load testing and p50/p95/p99 benchmarks',
+        projects: ['meter-ocr'],
+        roles: ['Sujanix Private Limited'],
+        evidence:
+          'Meter OCR page (sustained throughput “under a paced load test”, p50 figures); Sujanix résumé line “load-tested with 67,719 requests … at p95”.',
+      },
+    ],
+  },
+  {
+    label: 'LLMs, retrieval and agents',
+    evidence:
+      'Résumé, Technical Skills: GenAI & Backend. BM25 from FinSentinelAI; LoRA, DPO, GRPO from the Achilles labs; Whisper and XTTSv2 from ECHOME (résumé and Stack fact).',
+    skills: [
+      { name: 'LangGraph', projects: ['echome'], evidence: 'ECHOME Stack fact and résumé line.' },
+      {
+        name: 'Ollama',
+        projects: ['echome', 'finsentinel'],
+        evidence: 'ECHOME and FinSentinelAI Stack facts.',
+      },
+      {
+        name: 'RAG with hybrid BM25 and dense retrieval',
+        projects: ['finsentinel'],
+        evidence: 'FinSentinelAI résumé line “hybrid BM25 + dense retrieval”; page text on local RAG.',
+      },
+      { name: 'Qdrant', projects: ['echome'], evidence: 'ECHOME Stack fact.' },
+      { name: 'ChromaDB', projects: ['finsentinel'], evidence: 'FinSentinelAI Stack fact.' },
+      {
+        name: 'Cross-encoder reranking',
+        projects: ['finsentinel'],
+        evidence: 'FinSentinelAI page text “A cross-encoder rescores the candidates”.',
+      },
+      {
+        name: 'sentence-transformers',
+        projects: ['finsentinel'],
+        evidence: 'FinSentinelAI Stack fact “SentenceTransformers”.',
+      },
+      {
+        name: 'LoRA, DPO and GRPO',
+        projects: ['achilles'],
+        evidence: 'Achilles page text (“DPO, GRPO”) and Runs-on fact (“LoRA and DPO”); résumé line.',
+      },
+      {
+        name: 'Whisper and XTTSv2',
+        projects: ['echome'],
+        evidence: 'ECHOME Stack fact.',
+      },
+    ],
+  },
+  {
+    label: 'MLOps and cloud',
+    evidence: 'Résumé, Technical Skills: MLOps & Cloud.',
+    skills: [
+      {
+        name: 'DVC',
+        roles: ['Sujanix Private Limited'],
+        evidence: 'Sujanix résumé line “releases now pin git SHA and DVC revision”.',
+      },
+      {
+        name: 'GitHub Actions',
+        projects: ['lannotex', 'achilles'],
+        evidence:
+          'The CI runs METRICS.lannotex.tests and METRICS.achilles.ciPassed cite are GitHub Actions runs.',
+      },
+      {
+        name: 'pytest',
+        projects: ['svtr', 'achilles'],
+        evidence: 'Stack line of the svtrv2-ard write-up (SVTR engines); Achilles résumé line “PyTorch, Triton, NumPy, pytest”.',
+      },
+      { name: 'Docker', projects: ['echome'], evidence: 'Stack line of the echome write-up.' },
+      { name: 'Kubernetes', evidence: 'Résumé, Technical Skills only.' },
+      { name: 'Helm', evidence: 'Résumé, Technical Skills only.' },
+      {
+        name: 'AWS: EC2, Lambda, S3, DynamoDB, CloudWatch',
+        projects: ['meter-ocr'],
+        note: 'Meter OCR’s stack names AWS as a whole; the services are as the résumé lists them.',
+        evidence:
+          'Meter OCR Stack fact “AWS”; meter OCR page and METRICS sources name S3, CloudWatch, the router Lambda (westbengal/ec2/router-lambda) and an EC2 g6.2xlarge. DynamoDB appears only in the résumé’s Technical Skills.',
+      },
+    ],
+  },
+  {
+    label: 'Applications',
+    evidence:
+      'Résumé, Technical Skills: GenAI & Backend (FastAPI, React). SQLite FTS5 from FinSentinelAI’s Stack fact; PySide6 and SQLite from Lannotex’s Stack fact.',
+    skills: [
+      {
+        name: 'FastAPI',
+        projects: ['echome', 'finsentinel'],
+        evidence: 'ECHOME and FinSentinelAI Stack facts.',
+      },
+      { name: 'React', projects: ['finsentinel'], evidence: 'FinSentinelAI Stack fact “React 19”.' },
+      {
+        name: 'SQLite',
+        projects: ['lannotex', 'finsentinel'],
+        note: 'With FTS5 full-text search in FinSentinelAI.',
+        evidence: 'Lannotex Stack fact “SQLite”; FinSentinelAI Stack fact “SQLite FTS5”.',
+      },
+      { name: 'PySide6', projects: ['lannotex'], evidence: 'Lannotex Stack fact.' },
+    ],
+  },
+]
+
+const PREPRINT_URL = 'https://philarchive.org/rec/BANNFS'
+
+/** spacedrift, as the résumé records it. */
+const STUDIO = {
+  name: 'spacedrift',
+  team: 5,
+  clients: 36,
+  repeatClients: 6,
+  revenueLakh: 12,
+  source: resume,
+}
+
+export const PREPRINT_PAGES: Metric = {
+  value: 23,
+  unit: 'pp',
+  label: 'Preprint length',
+  context: 'No Final Save, published on PhilArchive.',
+  source: {
+    name: 'PhilArchive',
+    path: 'BANNFS',
+    url: PREPRINT_URL,
+  },
+}
 
 export const TRUTH = {
   identity: {
@@ -616,7 +900,7 @@ export const TRUTH = {
       x: 'https://x.com/_lourdhu',
       instagram: 'https://www.instagram.com/lourdu_02/',
       studio: 'https://spacedrift.in',
-      preprint: 'https://philarchive.org/rec/BANNFS',
+      preprint: PREPRINT_URL,
       achilles: 'https://github.com/Lourdhu02/achilles',
       echome: 'https://github.com/Lourdhu02/echome',
       lannotex: 'https://github.com/Lourdhu02/Lannotex',
@@ -630,14 +914,7 @@ export const TRUTH = {
       resume: '/LourdhuRaju_Resume.pdf',
     },
   },
-  studio: {
-    name: 'spacedrift',
-    team: 5,
-    clients: 36,
-    repeatClients: 6,
-    revenueLakh: 12,
-    source: resume,
-  },
+  studio: STUDIO,
   career: [
     {
       role: 'Machine Learning Engineer',
@@ -645,7 +922,7 @@ export const TRUTH = {
       location: 'Bengaluru, India',
       period: 'Jan 2026 – Present',
       description:
-        'Own the meter-reading OCR platform for two state electricity utilities: 11 TensorRT FP16 engines behind Triton, a hash-bucketed router with serverless fallback, and the benchmarks that gate every release.',
+        `Own the meter-reading OCR platform for two state electricity utilities: ${METRICS.meterOcr.engines.value} TensorRT FP16 engines behind Triton, a hash-bucketed router with serverless fallback, and the benchmarks that gate every release.`,
     },
     {
       role: 'Founder',
@@ -653,7 +930,7 @@ export const TRUTH = {
       location: 'Bengaluru, India',
       period: 'Aug 2024 – Present',
       description:
-        'Run a 5-person ML and AI studio: 36 clients (6 repeat) and INR 12 lakh revenue from fixed-scope work in reproducible research ops and document AI.',
+        `Run a ${STUDIO.team}-person ML and AI studio: ${STUDIO.clients} clients (${STUDIO.repeatClients} repeat) and INR ${STUDIO.revenueLakh} lakh revenue from fixed-scope work in reproducible research ops and document AI.`,
     },
     {
       role: 'Data Science Intern',
@@ -669,17 +946,15 @@ export const TRUTH = {
       title: 'No Final Save: Identity, Consciousness, and the Machine That Never Shuts Down',
       venue: 'Preprint, PhilArchive',
       year: '2026',
-      url: 'https://philarchive.org/rec/BANNFS',
-      description:
-        'A 23-page framework for persistent AI agents: a causal-continuity criterion for identity, a proof that terminal and instrumental self-preservation cannot be told apart from behaviour alone, and a developmental safety model.',
+      url: PREPRINT_URL,
+      description: `A ${PREPRINT_PAGES.value}-page framework for persistent AI agents: a causal-continuity criterion for identity, a proof that terminal and instrumental self-preservation cannot be told apart from behaviour alone, and a developmental safety model.`,
     },
     {
       title: 'Achilles: Core AI from First Principles',
       venue: 'Open-source curriculum',
       year: '2025–2026',
       url: 'https://github.com/Lourdhu02/achilles',
-      description:
-        '18 test-driven labs from autograd to FlashAttention in Triton, DPO, GRPO, quantization and mixture of experts, with 229 reference tests in CI on three operating systems.',
+      description: `${METRICS.achilles.labs.value} test-driven labs from autograd to FlashAttention in Triton, DPO, GRPO, quantization and mixture of experts, with ${METRICS.achilles.tests.value} reference tests passing in CI on three operating systems.`,
     },
   ],
   certifications: [
@@ -733,8 +1008,8 @@ export function factor(m: Metric): number {
 /** Headroom of the L4 over production's busiest five minutes. */
 export const headroom = METRICS.meterOcr.sustainedL4.value / METRICS.meterOcr.productionPeak.value
 
-/** Last verified public API snapshot, 21 December 2026. */
-export const SOCIAL_FALLBACK = { repos: 29, followers: 16, models: 0, downloads: 228 }
+/** Last verified public API snapshot, 22 December 2026. */
+export const SOCIAL_FALLBACK = { repos: 27, followers: 16, models: 0, downloads: 231 }
 export const SOCIAL_SOURCES = {
   github: {
     name: 'GitHub API',
@@ -752,14 +1027,3 @@ export const SOCIAL_SOURCES = {
     url: 'https://pypistats.org/packages/lannotex',
   },
 } satisfies Record<string, Source>
-export const PREPRINT_PAGES: Metric = {
-  value: 23,
-  unit: 'pp',
-  label: 'Preprint length',
-  context: 'No Final Save, published on PhilArchive.',
-  source: {
-    name: 'PhilArchive',
-    path: 'BANNFS',
-    url: TRUTH.identity.links.preprint,
-  },
-}

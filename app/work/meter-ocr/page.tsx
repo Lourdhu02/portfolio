@@ -4,12 +4,17 @@ import { METRICS, fmt, show, factor, headroom, type Metric } from '@/content/tru
 import { project as find } from '@/content/projects'
 import { Reading } from '@/components/Reading'
 import { Block } from '@/components/Page'
-import { Facts, ProjectHead } from '@/components/ProjectHead'
+import { Facts, NextProject, ProjectHead } from '@/components/ProjectHead'
 import { Numbers } from '@/components/Numbers'
 import { Source } from '@/components/Source'
 import { pageMeta } from '@/lib/meta'
+import { Main } from '@/components/Main'
 
-const project = find('meter-ocr')!
+const project = (() => {
+  const found = find('meter-ocr')
+  if (!found) throw new Error('content/projects.ts has no project with the slug "meter-ocr".')
+  return found
+})()
 
 export const metadata: Metadata = pageMeta({
   title: project.title,
@@ -35,7 +40,7 @@ function Sources({ metrics }: { metrics: Metric[] }) {
 export default function MeterOcr() {
   const m = METRICS.meterOcr
   return (
-    <main id="content" tabIndex={-1}>
+    <Main>
       <ProjectHead project={project} />
 
       <Block title="Problem">
@@ -196,6 +201,7 @@ export default function MeterOcr() {
           analog readers, so the next gain is model and data work, not infrastructure.
         </p>
       </Block>
-    </main>
+      <NextProject project={project} />
+    </Main>
   )
 }

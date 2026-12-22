@@ -1,32 +1,46 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { cache } from 'react'
 import { SOCIAL_FALLBACK } from '@/content/truth'
-async function getJson(url: string) {
-  const response = await fetch(url, {
-    signal: AbortSignal.timeout(5000),
-    headers: { 'User-Agent': 'lourdhu-portfolio', Accept: 'application/json' },
-    cache: 'force-cache',
-  })
-  if (!response.ok) throw new Error(`Stats request: ${response.status}`)
-  return response.json()
+
+type Fetched = {
+  fetchedAt?: string
+  repos?: number | null
+  followers?: number | null
+  models?: number | null
+  downloads?: number | null
 }
-/** Build-only; failed requests use the last verified snapshot. */
+
+const isCount = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n)
+
+/**
+ * Build-only. scripts/fetch-stats.mjs fetches the counts just before `next build`
+ * (and `next dev`) and writes them to .stats/social.json with the fetch date.
+ * A count that could not be fetched, or a missing file, uses the last verified
+ * snapshot in content/truth.ts, and its *Fallback flag says so.
+ */
 export const getStats = cache(async () => {
-  const [github, huggingface, pypistats] = await Promise.allSettled([
-    getJson('https://api.github.com/users/Lourdhu02'),
-    getJson('https://huggingface.co/api/models?author=lourdhu02'),
-    getJson('https://pypistats.org/api/packages/lannotex/recent'),
-  ])
-  const g = github.status === 'fulfilled' ? github.value : null
-  const h = huggingface.status === 'fulfilled' ? huggingface.value : null
-  const p = pypistats.status === 'fulfilled' ? pypistats.value : null
-  const downloads = p?.data?.last_month
+  let fetched: Fetched = {}
+  try {
+    fetched = JSON.parse(await readFile(join(process.cwd(), '.stats', 'social.json'), 'utf8'))
+  } catch {
+    // No file (the prebuild step did not run): every count is the snapshot.
+  }
+  const count = (n: unknown) => (isCount(n) ? n : null)
+  const repos = count(fetched.repos)
+  const followers = count(fetched.followers)
+  const models = count(fetched.models)
+  const downloads = count(fetched.downloads)
+  const github = repos !== null && followers !== null
   return {
-    repos: typeof g?.public_repos === 'number' ? g.public_repos : SOCIAL_FALLBACK.repos,
-    followers: typeof g?.followers === 'number' ? g.followers : SOCIAL_FALLBACK.followers,
-    models: Array.isArray(h) ? h.length : SOCIAL_FALLBACK.models,
-    downloads: typeof downloads === 'number' ? downloads : SOCIAL_FALLBACK.downloads,
-    githubFallback: !g,
-    huggingfaceFallback: !Array.isArray(h),
-    pypiFallback: typeof downloads !== 'number',
+    repos: github ? repos : SOCIAL_FALLBACK.repos,
+    followers: github ? followers : SOCIAL_FALLBACK.followers,
+    models: models ?? SOCIAL_FALLBACK.models,
+    downloads: downloads ?? SOCIAL_FALLBACK.downloads,
+    /** Day the live counts were fetched (YYYY-MM-DD), or null when every count is the snapshot. */
+    fetchedOn: typeof fetched.fetchedAt === 'string' ? fetched.fetchedAt.slice(0, 10) : null,
+    githubFallback: !github,
+    huggingfaceFallback: models === null,
+    pypiFallback: downloads === null,
   }
 })

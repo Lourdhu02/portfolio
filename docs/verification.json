@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "pages": [
     {
       "page": "home",
@@ -7,9 +7,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5272,
+      "height": 7057,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
+      "clipped": [],
       "axe": []
     },
     {
@@ -18,9 +19,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 12929,
+      "height": 11407,
       "h1": 1,
       "title": "Work · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -29,9 +31,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 8034,
+      "height": 9408,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -40,9 +43,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5668,
+      "height": 5717,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -51,9 +55,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6863,
+      "height": 7061,
       "h1": 1,
       "title": "Lannotex · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -62,9 +67,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6846,
+      "height": 7734,
       "h1": 1,
       "title": "SVTR engines · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -73,9 +79,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4719,
+      "height": 5597,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -84,9 +91,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5197,
+      "height": 6308,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -95,9 +103,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3757,
+      "height": 4562,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -106,9 +115,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3345,
+      "height": 3518,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -117,9 +127,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3740,
+      "height": 4174,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -128,9 +139,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5235,
+      "height": 5691,
       "h1": 1,
       "title": "About · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -139,9 +151,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3018,
+      "height": 3199,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -150,9 +163,22 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2342,
+      "height": 2376,
       "h1": 1,
       "title": "Now · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "skills",
+      "width": 360,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 6434,
+      "h1": 1,
+      "title": "Skills · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -161,9 +187,10 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1289,
+      "height": 1243,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -172,9 +199,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4543,
+      "height": 5444,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
+      "clipped": [],
       "axe": []
     },
     {
@@ -183,9 +211,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 10434,
+      "height": 8940,
       "h1": 1,
       "title": "Work · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -194,9 +223,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6920,
+      "height": 8687,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -205,9 +235,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 5147,
+      "height": 5488,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -216,9 +247,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6341,
+      "height": 6607,
       "h1": 1,
       "title": "Lannotex · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -227,240 +259,274 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6179,
+      "height": 7300,
       "h1": 1,
       "title": "SVTR engines · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
       "page": "work-echome",
       "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 5177,
+      "h1": 1,
+      "title": "ECHOME · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-finsentinel",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 6011,
+      "h1": 1,
+      "title": "FinSentinelAI · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-no-final-save",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4404,
+      "h1": 1,
+      "title": "No Final Save · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "writing",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 2538,
+      "h1": 1,
+      "title": "Writing · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "writing-ctc-blank-frame-bug",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 3498,
+      "h1": 1,
+      "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "about",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4853,
+      "h1": 1,
+      "title": "About · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "elsewhere",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 2558,
+      "h1": 1,
+      "title": "Elsewhere · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "now",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 1971,
+      "h1": 1,
+      "title": "Now · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "skills",
+      "width": 768,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 5460,
+      "h1": 1,
+      "title": "Skills · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "404",
+      "width": 768,
+      "status": 404,
+      "console": [],
+      "overflow": 0,
+      "height": 1155,
+      "h1": 1,
+      "title": "Page not found · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4910,
+      "h1": 1,
+      "title": "Lourdu Raju, machine learning engineer",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 7102,
+      "h1": 1,
+      "title": "Work · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-meter-ocr",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 7053,
+      "h1": 1,
+      "title": "Meter OCR · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-achilles",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4358,
+      "h1": 1,
+      "title": "Achilles · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-lannotex",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 5161,
+      "h1": 1,
+      "title": "Lannotex · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-svtr",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 5670,
+      "h1": 1,
+      "title": "SVTR engines · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-echome",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4225,
+      "h1": 1,
+      "title": "ECHOME · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-finsentinel",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4674,
+      "h1": 1,
+      "title": "FinSentinelAI · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "work-no-final-save",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 3754,
+      "h1": 1,
+      "title": "No Final Save · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "writing",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 2197,
+      "h1": 1,
+      "title": "Writing · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "writing-ctc-blank-frame-bug",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 3193,
+      "h1": 1,
+      "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "about",
+      "width": 1280,
       "status": 200,
       "console": [],
       "overflow": 0,
       "height": 4075,
       "h1": 1,
-      "title": "ECHOME · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-finsentinel",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 4596,
-      "h1": 1,
-      "title": "FinSentinelAI · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-no-final-save",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3283,
-      "h1": 1,
-      "title": "No Final Save · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "writing",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 2756,
-      "h1": 1,
-      "title": "Writing · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "writing-ctc-blank-frame-bug",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3267,
-      "h1": 1,
-      "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "about",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 4637,
-      "h1": 1,
       "title": "About · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "elsewhere",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 2512,
-      "h1": 1,
-      "title": "Elsewhere · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "now",
-      "width": 768,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 2008,
-      "h1": 1,
-      "title": "Now · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "404",
-      "width": 768,
-      "status": 404,
-      "console": [],
-      "overflow": 0,
-      "height": 1398,
-      "h1": 1,
-      "title": "Page not found · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "home",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 4009,
-      "h1": 1,
-      "title": "Lourdu Raju, machine learning engineer",
-      "axe": []
-    },
-    {
-      "page": "work",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 8809,
-      "h1": 1,
-      "title": "Work · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-meter-ocr",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 6488,
-      "h1": 1,
-      "title": "Meter OCR · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-achilles",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 5443,
-      "h1": 1,
-      "title": "Achilles · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-lannotex",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 6726,
-      "h1": 1,
-      "title": "Lannotex · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-svtr",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 5797,
-      "h1": 1,
-      "title": "SVTR engines · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-echome",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3894,
-      "h1": 1,
-      "title": "ECHOME · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-finsentinel",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 4288,
-      "h1": 1,
-      "title": "FinSentinelAI · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "work-no-final-save",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3283,
-      "h1": 1,
-      "title": "No Final Save · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "writing",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 2721,
-      "h1": 1,
-      "title": "Writing · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "writing-ctc-blank-frame-bug",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3079,
-      "h1": 1,
-      "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
-      "axe": []
-    },
-    {
-      "page": "about",
-      "width": 1280,
-      "status": 200,
-      "console": [],
-      "overflow": 0,
-      "height": 3987,
-      "h1": 1,
-      "title": "About · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -469,9 +535,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2659,
+      "height": 1881,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -480,9 +547,22 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 1962,
+      "height": 1625,
       "h1": 1,
       "title": "Now · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "skills",
+      "width": 1280,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4532,
+      "h1": 1,
+      "title": "Skills · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -491,9 +571,10 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1556,
+      "height": 1166,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -502,9 +583,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4401,
+      "height": 5682,
       "h1": 1,
       "title": "Lourdu Raju, machine learning engineer",
+      "clipped": [],
       "axe": []
     },
     {
@@ -513,9 +595,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 9387,
+      "height": 7249,
       "h1": 1,
       "title": "Work · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -524,9 +607,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6727,
+      "height": 7153,
       "h1": 1,
       "title": "Meter OCR · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -535,9 +619,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6322,
+      "height": 4678,
       "h1": 1,
       "title": "Achilles · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -546,9 +631,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 7928,
+      "height": 5509,
       "h1": 1,
       "title": "Lannotex · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -557,9 +643,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 6350,
+      "height": 5846,
       "h1": 1,
       "title": "SVTR engines · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -568,9 +655,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4133,
+      "height": 4811,
       "h1": 1,
       "title": "ECHOME · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -579,9 +667,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4527,
+      "height": 5053,
       "h1": 1,
       "title": "FinSentinelAI · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -590,9 +679,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3522,
+      "height": 4254,
       "h1": 1,
       "title": "No Final Save · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -601,9 +691,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2872,
+      "height": 2130,
       "h1": 1,
       "title": "Writing · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -612,9 +703,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 3215,
+      "height": 3201,
       "h1": 1,
       "title": "Post-Mortem: The CTC Decoder Bug · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -623,9 +715,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 4126,
+      "height": 3888,
       "h1": 1,
       "title": "About · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -634,9 +727,10 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2856,
+      "height": 1806,
       "h1": 1,
       "title": "Elsewhere · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -645,9 +739,22 @@
       "status": 200,
       "console": [],
       "overflow": 0,
-      "height": 2129,
+      "height": 1662,
       "h1": 1,
       "title": "Now · Lourdu Raju",
+      "clipped": [],
+      "axe": []
+    },
+    {
+      "page": "skills",
+      "width": 1920,
+      "status": 200,
+      "console": [],
+      "overflow": 0,
+      "height": 4239,
+      "h1": 1,
+      "title": "Skills · Lourdu Raju",
+      "clipped": [],
       "axe": []
     },
     {
@@ -656,28 +763,31 @@
       "status": 404,
       "console": [],
       "overflow": 0,
-      "height": 1764,
+      "height": 1179,
       "h1": 1,
       "title": "Page not found · Lourdu Raju",
+      "clipped": [],
       "axe": []
     }
   ],
   "checks": {
     "keyboard": {
-      "stops": 41,
+      "stops": 46,
       "first": "Skip to content",
       "order": [
         "Skip to content",
+        "Lourdu Raju, home",
         "Menu",
+        "Read again",
         "Source",
+        "Email",
+        "Résumé (PDF)",
+        "GitHub",
         "",
         "Read",
-        "4777.1",
-        "1009",
-        "33.30",
-        "88888",
-        "Use the buggy decoder",
-        "Read again",
+        "",
+        "Lannotex",
+        "What else has my attention",
         "Meter OCR",
         "Source",
         "Lannotex",
@@ -685,20 +795,23 @@
         "SVTR engines",
         "Source: svtrv2-analog, README.md",
         "Achilles",
-        "Source: achilles, README.md",
+        "Source: achilles CI, labs (windows-lates",
         "All 7 projects",
         "Open source",
         "Courses",
+        "All 41 skills, and where each was used",
         "b.lourdhuraju1234@gmail.com",
         "Copy email address",
         "Résumé (PDF)",
         "Work",
+        "Skills",
         "Writing",
         "About",
         "Elsewhere",
         "Open source",
         "Courses",
         "Now",
+        "Résumé (PDF)",
         "GitHub",
         "PyPI",
         "Hugging Face",
@@ -712,8 +825,8 @@
       "withoutVisibleFocus": 0
     },
     "menu": {
-      "usableInMs": 51,
-      "setInMs": 986,
+      "usableInMs": 95,
+      "setInMs": 1016,
       "modal": true,
       "label": "Menu",
       "focusStaysInside": true,
@@ -731,47 +844,88 @@
       "samePage": true,
       "transitions": 5,
       "path": "/about/",
+      "parts": [
+        [
+          "/work/",
+          [
+            "::after",
+            "::before",
+            "::view-transition-group(site-footer)",
+            "::view-transition-group(sweep)",
+            "::view-transition-old(_t_0_)",
+            "::view-transition-new(_t_1_)",
+            "::view-transition-group(root)",
+            "::view-transition"
+          ]
+        ],
+        [
+          "/work/achilles/",
+          [
+            "::after",
+            "::before",
+            "::view-transition-group(title-achilles)",
+            "::view-transition-group(site-footer)",
+            "::view-transition-group(sweep)",
+            "::view-transition-old(_t_1_)",
+            "::view-transition-new(title-achilles)",
+            "::view-transition-old(title-achilles)",
+            "::view-transition-old(title-finsentinel)",
+            "::view-transition-new(_t_2_)",
+            "::view-transition-group(root)",
+            "::view-transition"
+          ]
+        ],
+        [
+          "/writing/",
+          [
+            "::after",
+            "::view-transition-group(sweep)",
+            "::view-transition-group(site-footer)",
+            "::view-transition-old(_t_2_)",
+            "::view-transition-new(_t_3_)",
+            "::view-transition-group(root)",
+            "::view-transition"
+          ]
+        ],
+        [
+          "/about/",
+          [
+            "::after",
+            "::before",
+            "::view-transition-group(sweep)",
+            "::view-transition-group(site-footer)",
+            "::view-transition-old(_t_3_)",
+            "::view-transition-new(_t_4_)",
+            "::view-transition-group(root)",
+            "::view-transition"
+          ]
+        ],
+        [
+          "/elsewhere/",
+          [
+            "::after",
+            "::view-transition-group(site-footer)",
+            "::view-transition-old(menu)",
+            "::view-transition-new(_t_5_)",
+            "::view-transition-group(root)",
+            "::view-transition"
+          ]
+        ]
+      ],
+      "titleMorph": true,
       "console": []
     },
-    "docking": {
-      "top": {
-        "name": {
-          "left": 31,
-          "top": 72,
-          "width": 1201,
-          "height": 229,
-          "opacity": "1"
-        },
-        "wordmark": {
-          "left": 47,
-          "top": 23,
-          "width": 100,
-          "height": 19,
-          "visibility": "hidden"
-        }
-      },
-      "docked": {
-        "name": {
-          "left": 47,
-          "top": -118,
-          "width": 99,
-          "height": 19,
-          "opacity": "0"
-        },
-        "wordmark": {
-          "left": 47,
-          "top": 23,
-          "width": 100,
-          "height": 19,
-          "visibility": "visible"
-        }
-      }
+    "name": {
+      "nameFontSize": 54.4,
+      "wordmark": "visible",
+      "opacity": "1"
     },
     "reducedMotion360": {
       "runningAnimationsAtLoad": [],
       "reading": {
         "opacity": "1",
-        "transform": "none"
+        "transform": "none",
+        "strikeOffset": "0px"
       },
       "console": []
     },
@@ -779,7 +933,8 @@
       "runningAnimationsAtLoad": [],
       "reading": {
         "opacity": "1",
-        "transform": "none"
+        "transform": "none",
+        "strikeOffset": "0px"
       },
       "console": []
     },
@@ -790,11 +945,11 @@
       "missing": []
     },
     "throttledScroll": {
-      "frames": 931,
-      "medianMs": 4.2,
-      "p95Ms": 4.3,
-      "worstMs": 20.8,
-      "framesOver34Ms": 0
+      "frames": 393,
+      "medianMs": 8.3,
+      "p95Ms": 29.2,
+      "worstMs": 47.3,
+      "framesOver34Ms": 8
     }
   },
   "failures": []

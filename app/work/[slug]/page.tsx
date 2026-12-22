@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { PROJECTS, project as find, type Table } from '@/content/projects'
 import { ProjectFigure } from '@/components/figures'
-import { MediaFigure } from '@/components/Media'
 import { Numbers } from '@/components/Numbers'
 import { Block } from '@/components/Page'
-import { Facts, ProjectHead } from '@/components/ProjectHead'
+import { Facts, NextProject, ProjectHead } from '@/components/ProjectHead'
 import { SourceLink } from '@/components/Source'
 import { pageMeta } from '@/lib/meta'
+import { Main } from '@/components/Main'
 
 type Props = { params: Promise<{ slug: string }> }
 /** Meter OCR has its own page with the full case study. */
@@ -32,6 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** A table of measurements with its one context line and source. */
 function Results({ table }: { table: Table }) {
+  // Each bar is its value over the largest, so lengths are strictly proportional. All zero draws no bars.
+  const largest = table.bars ? Math.max(0, ...table.bars.values) : 0
+  const share = (r: number) => (table.bars && largest > 0 ? table.bars.values[r] / largest : 0)
   return (
     <>
       <div className="table-scroll" tabIndex={0} role="region" aria-label={table.caption}>
@@ -56,12 +59,8 @@ function Results({ table }: { table: Table }) {
                     </th>
                   ) : table.bars?.column === i ? (
                     <td key={i} className="bar-cell">
-                      <span
-                        className="bar"
-                        aria-hidden="true"
-                        style={{ '--v': table.bars.values[r] / Math.max(...table.bars.values) } as CSSProperties}
-                      />
-                      {cell}
+                      <span className="bar-value">{cell}</span>
+                      <span className="bar" aria-hidden="true" style={{ '--v': share(r) } as CSSProperties} />
                     </td>
                   ) : (
                     <td key={i}>{cell}</td>
@@ -85,9 +84,8 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const project = find(slug)
   if (!project || slug === 'meter-ocr') notFound()
-  const [, ...gallery] = project.media ?? []
   return (
-    <main id="content" tabIndex={-1} data-kind={project.figure ?? 'media'}>
+    <Main>
       <ProjectHead project={project} />
       <Block title="Problem">
         <div className="stack measure">
@@ -104,20 +102,10 @@ export default async function ProjectPage({ params }: Props) {
         </div>
         {project.figure ? (
           <div className="block-figure">
-            <ProjectFigure project={{ ...project, media: undefined }} />
+            <ProjectFigure project={project} />
           </div>
         ) : null}
       </Block>
-      {gallery.length ? (
-        <section className="grid block gallery-block" aria-label="Pictures">
-          <h2 className="meta">Pictures</h2>
-          <div className="full gallery" data-count={gallery.length}>
-            {gallery.map((item) => (
-              <MediaFigure key={item.key} item={item} sizes="(min-width: 1280px) 40vw, 100vw" />
-            ))}
-          </div>
-        </section>
-      ) : null}
       {project.table ? (
         <Block title="Measured">
           <Results table={project.table} />
@@ -153,6 +141,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className="measure-p">{project.next}</p>
         </Block>
       ) : null}
-    </main>
+      <NextProject project={project} />
+    </Main>
   )
 }

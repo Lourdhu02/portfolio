@@ -1,33 +1,37 @@
 import Link from 'next/link'
-import { CONTRIBUTIONS, METRICS, SOCIAL_SOURCES, TOOLS, TRUTH, fmt } from '@/content/truth'
+import { CONTRIBUTIONS, METRICS, RECEIVED, SOCIAL_SOURCES, TRUTH, fmt } from '@/content/truth'
 import { getStats } from '@/lib/stats'
-import { Roll } from './Roll'
+import { Icon } from './Icon'
+import { Roll, fitStyle } from './Roll'
 import { Source, SourceLink } from './Source'
 import { displayDate } from '@/lib/site'
 
 /**
- * Open source as it stands: one package people install, five tools built as a
- * family with no results yet, and one change merged into somebody else's project.
+ * Open source as it stands: one package people install and now contribute to,
+ * and one change merged into somebody else's project. The five tools with no
+ * result yet are listed under In progress.
  */
 export async function OpenSource() {
   const stats = await getStats()
-  const tests = TOOLS.reduce((sum, tool) => sum + tool.tests, 0)
   const { links } = TRUTH.identity
+  const lannotex = METRICS.lannotex
   return (
     <section className="open-source" id="open-source" aria-labelledby="open-source-title">
-      <div className="grid block os-head tone-ink">
+      <div className="grid block os-head">
         <h2 className="meta" id="open-source-title">
           Open source
         </h2>
         <div className="body">
           <p className="lead os-lead">
-            One package people install, five tools built as a family in December, and a change merged
-            into Roboflow supervision.
+            One package people install, and a change merged into Roboflow supervision.
           </p>
-          <dl className="os-stats">
-            <div>
-              <dt className="caption">Lannotex downloads, last month</dt>
-              <dd className="display">
+          <dl className="stat-cards">
+            <div className="card stat-card tone-ink">
+              <dt className="card-label">
+                <Icon name="download" />
+                Lannotex downloads, last month
+              </dt>
+              <dd className="stat-value display" style={fitStyle(fmt(stats.downloads))}>
                 <Roll value={fmt(stats.downloads)} />
               </dd>
               <dd className="caption source">
@@ -35,16 +39,25 @@ export async function OpenSource() {
                 <SourceLink source={SOCIAL_SOURCES.pypistats} />
               </dd>
             </div>
-            <div>
-              <dt className="caption">Tests passing across the five tools</dt>
-              <dd className="display">
-                <Roll value={fmt(tests)} />
+            <div className="card stat-card">
+              <dt className="card-label">
+                <Icon name="package" />
+                Lannotex downloads since the first release
+              </dt>
+              <dd className="stat-value display" style={fitStyle(fmt(lannotex.downloads.value))}>
+                <Roll value={fmt(lannotex.downloads.value)} />
               </dd>
-              <dd className="caption">On Ubuntu, Windows and macOS with Python 3.11 to 3.13.</dd>
+              <dd className="caption source">
+                <span>Without mirrors, to 21 Dec 2026.</span>{' '}
+                <SourceLink source={lannotex.downloads.source} />
+              </dd>
             </div>
-            <div>
-              <dt className="caption">Public repositories</dt>
-              <dd className="display">
+            <div className="card stat-card">
+              <dt className="card-label">
+                <Icon name="code-xml" />
+                Public repositories
+              </dt>
+              <dd className="stat-value display" style={fitStyle(String(stats.repos))}>
                 <Roll value={String(stats.repos)} />
               </dd>
               <dd className="caption source">
@@ -63,59 +76,50 @@ export async function OpenSource() {
             <Link className="line-link" href="/work/lannotex/">
               Lannotex
             </Link>
-            , an offline annotation app on PyPI since October 2026: {METRICS.lannotex.releases.value} releases,{' '}
-            {METRICS.lannotex.tests.value} tests, and a latency gate in CI.
+            , an offline annotation app on PyPI since October 2026: {lannotex.releases.value} releases,{' '}
+            {lannotex.tests.value} tests, and a latency gate in CI.
           </p>
           <div className="sources">
-            <Source metric={METRICS.lannotex.releases} />
+            <Source metric={lannotex.releases} />
+            <Source metric={lannotex.tests} />
           </div>
-        </div>
-      </div>
-
-      <div className="grid block">
-        <h2 className="meta">Five tools, one family</h2>
-        <div className="body">
-          <p className="measure-p">
-            Each has the same shape: a short command, JSON output with a schema, typed code, tests on a
-            nine-way matrix, decision records, and a roadmap with a rule for when to stop. None has a
-            measured result yet, and none is on PyPI. Their READMEs say so first.
-          </p>
-          <ol className="tools">
-            {TOOLS.map((tool) => (
-              <li key={tool.repo} className="tool">
-                <p className="tool-command display">{tool.command}</p>
-                <h3 className="tool-name">
-                  <a href={`https://github.com/Lourdhu02/${tool.repo}`} rel="noreferrer">
-                    {tool.repo}
+          <ul className="contrib-list">
+            {RECEIVED.map((item) => (
+              <li className="card contrib-card" key={item.url}>
+                <p className="card-label">
+                  <Icon name="git-merge" />
+                  Merged {displayDate(item.merged)}
+                </p>
+                <h3 className="contrib-title">
+                  <a href={item.url} rel="noreferrer">
+                    First outside contribution, by {item.author}
                   </a>
                 </h3>
-                <p className="tool-line">{tool.line}</p>
-                <p className="caption tool-status">{tool.status}</p>
-                <p className="caption source">
-                  <span>{tool.tests} tests passing.</span> <SourceLink source={tool.source} />
-                </p>
+                <p>{item.title}.</p>
+                <p className="caption">{item.change}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
 
       <div className="grid block">
         <h2 className="meta">Merged elsewhere</h2>
         <div className="body">
-          <ul className="timeline">
+          <ul className="contrib-list">
             {CONTRIBUTIONS.map((item) => (
-              <li key={item.url}>
-                <p className="caption">{displayDate(item.merged)}</p>
-                <div>
-                  <h3>
-                    <a href={item.url} rel="noreferrer">
-                      {item.project}
-                    </a>
-                  </h3>
-                  <p className="timeline-text">{item.title}.</p>
-                  <p className="caption">{item.change}</p>
-                </div>
+              <li className="card contrib-card" key={item.url}>
+                <p className="card-label">
+                  <Icon name="git-merge" />
+                  Merged {displayDate(item.merged)}
+                </p>
+                <h3 className="contrib-title">
+                  <a href={item.url} rel="noreferrer">
+                    {item.project}
+                  </a>
+                </h3>
+                <p>{item.title}.</p>
+                <p className="caption">{item.change}</p>
               </li>
             ))}
           </ul>

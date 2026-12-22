@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { METRICS, PREPRINT_PAGES, TRUTH, fmt } from '@/content/truth'
 import type { Project } from '@/content/projects'
-import { MediaStill } from './Media'
 import { Reading } from './Reading'
 
 /** The 18 Achilles labs, in order, as named in the write-up. */
@@ -110,16 +109,13 @@ function Paper() {
   )
 }
 
-/**
- * What stands for a project: its first picture where it has one, otherwise
- * a figure made from its own content.
- */
-export function ProjectFigure({ project, id }: { project: Project; id?: string }) {
-  if (project.media?.length) return <MediaStill item={project.media[0]} sizes="(min-width: 1280px) 25vw, 100vw" />
+/** What stands for a project: a figure made from its own content, or nothing where it has none. */
+export function ProjectFigure({ project }: { project: Project }) {
   const kind = project.figure
-  if (kind === 'reading') return <Reading still id={id} />
+  if (kind === 'reading') return <Reading still />
   if (kind === 'labs') return <Labs />
   if (kind === 'memory') return <Memory />
   if (kind === 'corpus') return <Corpus />
-  return <Paper />
+  if (kind === 'paper') return <Paper />
+  return null
 }

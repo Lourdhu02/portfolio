@@ -17,6 +17,8 @@
 /.next/
 /out/
 /.velite/
+# social counts fetched before each build (scripts/fetch-stats.mjs)
+/.stats/
 
 # production
 /build

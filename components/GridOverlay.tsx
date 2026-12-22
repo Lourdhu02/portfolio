@@ -2,13 +2,16 @@
 
 import { useEffect } from 'react'
 
-/** Press G to draw the column grid over the page. */
+/** Press G (with Shift or Caps Lock too) to draw the column grid over the page. */
 export function GridOverlay() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'g' || event.metaKey || event.ctrlKey || event.altKey) return
-      const target = event.target as HTMLElement | null
-      if (target?.closest('input, textarea, select, [contenteditable]')) return
+      // Autofill can send a keydown with no key.
+      if (typeof event.key !== 'string' || event.key.toLowerCase() !== 'g' || event.repeat) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      // Typing a G into a field is typing, not a shortcut.
+      const target = event.target instanceof Element ? event.target : null
+      if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
       document.documentElement.toggleAttribute('data-grid')
     }
     window.addEventListener('keydown', onKey)

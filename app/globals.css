@@ -1,6 +1,9 @@
 @import './styles/base.css';
 @import './styles/chrome.css';
+@import './styles/cards.css';
 @import './styles/home.css';
 @import './styles/pages.css';
 @import './styles/figures.css';
+@import './styles/art.css';
+@import './styles/tiles.css';
 @import './styles/motion.css';

@@ -27,13 +27,6 @@
   --margin: 16px;
   --gutter: 16px;
 
-  /*
-   * The inked width of the name in em, in the display voice: the whole line,
-   * and its first word alone. The name is sized by dividing a width by these.
-   */
-  --name-em-line: 4.454;
-  --name-em-word: 2.467;
-
   /* Rhythm: one body line, split into 4 px units. */
   --line: 1.75rem;
   --header: 64px;
@@ -169,8 +162,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
-    /* Lets the header react to the homepage name leaving the screen. */
-    timeline-scope: --name;
   }
 
   main {
@@ -331,10 +322,6 @@
   .stack > * + * {
     margin-top: var(--line);
   }
-
-  .stack-tight > * + * {
-    margin-top: calc(var(--line) / 2);
-  }
 }
 
 @layer base {
@@ -382,7 +369,8 @@
     --grey: #e3e7ff;
     --grey-quiet: #aab6ff;
     --rule: rgb(255 255 255 / 0.32);
-    --paper: #1430cc;
+    /* The same blue: a blue field is one colour, with nothing set inside it as a darker box. */
+    --paper: var(--c-blue);
     --accent: #ffffff;
   }
 

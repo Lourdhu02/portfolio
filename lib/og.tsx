@@ -4,8 +4,6 @@ import { join } from 'node:path'
 import { TRUTH } from '@/content/truth'
 import { OG_SIZE } from './og-size'
 
-export { OG_SIZE }
-
 const WHITE = '#F2F0EA'
 const INK = '#111111'
 const GREY = '#5C5C57'

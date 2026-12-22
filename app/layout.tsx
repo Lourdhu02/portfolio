@@ -4,9 +4,8 @@ import { TRUTH } from '@/content/truth'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { GridOverlay } from '@/components/GridOverlay'
-import { Cursor } from '@/components/Cursor'
 import { Sweep } from '@/components/Sweep'
-import { pageMeta } from '@/lib/meta'
+import { MotionLayer } from '@/components/MotionLayer'
 import { siteAddress } from '@/lib/site'
 import './globals.css'
 
@@ -32,13 +31,31 @@ const archivoItalic = localFont({
 })
 
 const { name, pitch, links } = TRUTH.identity
-const title = `${name}, machine learning engineer`
 
+/**
+ * Site-wide defaults only. Each page sets its own canonical address and share
+ * card, so a page without them (the 404) does not inherit the homepage's.
+ */
 export const metadata: Metadata = {
-  ...pageMeta({ title, description: pitch, path: '/' }),
   metadataBase: new URL(siteAddress()),
-  title: { default: title, template: `%s · ${name}` },
+  title: { default: `${name}, machine learning engineer`, template: `%s · ${name}` },
+  description: pitch,
 }
+
+/** Profiles that are the person, for rel="me" and JSON-LD sameAs. Projects, docs and packages are not. */
+const profiles = [
+  links.github,
+  links.githubEngines,
+  links.linkedin,
+  links.huggingface,
+  links.kaggle,
+  links.x,
+  links.instagram,
+]
+
+/** JSON for an inline script: no character in it can close the tag or start markup. */
+const scriptJson = (value: unknown) =>
+  JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 
 export const viewport: Viewport = {
   colorScheme: 'light',
@@ -46,25 +63,24 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const sameAs = [...new Set(Object.values(links).filter((url) => url.startsWith('https://')))]
   return (
     <html lang="en" className={`${archivo.variable} ${archivoItalic.variable}`}>
       <head>
-        {sameAs.map((url) => (
+        {profiles.map((url) => (
           <link key={url} rel="me" href={url} />
         ))}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: scriptJson({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name,
               jobTitle: TRUTH.identity.role,
               url: siteAddress(),
               worksFor: { '@type': 'Organization', name: TRUTH.identity.company },
-              sameAs,
-            }).replace(/</g, '\\u003c'),
+              sameAs: profiles,
+            }),
           }}
         />
       </head>
@@ -77,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <GridOverlay />
         <Sweep />
-        <Cursor />
+        <MotionLayer />
       </body>
     </html>
   )

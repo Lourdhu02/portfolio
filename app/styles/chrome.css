@@ -25,14 +25,12 @@
     padding-inline: var(--margin);
   }
 
-  /* The wordmark is the homepage name at 22 px, so one can become the other. */
+  /* The wordmark: the name at 22 px, centred in the header on every page. */
   .wordmark-clip {
     position: absolute;
     left: var(--margin);
     top: var(--wordmark-top);
     height: calc(0.86 * var(--wordmark));
-    overflow: clip;
-    overflow-clip-margin: 5px;
   }
 
   .wordmark {
@@ -44,11 +42,18 @@
     text-decoration: none;
   }
 
-  /* Underlines are read in from the left. */
+  .line-link {
+    position: relative;
+    display: inline-block;
+    padding-block: 4px;
+    text-decoration: none;
+  }
+
+  /* Underlines are read in from the left, over the ink rule below. */
   .line-link::after {
     content: '';
     position: absolute;
-    inset: auto 0 6px;
+    inset: auto 0 2px;
     height: 1px;
     background: var(--accent);
     transform: scaleX(0);
@@ -58,17 +63,6 @@
 
   .line-link:hover::after {
     transform: none;
-  }
-
-  .line-link {
-    position: relative;
-    display: inline-block;
-    padding-block: 4px;
-    text-decoration: none;
-  }
-
-  .line-link::after {
-    bottom: 2px;
   }
 
   .line-link::before {
@@ -222,7 +216,8 @@
     display: inline-block;
   }
 
-  .menu-panel[aria-current='page'] .menu-label > span {
+  /* The page you are on, or the section it sits in. */
+  .menu-panel[aria-current] .menu-label > span {
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.08em;
@@ -242,6 +237,17 @@
 
   .menu-strip a {
     padding-block: 8px;
+  }
+
+  /* Skills, Now and the résumé, side by side at the right of the strip. */
+  .menu-strip-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  .menu-strip [aria-current] {
+    font-weight: 600;
   }
 
   @media (min-width: 768px) {
@@ -319,17 +325,20 @@
     }
   }
 
+  /*
+   * The footer closes with the name at the homepage's heading size, on the
+   * margin: a signature, not a poster. It rises out of the bottom edge.
+   */
   .footer-name-wrap {
-    margin: calc(var(--line) * 3) var(--margin) 0;
-    container-type: inline-size;
+    margin: calc(var(--line) * 2) var(--margin) 0;
+    padding-bottom: var(--line);
     overflow: clip;
   }
 
   .footer-name {
-    font-size: calc(100cqi / var(--name-em-line));
-    line-height: 0.86;
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+    line-height: 1.05;
     margin-left: -0.063em;
-    padding-bottom: 0.14em;
     white-space: nowrap;
   }
 
@@ -369,5 +378,38 @@
 
   html[data-grid] .grid-overlay {
     display: grid;
+  }
+}
+
+/*
+ * Forced colours (Windows high contrast). Fields of colour are drawn as
+ * Canvas there, so each field keeps an outline, and the small marks made of
+ * background (the burger, the band's stops, the reading's rule and corners)
+ * are drawn in the text colour. Outside the layers, so it wins over every
+ * layer that sets those colours.
+ */
+@media (forced-colors: active) {
+  .burger i,
+  .blank,
+  .reading-rule,
+  .band-stop,
+  .bar,
+  .line-link::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  /* The corners are hairline borders, not filled squares. */
+  .corner {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .card,
+  .sticker,
+  .menu-panel,
+  .headline {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
   }
 }

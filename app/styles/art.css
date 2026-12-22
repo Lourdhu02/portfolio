@@ -1,0 +1,182 @@
+@layer figures {
+  /*
+   * Project illustrations (components/ProjectArt.tsx, components/art/*).
+   * These are the resting styles, the finished drawing. Fills are set on the
+   * shapes themselves, so a card's text colour never leaks in.
+   */
+  .project-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    view-timeline: --art-in block;
+  }
+
+  .project-art text {
+    font-family: var(--font-archivo), Arial, sans-serif;
+  }
+
+  /* The hero's label, set larger so it survives a 343 px phone card. */
+  .art-label {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .art-digits {
+    font-stretch: 80%;
+    font-weight: 600;
+  }
+
+  .art-value {
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  .art-title {
+    font-size: 26px;
+    font-stretch: 85%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .art-trace {
+    stroke-dasharray: 1;
+  }
+
+  .art-tile,
+  .art-pop,
+  .art-drop,
+  .art-settle,
+  .art-fan,
+  .art-stamp,
+  .art-tick {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .art-grow {
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  /*
+   * The entrance: tied to the illustration scrolling into view, over the
+   * first part of its entry, and finished by the time the whole drawing is
+   * on screen. It never loops. Without scroll timelines, or with reduced
+   * motion, only the finished drawing shows.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .project-art :is(.art-tile, .art-pop, .art-drop, .art-settle, .art-fan, .art-stamp, .art-trace, .art-grow) {
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --art-in;
+      }
+
+      .project-art .art-tile {
+        animation-name: art-pop;
+        animation-range: entry calc(30% + var(--t) * 7%) entry calc(62% + var(--t) * 7%);
+      }
+
+      .project-art .art-settle {
+        animation-name: art-settle;
+        animation-range: entry calc(10% + var(--i, 0) * 8%) entry calc(50% + var(--i, 0) * 8%);
+      }
+
+      .project-art .art-drop {
+        animation-name: art-drop;
+        animation-range: entry calc(10% + var(--i, 0) * 8%) entry calc(46% + var(--i, 0) * 8%);
+      }
+
+      .project-art .art-pop {
+        animation-name: art-pop;
+        animation-range: entry calc(24% + var(--i, 0) * 8%) entry calc(54% + var(--i, 0) * 8%);
+      }
+
+      .project-art .art-fan {
+        animation-name: art-fan;
+        animation-range: entry calc(20% + var(--i, 0) * 10%) entry calc(60% + var(--i, 0) * 10%);
+      }
+
+      .project-art .art-stamp {
+        animation-name: art-stamp;
+        animation-range: entry 64% entry 96%;
+      }
+
+      .project-art .art-trace {
+        animation-name: art-trace;
+        animation-range: entry 50% entry 90%;
+      }
+
+      .project-art .art-grow {
+        animation-name: art-grow;
+        animation-range: entry 56% entry 92%;
+      }
+
+      /* A pop inside a pop (a lab's tick) would square its scale: hold it to opacity. */
+      .project-art .art-drop .art-pop {
+        animation-name: art-fade;
+      }
+
+      @keyframes art-pop {
+        from {
+          opacity: 0;
+          scale: 0.4;
+        }
+      }
+
+      @keyframes art-fade {
+        from {
+          opacity: 0;
+        }
+      }
+
+      @keyframes art-settle {
+        from {
+          opacity: 0;
+          translate: 0 24px;
+        }
+      }
+
+      @keyframes art-drop {
+        from {
+          opacity: 0;
+          translate: 0 -32px;
+        }
+      }
+
+      @keyframes art-fan {
+        from {
+          opacity: 0;
+          rotate: -6deg;
+        }
+      }
+
+      @keyframes art-stamp {
+        from {
+          opacity: 0;
+          scale: 1.6;
+          rotate: -12deg;
+        }
+      }
+
+      @keyframes art-trace {
+        from {
+          stroke-dashoffset: 1;
+        }
+
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes art-grow {
+        from {
+          scale: 0 1;
+        }
+      }
+    }
+  }
+}

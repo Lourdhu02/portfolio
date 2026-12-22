@@ -1,0 +1,120 @@
+@layer components {
+  /*
+   * The card: one rounded field of paper or of one tone, doing one job.
+   * Shared by every page. Page-specific card layouts live with their page;
+   * only these primitives live here.
+   */
+  .card {
+    --radius: 24px;
+    position: relative;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .card:is(.tone-red, .tone-blue, .tone-ink) {
+    background: var(--ground);
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      padding: 24px;
+    }
+  }
+
+  /* A small grey label with an icon, at the top of a card. */
+  .card-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--f-caption);
+    line-height: var(--l-caption);
+    color: var(--grey);
+  }
+
+  .icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  /* A whole card that is one link: the link's box covers the card. */
+  .card-cover {
+    text-decoration: none;
+  }
+
+  .card-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius);
+  }
+
+  /* Links that must stay clickable inside a covered card (sources) sit above the cover. */
+  .card:has(.card-cover) :is(a, button, summary):not(.card-cover) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* The CSS lift is the fallback; with JavaScript, MotionLayer tilts the card on springs instead. */
+    html:not([data-motion]) .card:has(.card-cover) {
+      transition:
+        translate var(--t-3) var(--ease-set),
+        rotate var(--t-3) var(--ease-set);
+    }
+
+    html:not([data-motion]) .card:has(.card-cover):hover {
+      translate: 0 -6px;
+      rotate: -0.6deg;
+    }
+
+    /* A soft light that follows the pointer across a card (MotionLayer sets --gx, --gy, --glow). */
+    html[data-motion] :is(.card:has(.card-cover), .card-art)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--gx, 50%) var(--gy, 50%),
+        rgb(255 255 255 / 0.16),
+        transparent 60%
+      );
+      opacity: var(--glow, 0);
+    }
+
+    /* The shapes in a drawing drift with the pointer, in front of the drawing, which drifts back. */
+    html[data-motion] :is(.card .art-tiles, .card-art .meter-tiles) {
+      translate: calc(var(--mx, 0) * 16px) calc(var(--my, 0) * 12px);
+    }
+
+    html[data-motion] :is(.card .project-art, .card-art .meter-art) {
+      translate: calc(var(--mx, 0) * -5px) calc(var(--my, 0) * -4px);
+    }
+
+    .card-arrow {
+      transition: translate var(--t-2) var(--ease-set);
+    }
+
+    .card:has(.card-cover):hover .card-arrow {
+      translate: 3px -3px;
+    }
+  }
+}

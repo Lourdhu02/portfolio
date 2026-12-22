@@ -8,6 +8,8 @@ import { Source, SourceLink } from '@/components/Source'
 import { CopyEmail } from '@/components/CopyEmail'
 import { withBase } from '@/lib/path'
 import { pageMeta } from '@/lib/meta'
+import { Main } from '@/components/Main'
+import { Icon } from '@/components/Icon'
 
 export const metadata: Metadata = pageMeta({
   title: 'About',
@@ -21,7 +23,7 @@ export default function About() {
   const { identity, studio, career, publications, education, certifications } = TRUTH
   const portrait = existsSync(join(process.cwd(), 'public/me.jpg'))
   return (
-    <main id="content" tabIndex={-1}>
+    <Main>
       <PageHead
         tone="ink"
         meta={`${identity.role}, ${identity.location}`}
@@ -91,47 +93,56 @@ export default function About() {
       </Block>
 
       <Block title="Timeline">
-        <ol className="timeline">
-          {career.map((job) => (
-            <li key={job.company}>
-              <p className="caption">{job.period}</p>
+        <ol className="about-cards">
+          {career.map((job, i) => (
+            <li key={job.company} className={`card about-card${i === 0 ? ' tone-blue' : ''}`}>
+              <p className="card-label">
+                <Icon name="briefcase-business" />
+                {job.period}
+              </p>
               <div>
-                <h3>
+                <h3 className="about-card-title">
                   {job.role}, {job.company}
                 </h3>
                 <p className="caption">{job.location}</p>
-                <p className="timeline-text">{job.description}</p>
               </div>
+              <p className="timeline-text">{job.description}</p>
             </li>
           ))}
         </ol>
       </Block>
 
       <Block title="Publications and open source">
-        <ul className="timeline">
+        <ul className="about-cards about-cards-pair">
           {publications.map((item) => (
-            <li key={item.title}>
-              <p className="caption">{item.year}</p>
+            <li key={item.title} className="card about-card">
+              <p className="card-label">
+                <Icon name="file-text" />
+                {item.year}
+              </p>
               <div>
-                <h3>
+                <h3 className="about-card-title">
                   <a href={item.url} rel="noreferrer">
                     {item.title}
                   </a>
                 </h3>
                 <p className="caption">{item.venue}</p>
-                <p className="timeline-text">{item.description}</p>
               </div>
+              <p className="timeline-text">{item.description}</p>
             </li>
           ))}
         </ul>
       </Block>
 
       <Block title="Education">
-        <ul className="timeline">
-          <li>
-            <p className="caption">{education.graduation}</p>
+        <ul className="about-cards">
+          <li className="card about-card">
+            <p className="card-label">
+              <Icon name="graduation-cap" />
+              {education.graduation}
+            </p>
             <div>
-              <h3>{education.degree}</h3>
+              <h3 className="about-card-title">{education.degree}</h3>
               <p className="caption">
                 {education.institution}, {education.location}
               </p>
@@ -141,12 +152,15 @@ export default function About() {
       </Block>
 
       <Block title="Credentials">
-        <ul className="timeline">
+        <ul className="about-cards about-cards-pair">
           {certifications.map((item) => (
-            <li key={item.title}>
-              <p className="caption">{item.issuer}</p>
+            <li key={item.title} className="card about-card">
+              <p className="card-label">
+                <Icon name="award" />
+                {item.issuer}
+              </p>
               <div>
-                <h3>{item.title}</h3>
+                <h3 className="about-card-title">{item.title}</h3>
                 <p className="caption">{item.date}</p>
               </div>
             </li>
@@ -165,6 +179,6 @@ export default function About() {
           </a>
         </p>
       </Block>
-    </main>
+    </Main>
   )
 }

@@ -12,6 +12,16 @@ export type MenuPanel = {
   tone: 'red' | 'blue' | 'ink' | 'paper'
 }
 
+const trim = (path: string) => path.replace(/\/+$/, '')
+
+/** "page" on the page itself, "true" anywhere inside its section, as ARIA asks. */
+function current(pathname: string, href: string): 'page' | 'true' | undefined {
+  const here = trim(pathname)
+  const there = trim(href)
+  if (here === there) return 'page'
+  return here.startsWith(`${there}/`) ? 'true' : undefined
+}
+
 function Burger() {
   return (
     <span className="burger" aria-hidden="true">
@@ -27,7 +37,18 @@ function Burger() {
  * and focus returns to the button. Without JavaScript the button is a plain
  * link to the same list in the footer.
  */
-export function Menu({ name, email, panels }: { name: string; email: string; panels: MenuPanel[] }) {
+export function Menu({
+  name,
+  email,
+  resume,
+  panels,
+}: {
+  name: string
+  email: string
+  /** The résumé PDF, already prefixed with the base path. */
+  resume: string
+  panels: MenuPanel[]
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
   const open = () => {
@@ -94,14 +115,14 @@ export function Menu({ name, email, panels }: { name: string; email: string; pan
             <Burger />
           </button>
         </div>
-        <nav className="menu-panels" aria-label="Menu">
+        <nav className="menu-panels" aria-label="Sections">
           {panels.map(({ label, href, note, tone }, i) => (
             <Link
               key={href}
               href={href}
               className={`menu-panel menu-${tone}${tone === 'paper' ? '' : ` tone-${tone}`}`}
               style={{ '--i': i } as CSSProperties}
-              aria-current={pathname.startsWith(href) ? 'page' : undefined}
+              aria-current={current(pathname, href)}
               onClick={go}
             >
               <span className="menu-note">{note}</span>
@@ -113,9 +134,15 @@ export function Menu({ name, email, panels }: { name: string; email: string; pan
         </nav>
         <p className="menu-strip tone-ink">
           <a href={`mailto:${email}`}>{email}</a>
-          <Link href="/now/" onClick={go}>
-            Now
-          </Link>
+          <span className="menu-strip-links">
+            <Link href="/skills/" onClick={go} aria-current={current(pathname, '/skills/')}>
+              Skills
+            </Link>
+            <Link href="/now/" onClick={go} aria-current={current(pathname, '/now/')}>
+              Now
+            </Link>
+            <a href={resume}>Résumé (PDF)</a>
+          </span>
         </p>
       </dialog>
     </>

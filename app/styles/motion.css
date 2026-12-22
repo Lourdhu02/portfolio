@@ -3,91 +3,27 @@
  * settle hard. Only transform, opacity and clip-path are animated.
  */
 @layer motion {
-  .wordmark {
-    view-transition-name: wordmark;
-  }
-
   .site-header {
     view-transition-name: site-header;
   }
 
-  /* The pointer figure: hidden unless a mouse is over the index. */
-  .index-wrap {
-    overflow-x: clip;
+  /* Lenis smooth scroll (MotionLayer). From lenis/dist/lenis.css, the parts this site uses. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
   }
 
-  .pointer-figure {
-    display: none;
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
   }
 
-  @media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
-    /*
-     * With a mouse the figure follows the pointer, so the one in the row is
-     * hidden. With the keyboard it shows in the row's last three columns,
-     * laid over the row so that nothing moves.
-     */
-    .index-row {
-      position: relative;
-    }
-
-    .index-row .index-figure {
-      display: block;
-      position: absolute;
-      /* Its grid area, columns 10 to 12, is the containing block. */
-      top: 50%;
-      right: 0;
-      left: 0;
-      z-index: 5;
-      transform: translateY(-50%);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .index-row:has(.index-title a:focus-visible) .index-figure {
-      visibility: visible;
-    }
-
-    .pointer-figure {
-      display: block;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 30;
-      width: 400px;
-      height: 300px;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .pointer-window {
-      height: 100%;
-      overflow: clip;
-      background: var(--paper);
-      clip-path: inset(50%);
-      transition: clip-path var(--t-2) var(--ease-lift);
-    }
-
-    .pointer-figure[data-open] .pointer-window {
-      clip-path: inset(0);
-      transition-timing-function: var(--ease-set);
-    }
-
-    .pointer-strip {
-      height: 100%;
-      transform: translateY(calc(var(--row, 0) * -100%));
-      transition: transform var(--t-3) var(--ease-set);
-    }
-
-    .pointer-cell {
-      height: 100%;
-      display: grid;
-      align-content: center;
-    }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
-  .pointer-cell figcaption,
-  .index-figure figcaption {
-    display: none;
+  /* A card waiting to rise holds its place; MotionLayer sets and clears this. */
+  .card[data-reveal] {
+    will-change: scale;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -319,23 +255,140 @@
       }
     }
 
-    /* First load only: the name and the tiles set themselves. */
-    html:not([data-nav]) .name .char {
-      animation: char-rise 720ms var(--ease-set) both;
-      animation-delay: calc(40ms + var(--i) * 30ms);
+    /* First load only: the cards rise into place one after another. The name is already still. */
+    html:not([data-nav]) .bento .card {
+      animation: card-in 720ms var(--ease-set) both;
+      animation-delay: calc(80ms + var(--c, 0) * 70ms);
     }
 
-    html:not([data-nav]) .hero .tile {
-      animation: wipe-in 700ms var(--ease-set) 240ms both;
+    .bento .card:nth-child(2) {
+      --c: 1;
     }
 
-    html:not([data-nav]) .hero .reading.tile {
-      animation-delay: 340ms;
+    .bento .card:nth-child(3) {
+      --c: 2;
     }
 
-    /* The line is readable from the first paint. It only moves. */
-    html:not([data-nav]) .hero-line {
-      animation: lift 640ms var(--ease-set) both;
+    .bento .card:nth-child(4) {
+      --c: 3;
+    }
+
+    .bento .card:nth-child(5) {
+      --c: 4;
+    }
+
+    .bento .card:nth-child(6) {
+      --c: 5;
+    }
+
+    html:not([data-nav]) .sticker {
+      animation: stick 560ms var(--ease-set) 900ms both;
+    }
+
+    /*
+     * The meter, read. The tiles pop in, the meter settles, boxes find the
+     * digits, tokens arrive one per time step, the dropped ones are struck,
+     * and the reading lands. About three seconds, once.
+     */
+    .card-art:not([data-still]) .meter-tile {
+      animation: tile-pop 520ms var(--ease-set) both;
+      animation-delay: calc(240ms + var(--t) * 70ms);
+    }
+
+    .card-art:not([data-still]) .meter-body {
+      animation: settle 640ms var(--ease-set) 160ms both;
+    }
+
+    .card-art:not([data-still]) .meter-box {
+      animation: trace 420ms var(--ease-set) both;
+      animation-delay: calc(800ms + var(--i) * 90ms);
+    }
+
+    .card-art:not([data-still]) .meter-token {
+      animation: settle 320ms var(--ease-set) both;
+      animation-delay: calc(1350ms + var(--j) * 55ms);
+    }
+
+    .card-art:not([data-still]) .meter-strike {
+      animation: trace 260ms var(--ease-set) both;
+      animation-delay: calc(2150ms + var(--j) * 25ms);
+    }
+
+    /* A dropped token starts out like any other, then empties to an outline. */
+    .card-art:not([data-still]) .meter-token-dropped rect:first-child {
+      animation: dim 320ms linear both;
+      animation-delay: calc(2150ms + var(--j) * 25ms);
+    }
+
+    .card-art:not([data-still]) .meter-token-dropped :is(text, .meter-blank) {
+      animation: dim-mark 320ms linear both;
+      animation-delay: calc(2150ms + var(--j) * 25ms);
+    }
+
+    .card-art:not([data-still]) .meter-result {
+      animation: settle 480ms var(--ease-set) 2650ms both;
+    }
+
+    /* The meter's pulse light blinks, as a real one does when it counts. */
+    .meter-led {
+      animation: pulse 2.4s steps(1) infinite;
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        translate: 0 32px;
+      }
+    }
+
+    @keyframes stick {
+      from {
+        opacity: 0;
+        scale: 1.6;
+        rotate: -12deg;
+      }
+    }
+
+    @keyframes tile-pop {
+      from {
+        opacity: 0;
+        scale: 0.4;
+      }
+    }
+
+    @keyframes trace {
+      from {
+        stroke-dashoffset: 1;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes dim {
+      from {
+        fill: var(--white);
+        stroke: transparent;
+      }
+    }
+
+    @keyframes dim-mark {
+      from {
+        fill: var(--c-ink);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      70% {
+        opacity: 1;
+      }
+
+      75%,
+      100% {
+        opacity: 0.25;
+      }
     }
 
     html:not([data-nav]) .page-title,
@@ -349,12 +402,6 @@
 
     html:not([data-nav]) .page-lead {
       animation: lift 640ms var(--ease-set) both;
-    }
-
-    @keyframes char-rise {
-      from {
-        transform: translateY(112%);
-      }
     }
 
     @keyframes wipe-in {
@@ -395,54 +442,6 @@
 
   /* Scroll-linked motion runs on scroll and view timelines, off the main thread. */
   @supports (animation-timeline: view()) {
-    /*
-     * On the homepage the header has no wordmark while the name is on screen.
-     * The swap is a switch, not a movement, so it also runs with reduced motion.
-     */
-    body:has(main[data-home]) .wordmark {
-      animation: wordmark-swap linear both;
-      animation-timeline: --name;
-      animation-range: exit 0% exit 100%;
-    }
-
-    @keyframes wordmark-swap {
-      0%,
-      99.9% {
-        opacity: 0;
-        visibility: hidden;
-        view-transition-name: none;
-      }
-
-      100% {
-        opacity: 1;
-        visibility: visible;
-        view-transition-name: wordmark;
-      }
-    }
-
-    /* Below 768 px the name is two lines and does not dock. The wordmark rolls up as it leaves. */
-    @media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
-      body:has(main[data-home]) .wordmark {
-        animation: wordmark-roll var(--ease-set) both;
-        animation-timeline: --name;
-        animation-range: exit 55% exit 100%;
-      }
-
-      @keyframes wordmark-roll {
-        from {
-          transform: translateY(160%);
-          visibility: hidden;
-          view-transition-name: none;
-        }
-
-        to {
-          transform: none;
-          visibility: visible;
-          view-transition-name: wordmark;
-        }
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .site-header::after {
         animation: appear linear both;
@@ -480,8 +479,7 @@
       }
 
       /* Section rules are drawn in from the left as they arrive. */
-      .block::before,
-      .index-row::before {
+      .block::before {
         transform-origin: 0 50%;
         animation: rule-in linear both;
         animation-timeline: view(block);
@@ -521,84 +519,29 @@
         }
       }
 
-      /* Index rows arrive along the grid: the title slides onto the axis, the number rolls up. */
-      .index-title {
-        animation: slide-on var(--ease-set) both;
+      /* A project's drawing floats a little slower than its card as the page scrolls. */
+      .index-art {
+        animation: art-float linear both;
         animation-timeline: view(block);
-        animation-range: entry 0% cover 28%;
+        animation-range: cover;
       }
 
-      @keyframes slide-on {
+      @keyframes art-float {
         from {
-          transform: translateX(calc((100vw - 2 * var(--margin) + var(--gutter)) / var(--cols)));
-        }
-      }
-
-      /* Pictures open from the bottom edge as they arrive, like a shutter. */
-      .media picture,
-      .media .film,
-      .index-figure picture {
-        animation: shutter linear both;
-        animation-timeline: view(block);
-        animation-range: entry 0% cover 30%;
-      }
-
-      @keyframes shutter {
-        from {
-          clip-path: inset(18% 0 0 0);
-          transform: translateY(24px);
+          translate: 0 14px;
         }
 
         to {
-          clip-path: inset(0);
-          transform: none;
+          translate: 0 -14px;
         }
       }
 
-      .os-stats .roll-digit,
+      .stat-value .roll-digit,
       .index-number .roll-digit {
         animation: roll-up var(--ease-set) both;
         animation-timeline: view(block);
         animation-range: entry calc(20% + var(--i) * 12%) cover calc(18% + var(--i) * 2.5%);
       }
-    }
-
-    /* From 768 px the name is one line, and it docks into the header as the wordmark. */
-    @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-      .hero-name {
-        position: relative;
-        z-index: 20;
-      }
-
-      .name {
-        --dock-scale: tan(atan2(var(--wordmark), 1em));
-        --dock-shift: calc(0.86em - 0.86 * var(--wordmark));
-        animation: dock linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0
-          calc(var(--header) + var(--hero-top) - var(--wordmark-top) + var(--dock-shift));
-      }
-
-      @keyframes dock {
-        0% {
-          transform: none;
-          opacity: 1;
-          view-transition-name: wordmark;
-        }
-
-        99.9% {
-          transform: translateY(var(--dock-shift)) scale(var(--dock-scale));
-          opacity: 1;
-          view-transition-name: wordmark;
-        }
-
-        100% {
-          transform: translateY(var(--dock-shift)) scale(var(--dock-scale));
-          opacity: 0;
-          view-transition-name: none;
-        }
-      }
-
     }
   }
 
@@ -617,9 +560,10 @@
     display: none;
   }
 
+  /* The header stays over the sweep (30), under the travelling title (60) and the menu (70). */
   ::view-transition-group(site-header) {
     animation: none;
-    z-index: 10;
+    z-index: 50;
   }
 
   ::view-transition-old(site-header) {
@@ -686,10 +630,6 @@
     display: none;
   }
 
-  ::view-transition-group(site-header) {
-    z-index: 50;
-  }
-
   /* The footer is held where it was until the field covers it. */
   .site-footer {
     view-transition-name: site-footer;
@@ -743,15 +683,12 @@
     animation: rise-in 900ms var(--ease-set) 260ms both;
   }
 
-  ::view-transition-group(wordmark),
   ::view-transition-group(.title) {
     animation-duration: 900ms;
     animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
     z-index: 60;
   }
 
-  ::view-transition-old(wordmark),
-  ::view-transition-new(wordmark),
   ::view-transition-old(.title),
   ::view-transition-new(.title) {
     height: 100%;
@@ -812,102 +749,8 @@
 
     .line-link::after,
     .burger i,
-    .menu-panel,
-    .index-row,
-    .index-row::after {
+    .menu-panel {
       transition-duration: 0s;
-    }
-
-    /* Nothing follows the pointer. Hovering a row shows its figure in place. */
-    .pointer-figure {
-      display: none;
-    }
-
-    .index-row:hover .index-figure {
-      visibility: visible;
-    }
-  }
-}
-
-@layer motion {
-  /* The pointer's ring. Hidden until a mouse moves; never drawn for touch or reduced motion. */
-  .cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 90;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--t-1) linear;
-  }
-
-  .cursor[data-on] {
-    opacity: 1;
-  }
-
-  .cursor::before {
-    content: '';
-    position: absolute;
-    left: -14px;
-    top: -14px;
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid var(--c-red);
-    border-radius: 50%;
-    transition:
-      transform var(--t-2) var(--ease-set),
-      background-color var(--t-2) linear;
-  }
-
-  /* Over a link with a word, the ring fills red and says what a click does. */
-  .cursor[data-state='link']:not([data-word=''])::before {
-    transform: scale(2.3);
-    background: var(--c-red);
-  }
-
-  .cursor[data-state='link'][data-word='']::before {
-    transform: scale(1.5);
-  }
-
-  .cursor[data-state='text']::before {
-    transform: scale(0.4);
-  }
-
-  .cursor::after {
-    content: attr(data-word);
-    position: absolute;
-    left: 0;
-    top: 0;
-    translate: -50% -50%;
-    color: #ffffff;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    opacity: 0;
-    transition: opacity var(--t-1) linear;
-  }
-
-  .cursor[data-state='link']:not([data-word=''])::after {
-    opacity: 1;
-  }
-
-  .cursor[data-field='on']::before {
-    border-color: #ffffff;
-  }
-
-  .cursor[data-field='on'][data-state='link']:not([data-word=''])::before {
-    background: #ffffff;
-  }
-
-  .cursor[data-field='on']::after {
-    color: var(--c-ink);
-  }
-
-  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (forced-colors: active) {
-    .cursor {
-      display: none;
     }
   }
 }

@@ -37,6 +37,7 @@ const ROUTES = [
   ['about', '/about/'],
   ['elsewhere', '/elsewhere/'],
   ['now', '/now/'],
+  ['skills', '/skills/'],
   ['404', '/no-such-page/'],
 ]
 
@@ -47,10 +48,13 @@ const WIDTHS = [
   [1920, 1080],
 ]
 
-/** A full-page capture has no scroll position, so scroll-linked rows are shown settled. */
+/** A full-page capture has no scroll position, so scroll-linked cards and numbers are shown settled. */
 const SETTLED = `
-  .index-title, .index-number .roll-digit, .block::before, .index-row::before,
-  .headline-number, .footer-name { animation: none !important; }
+  .index-card, .next-card, .project-art, .project-art *, .index-number .roll-digit, .stat-value .roll-digit,
+  .block::before,
+  .headline-number, .footer-name, .index-art { animation: none !important; }
+  .card[data-reveal] { scale: none !important; }
+  .card[data-reveal] > * { transform: none !important; }
 `
 
 const server = spawn(process.execPath, ['scripts/serve-export.mjs'], {
@@ -93,7 +97,10 @@ function listen(page, allow404) {
 async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready
-    const timed = document.getAnimations().filter((a) => a.timeline instanceof DocumentTimeline)
+    // An endless animation (the meter's pulse light) never finishes, so it is not waited for.
+    const timed = document
+      .getAnimations()
+      .filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getTiming().iterations !== Infinity)
     await Promise.race([
       Promise.allSettled(timed.map((a) => a.finished)),
       new Promise((resolve) => setTimeout(resolve, 6000)),
@@ -116,6 +123,46 @@ for (const [width, height] of WIDTHS) {
       height: document.documentElement.scrollHeight,
       h1: document.querySelectorAll('h1').length,
       title: document.title,
+      // A big number, headline or card title wider than the box that clips it shows up cut off.
+      clipped: [
+        ...document.querySelectorAll(
+          '.headline, .index-number, .hero-number, .stat-value, .index-title, .next-title, .project-head .page-title',
+        ),
+      ].flatMap((el) => {
+        if (!el.getClientRects().length) return []
+        let box = el
+        while (box && !/clip|hidden/.test(getComputedStyle(box).overflowX)) box = box.parentElement
+        if (!box) return []
+        const style = getComputedStyle(box)
+        const outer = box.getBoundingClientRect()
+        const left = outer.left + parseFloat(style.borderLeftWidth)
+        const right = outer.right - parseFloat(style.borderRightWidth)
+        // Extent of what is drawn: text, and any box that clips its own contents (a roll
+        // slot, the screen-reader-only copy) as that box, so hidden overflow is not counted.
+        const content = { left: Infinity, right: -Infinity }
+        const add = (rect) => {
+          if (!rect.width) return
+          content.left = Math.min(content.left, rect.left)
+          content.right = Math.max(content.right, rect.right)
+        }
+        const range = document.createRange()
+        const walk = (node) => {
+          for (const child of node.childNodes) {
+            if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
+              range.selectNodeContents(child)
+              add(range.getBoundingClientRect())
+            } else if (child.nodeType === Node.ELEMENT_NODE && child.getClientRects().length) {
+              if (getComputedStyle(child).overflowX === 'visible') walk(child)
+              else add(child.getBoundingClientRect())
+            }
+          }
+        }
+        walk(el)
+        // Past the box that clips it (cut off), or past its own box (into the next column).
+        const own = el.getBoundingClientRect()
+        const over = Math.max(content.right - Math.min(right, own.right), Math.max(left, own.left) - content.left)
+        return over > 1 ? [`${el.className} "${el.textContent.trim().slice(0, 24)}" by ${Math.round(over)}px`] : []
+      }),
     }))
     Object.assign(entry, metrics)
 
@@ -130,6 +177,7 @@ for (const [width, height] of WIDTHS) {
     if (name !== '404' && entry.status !== 200) fail(`${name} ${width}: status ${entry.status}`)
     if (entry.console.length) fail(`${name} ${width}: console: ${entry.console.join(' | ')}`)
     if (entry.overflow > 0) fail(`${name} ${width}: overflows by ${entry.overflow}px`)
+    if (entry.clipped.length) fail(`${name} ${width}: clipped: ${entry.clipped.join(' | ')}`)
     if (entry.h1 !== 1) fail(`${name} ${width}: ${entry.h1} h1 elements`)
     if (entry.axe.length) fail(`${name} ${width}: axe: ${entry.axe.join(' | ')}`)
     report.pages.push(entry)
@@ -241,10 +289,19 @@ for (const [width, height] of WIDTHS) {
   await page.evaluate(() => {
     window.__marker = true
     window.__transitions = 0
+    // The named parts each transition animates, e.g. ::view-transition-group(title-achilles).
+    window.__parts = []
     const start = document.startViewTransition.bind(document)
     document.startViewTransition = (...args) => {
       window.__transitions += 1
-      return start(...args)
+      const transition = start(...args)
+      transition.ready
+        .then(() => {
+          const parts = document.getAnimations().map((a) => a.effect?.pseudoElement).filter(Boolean)
+          window.__parts.push([location.pathname, [...new Set(parts)]])
+        })
+        .catch(() => {})
+      return transition
     }
   })
   const visited = []
@@ -281,49 +338,38 @@ for (const [width, height] of WIDTHS) {
     samePage: window.__marker === true,
     transitions: window.__transitions,
     path: location.pathname,
+    parts: window.__parts,
   }))
-  report.checks.navigation = { visited, ...state, console: messages }
+  // The Achilles card's title travels into the project page's head.
+  const morph = state.parts.some(
+    ([path, parts]) => path.startsWith('/work/achilles') && parts.some((part) => part.includes('title-achilles')),
+  )
+  report.checks.navigation = { visited, ...state, titleMorph: morph, console: messages }
   if (!state.samePage) fail('navigation: links caused full page loads')
+  if (!morph) fail('navigation: the project title did not travel from the work index to its page')
   if (state.transitions < visited.length) fail(`navigation: ${state.transitions} view transitions`)
   if (messages.length) fail(`navigation: console: ${messages.join(' | ')}`)
   await context.close()
 }
 
-// 5. Scroll-linked motion on the homepage: the name docks into the header.
+// 5. The homepage name is a calm heading, and the header wordmark shows from the top.
 {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage()
   await page.goto(ORIGIN + '/', { waitUntil: 'networkidle' })
   await settle(page)
-  const at = async (y) => {
-    await page.evaluate((top) => window.scrollTo(0, top), y)
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
-    return page.evaluate(() => {
-      const name = document.querySelector('.name')
-      const mark = document.querySelector('.wordmark')
-      const box = (element) => {
-        const { left, top, width, height } = element.getBoundingClientRect()
-        return { left: Math.round(left), top: Math.round(top), width: Math.round(width), height: Math.round(height) }
-      }
-      return {
-        name: { ...box(name), opacity: getComputedStyle(name).opacity },
-        wordmark: { ...box(mark), visibility: getComputedStyle(mark).visibility },
-      }
-    })
-  }
-  const top = await at(0)
-  await at(120)
-  await page.screenshot({ path: `${SHOTS}/motion-name-docking-1280.jpg`, type: 'jpeg', quality: 60 })
-  const docked = await at(400)
-  await page.screenshot({ path: `${SHOTS}/motion-name-docked-1280.jpg`, type: 'jpeg', quality: 60 })
-  await at(700)
-  await page.mouse.move(600, 330)
-  await page.mouse.move(640, 360, { steps: 8 })
-  await page.waitForTimeout(700)
-  await page.screenshot({ path: `${SHOTS}/motion-index-pointer-1280.jpg`, type: 'jpeg', quality: 60 })
-  report.checks.docking = { top, docked }
-  if (top.wordmark.visibility !== 'hidden') fail('docking: the wordmark shows beside the name at the top')
-  if (docked.wordmark.visibility !== 'visible') fail('docking: the wordmark is missing after the name has left')
+  const state = await page.evaluate(() => {
+    const name = document.querySelector('.name')
+    const mark = document.querySelector('.wordmark')
+    return {
+      nameFontSize: parseFloat(getComputedStyle(name).fontSize),
+      wordmark: getComputedStyle(mark).visibility,
+      opacity: getComputedStyle(mark).opacity,
+    }
+  })
+  report.checks.name = state
+  if (state.nameFontSize > 64) fail(`name: ${state.nameFontSize}px, larger than a heading`)
+  if (state.wordmark !== 'visible' || state.opacity === '0') fail('name: the header wordmark is hidden on the homepage')
   await context.close()
 }
 
@@ -342,9 +388,16 @@ for (const [width, height] of [
       .filter((a) => a.timeline instanceof DocumentTimeline && a.playState === 'running')
       .map((a) => a.animationName || 'transition'),
   )
+  // The hero illustration rests on its last frame: the reading is shown, the tokens struck.
   const reading = await page.evaluate(() => {
-    const digit = document.querySelector('.reading .value-char')
-    return { opacity: getComputedStyle(digit).opacity, transform: getComputedStyle(digit).transform }
+    const result = document.querySelector('.meter-art .meter-result')
+    const strike = document.querySelector('.meter-art .meter-strike')
+    if (!result || !strike) return { opacity: 'missing' }
+    return {
+      opacity: getComputedStyle(result).opacity,
+      transform: getComputedStyle(result).transform,
+      strikeOffset: getComputedStyle(strike).strokeDashoffset,
+    }
   })
   await page.addStyleTag({ content: SETTLED })
   await page.screenshot({ path: `${SHOTS}/reduced-motion-home-${width}.jpg`, type: 'jpeg', quality: 60, fullPage: true })

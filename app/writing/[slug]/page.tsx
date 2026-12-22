@@ -8,6 +8,8 @@ import { Block, PageHead } from '@/components/Page'
 import { Source } from '@/components/Source'
 import { pageMeta } from '@/lib/meta'
 import { displayDate, readingTime } from '@/lib/site'
+import { Main } from '@/components/Main'
+import { Icon } from '@/components/Icon'
 
 /** The measurements each note relies on. */
 const sources: Record<string, Metric[]> = {
@@ -47,8 +49,12 @@ export default async function Article({ params }: Props) {
   const post = posts.find((p) => p.slug === slug && !p.draft)
   if (!post) notFound()
   const project = PROJECTS.find((p) => p.writeup === slug)
+  // The next note in the order of the Writing list, newest first, wrapping round to the newest.
+  const published = posts.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date))
+  const at = published.findIndex((p) => p.slug === slug)
+  const next = published.length > 1 ? published[(at + 1) % published.length] : undefined
   return (
-    <main id="content" tabIndex={-1}>
+    <Main>
       <article>
         <PageHead
           size="article"
@@ -89,6 +95,23 @@ export default async function Article({ params }: Props) {
           </Link>
         </Block>
       ) : null}
-    </main>
+      {next ? (
+        <Block title="Next note">
+          <div className="card note-next">
+            <p className="card-label">
+              <Icon name="notebook-pen" />
+              <time dateTime={next.date}>{displayDate(next.date)}</time>
+            </p>
+            <p className="note-title display">
+              <Link className="card-cover" href={`/writing/${next.slug}/`}>
+                {next.title}
+              </Link>
+            </p>
+            <p className="note-summary">{next.summary}</p>
+            <Icon name="arrow-right" className="card-arrow" />
+          </div>
+        </Block>
+      ) : null}
+    </Main>
   )
 }

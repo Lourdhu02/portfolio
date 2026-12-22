@@ -4,16 +4,19 @@
   "private": true,
   "packageManager": "pnpm@11.28.4",
   "scripts": {
-    "dev": "velite && next dev",
-    "build": "velite && next build && node scripts/fix-export-paths.mjs",
+    "dev": "node scripts/fetch-stats.mjs && velite && next dev",
+    "build": "node scripts/fetch-stats.mjs && velite && next build && node scripts/fix-export-paths.mjs",
     "start": "node scripts/serve-export.mjs",
     "lint": "eslint",
     "verify": "node scripts/verify.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "check:claims": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-claims.mjs"
+    "check:claims": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-claims.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
-    "next": "16.3.8",
+    "lenis": "^1.3.32",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -24,9 +27,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.5.3",
     "lighthouse": "^13.5.0",
-    "sharp": "0.34.5",
+    "lucide-react": "1.95.0",
     "typescript": "^5",
     "velite": "^0.4.0"
   }

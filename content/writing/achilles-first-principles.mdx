@@ -1,6 +1,6 @@
 ---
 title: "Achilles: Core AI from First Principles"
-summary: "18 test-driven labs that rebuild the modern LLM stack, from autograd to FlashAttention in Triton to GRPO, with 229 reference tests in CI."
+summary: "18 test-driven labs that rebuild the modern LLM stack, from autograd to FlashAttention in Triton to GRPO, with 231 reference tests passing in CI on Linux, Windows and macOS."
 date: 2026-09-27
 tags: ["Open Source", "Triton", "PyTorch", "Transformers"]
 ---
@@ -35,4 +35,4 @@ Most AI learning material is either a library call (`model.generate()`) or a pap
 
 ## Tests are the teacher
 
-Every lab ships a handout, an exercise and a reference solution. The tests compare your code against PyTorch or a closed form, check invariants, and include the edge case that catches the usual bug. All **229** reference tests pass in CI on Linux, Windows and macOS, with the Triton kernels running in Triton's CPU interpreter.
+Every lab ships a handout, an exercise and a reference solution. The tests compare your code against PyTorch or a closed form, check invariants, and include the edge case that catches the usual bug. In CI, **231** reference tests pass on Linux, Windows and macOS. Linux also runs the Triton kernels in Triton's CPU interpreter, which brings it to **238**.
