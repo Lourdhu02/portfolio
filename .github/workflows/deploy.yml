@@ -39,7 +39,7 @@ jobs:
       - run: pnpm check:claims
       - run: pnpm build
       - run: pnpm exec tsc --noEmit
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
   deploy:
